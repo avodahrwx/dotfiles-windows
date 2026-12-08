@@ -26,6 +26,27 @@ window can't appear from your session.
 - Never bypass signing (`-c commit.gpgsign=false`, `--no-gpg-sign`), not even in scratch repos.
 - Batch commits toward the end of a task so I only have to unlock once.
 
+## AutoHotkey: errors to the console, never dialogs
+
+When running, writing or debugging any AutoHotkey (v2) script, put this header at
+the top so errors and warnings go to stdout/stderr instead of message boxes (a
+dialog blocks the script, can't be read from a session, and is easy to dismiss by
+accident):
+
+```ahk
+#ErrorStdOut
+#Warn All, StdOut
+OnError(LogToConsole)
+
+LogToConsole(err, mode) {
+    try FileAppend Format("{1}: {2} ({3}:{4}) {5}`n", Type(err), err.Message, err.File, err.Line, err.Extra), "**"
+    return 1  ; handled: no dialog
+}
+```
+
+A script started through ShellExecute (e.g. `AutoHotkey64_UIA.exe`) has no console:
+then the output is lost, but there is still no dialog.
+
 # graphify
 - **graphify** (`~\.config\claude\skills\graphify\SKILL.md`) - any input to knowledge graph. Trigger: `/graphify`
 When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
