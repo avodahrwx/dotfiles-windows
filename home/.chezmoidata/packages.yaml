@@ -106,6 +106,7 @@ packages:
       - pandoc
       - pipx
       - procs
+      - process-compose
       - psmux
       - resvg
       - ripgrep
@@ -310,7 +311,7 @@ packages:
       - yt-dlp.yt-dlp
     elevated:
       - AmN.yasb
-      # machine scope: only a Program Files install gets AutoHotkey64_UIA.exe (wpm unit)
+      # machine scope: only a Program Files install gets AutoHotkey64_UIA.exe (process-compose)
       - AutoHotkey.AutoHotkey
       - LGUG2Z.komorebi
       - LibreHardwareMonitor.LibreHardwareMonitor
@@ -343,10 +344,6 @@ packages:
     - crate: choose
     - crate: rustscan
     - crate: sd
-    - crate: wpmd
-      git: https://github.com/LGUG2Z/wpm
-    - crate: wpmctl
-      git: https://github.com/LGUG2Z/wpm
 
   # rustup components (rustup itself from winget).
   rustup:

@@ -74,6 +74,6 @@ git -C $src crypt unlock
 if ($LASTEXITCODE -ne 0) { Write-Warning "git-crypt unlock failed; run 'git -C $src crypt unlock' later." }
 
 Write-Host ''
-Write-Host 'Done. Sign out and back in (env vars, wpmd logon task), then open a new terminal.'
+Write-Host 'Done. Sign out and back in (env vars, process-compose logon task), then open a new terminal.'
 Write-Host 'Re-login where needed: gh (done), Claude Code, Copilot, Docker, OneDrive.'
 Write-Host 'Scoop install notes (reg imports, context menus): ~\.local\state\dotfiles\scoop-notes-*.md'

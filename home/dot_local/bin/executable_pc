@@ -1,0 +1,5 @@
+#!/bin/sh
+# pc: process-compose client for the desktop instance. Adds the port and
+# API token that ~/.config/process-compose/install-tasks.ps1 set up.
+# PowerShell and cmd use pc.cmd next to this file.
+exec process-compose.exe -p 8099 --token-file "$LOCALAPPDATA/process-compose/api.token" "$@"

@@ -1,0 +1,13 @@
+# install-tasks.ps1 hash: {{ include (joinPath .chezmoi.workingTree "linked" "process-compose" "install-tasks.ps1") | sha256sum }}
+# Registers the process-compose (logon) and elevated app scheduled tasks; re-runs when install-tasks.ps1 changes.
+$ErrorActionPreference = 'Stop'
+$script = '{{ joinPath .chezmoi.workingTree "linked" "process-compose" "install-tasks.ps1" }}'
+# Registering the elevated tasks needs admin.
+$principal = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
+if ($principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+    & $script
+}
+else {
+    gsudo pwsh -NoProfile -File $script
+    if ($LASTEXITCODE) { throw "install-tasks.ps1 failed (exit $LASTEXITCODE)" }
+}
