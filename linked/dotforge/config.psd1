@@ -19,7 +19,6 @@
         'moor', 'ov', 'vcpkg', 'vivid', 'claude-code'
     )
     Defaults = @{ 'project-env' = 'mise' }
-    ExcludeTools = @('lazygit')   # in +git, not installed
     InstallOrder = @('scoop', 'winget')
     PSReadLineEditMode = 'Emacs'
     PSReadLineTheme = 'catppuccin-mocha'

@@ -1,3 +1,11 @@
+-- MIME types from the file name/extension instead of running file.exe per
+-- file (spawning processes is slow on Windows). Anything not in its tables
+-- still goes to file(1) through YAZI_FILE_ONE.
+require("mime-ext"):setup()
+require("mime-ext.local"):setup { fallback_file1 = true }
+
+require("full-border"):setup { set = "rounded" }
+
 require("folder-rules"):setup()
 require("toggle-pane"):entry("min-parent")
 require("git"):setup {
@@ -86,13 +94,11 @@ require("duckdb"):setup({
 })
 
 function Linemode:size_and_mtime()
-	local time = math.floor(self._file.cha.mtime or 0)
-	if time == 0 then
-		time = ""
-	elseif os.date("%Y", time) == os.date("%Y") then
-		time = os.date("%b %d %H:%M", time)
-	else
-		time = os.date("%b %d  %Y", time)
+	local mtime = math.floor(self._file.cha.mtime or 0)
+	local time = ""
+	if mtime > 0 then
+		local fmt = os.date("%Y", mtime) == os.date("%Y") and "%b %d %H:%M" or "%b %d  %Y"
+		time = tostring(os.date(fmt, mtime))
 	end
 
 	local size = self._file:size()
