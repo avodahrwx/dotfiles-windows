@@ -6,8 +6,6 @@ packages:
       - name: versions
         url: https://github.com/ScoopInstaller/Versions
       - name: nirsoft
-      - name: sysinternals
-        url: https://github.com/niheaven/scoop-sysinternals
       - name: nerd-fonts
         url: https://github.com/matthewjberger/scoop-nerd-fonts
       - name: psmux
@@ -100,8 +98,6 @@ packages:
       - nircmd
       - nirsoft/filetypesman
       - ntop
-      - opencode
-      - opencode-desktop
       - ouch
       - pandoc
       - pipx
@@ -139,23 +135,18 @@ packages:
     user:
       - Amazon.Games
       - Amazon.SendToKindle
-      - Anthropic.Claude
       - AntibodySoftware.WizTree
-      - Anysphere.Cursor
       - Appest.TickTick
-      - Apple.Bonjour
       - appmakes.Typora
       - astral-sh.uv
       - Bitwarden.Bitwarden
       - Blizzard.BattleNet
       - Blur009.BlurAutoClicker
-      - BurntSushi.ripgrep.MSVC
       - calibre.calibre
       - CPUID.CPU-Z
       - CrystalDewWorld.CrystalDiskInfo
       - DBeaver.DBeaver.Community
       - dbrgn.tealdeer
-      - Dell.DisplayAndPeripheralManager
       - DevToys-app.DevToys
       - Docker.DockerDesktop
       - DuongDieuPhap.ImageGlass
@@ -187,57 +178,17 @@ packages:
       - KDE.digiKam
       - lin-ycv.EverythingCmdPal
       - M2Team.NanaZip
-      - MarkGriffiths.NetTime
       - marlocarlo.psnet
       - marlocarlo.pstop
       - Microsoft.365Copilot
       - Microsoft.AppInstaller
-      - Microsoft.CLRTypesSQLServer.2019
       - Microsoft.CmdPalGitHubExtension
       - Microsoft.Coreutils
-      - Microsoft.DirectX
-      - Microsoft.DotNet.DesktopRuntime.10
-      - Microsoft.DotNet.DesktopRuntime.6
-      - Microsoft.DotNet.DesktopRuntime.8
-      - Microsoft.DotNet.DesktopRuntime.9
-      - Microsoft.DotNet.Native.Runtime
-      - Microsoft.DotNet.Runtime.6
-      - Microsoft.DotNet.SDK.10
-      - Microsoft.Edge
-      - Microsoft.GameInput
       - Microsoft.IntelligentTerminal
       - Microsoft.OneDrive
-      - Microsoft.Outlook
       - Microsoft.PowerShell
       - Microsoft.PowerToys
       - Microsoft.Sysinternals.Suite
-      - Microsoft.Teams
-      - Microsoft.UI.Xaml.2.7
-      - Microsoft.UI.Xaml.2.8
-      - Microsoft.VCLibs.14
-      - Microsoft.VCLibs.Desktop.14
-      - Microsoft.VCRedist.2005.x86
-      - Microsoft.VCRedist.2008.x64
-      - Microsoft.VCRedist.2008.x86
-      - Microsoft.VCRedist.2010.x64
-      - Microsoft.VCRedist.2010.x86
-      - Microsoft.VCRedist.2012.x64
-      - Microsoft.VCRedist.2012.x86
-      - Microsoft.VCRedist.2013.x64
-      - Microsoft.VCRedist.2013.x86
-      - Microsoft.VCRedist.2015+.x64
-      - Microsoft.VCRedist.2015+.x86
-      - Microsoft.VisualStudio.Community
-      - Microsoft.VisualStudioCode
-      - Microsoft.WindowsAppRuntime.1.1
-      - Microsoft.WindowsAppRuntime.1.2
-      - Microsoft.WindowsAppRuntime.1.4
-      - Microsoft.WindowsAppRuntime.1.5
-      - Microsoft.WindowsAppRuntime.1.6
-      - Microsoft.WindowsAppRuntime.1.7
-      - Microsoft.WindowsAppRuntime.1.8
-      - Microsoft.WindowsAppRuntime.2
-      - Microsoft.WindowsTerminal
       - Microsoft.WSL
       - Mikrotik.Winbox
       - Mozilla.Firefox
@@ -246,14 +197,9 @@ packages:
       - NexusMods.Vortex
       - Notepad++.Notepad++
       - Obsidian.Obsidian
-      - OO-Software.AppBuster
-      - OO-Software.ShutUp10
-      - OpenAI.Codex
       - OpenAudible.OpenAudible
-      - Oracle.JavaRuntimeEnvironment
       - PaprikaApp.Paprika.3
       - PDFgear.PDFgear
-      - Perplexity.Comet
       - PhapDieuDuong.ExifGlass
       - Python.PythonInstallManager
       - Qalculate.Qalculate
@@ -265,19 +211,16 @@ packages:
       - rmcrackan.Libation
       - Rustlang.Rustup
       - Schniz.fnm
-      - SergeyFilippov.RegistryFinder
       - SpikeHD.Dorion
       - srwi.EverythingToolbar.Launcher
       - StontyTech.SteamPalforCommandPalette
       - thomasnordquist.MQTT-Explorer
-      - tldr-pages.tlrc
       - Ubisoft.Connect
       - Valve.Steam
       - VideoLAN.VLC
       - voidtools.Everything
       - voidtools.Everything.Cli
       - Wagnardsoft.DisplayDriverUninstaller
-      - winaero.tweaker
       - WinsiderSS.SystemInformer
       - WiresharkFoundation.Wireshark
       - XnSoft.XnConvert
@@ -288,20 +231,13 @@ packages:
       - Zen-Team.Zen-Browser
       # added 2026-10-18 before reinstall (installed but unlisted)
       - aria2.aria2
-      - DenoLand.Deno
       - DuongDieuPhap.ImageGlass.MSI
-      - glzr-io.glazewm
-      - karlstav.cava
       - KDE.KDiff3
-      - KurtZimmermann.RegCool
-      - Levitsky.FontBase
-      - LGUG2Z.whkd
       - Meld.Meld
       - MiTeC.TaskManagerDeLuxe
       - mpv.net
       - Notion.Notion
       - qup1010.FilePilot
-      - SST.OpenCodeDesktop
       - StablyAI.Orca
       - StrawberryPerl.StrawberryPerl
       - Vivaldi.Vivaldi
@@ -316,7 +252,6 @@ packages:
       - LGUG2Z.komorebi
       - LibreHardwareMonitor.LibreHardwareMonitor
       - namazso.PawnIO
-      - StartIsBack.StartAllBack
   pwsh:
     - Admin
     - BurntToast
@@ -355,9 +290,7 @@ packages:
     versions:
       - lts-latest
     npm:
-      - "@google/gemini-cli"
       - "@microsoft/inshellisense"
-      - "@openai/codex"
       - "@vtsls/language-server"
       - gtop
       - neovim
@@ -368,7 +301,7 @@ packages:
 
   # Python via the Python install manager (Python.PythonInstallManager from winget).
   python:
-    - "3.14"   # Neovim: LLVM's lldb-dap embeds Python 3.14 (linked/nvim/lua/config/tools.lua)
+    - "3.14" # Neovim: LLVM's lldb-dap embeds Python 3.14 (linked/nvim/lua/config/tools.lua)
 
   # pipx from scoop; uv from winget (astral-sh.uv).
   pipx:

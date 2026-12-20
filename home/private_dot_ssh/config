@@ -1,3 +1,11 @@
+# local computers & vms
+
+Host svc
+Hostname 192.168.200.10
+user simsrw
+IdentityFile ~/.ssh/id_ed25519_hyperv_debian_svc
+IdentitiesOnly yes
+
 Host cas
 Hostname cassiel.home.arpa
 user yosef
@@ -18,6 +26,7 @@ Hostname 192.168.200.10
 user yosef
 port 22
 
+# network services
 Host omv
 Hostname 192.168.200.250
 user yosef
@@ -28,41 +37,29 @@ Hostname 192.168.200.200
 user yosef
 port 42022
 
+# RouterOS admin access
+Host rt1 sw1 sw2 ap1 ap2 ap3
+    User Yosef
+    Port 42022
+    IdentityFile ~/.ssh/routeros_rsa
+
 Host rt1
 Hostname 192.168.99.1
-user Yosef
-port 42022
-IdentityFile ~/.ssh/routeros_rsa
 
 Host sw1
 Hostname 192.168.99.2
-user Yosef
-port 42022
-IdentityFile ~/.ssh/routeros_rsa
 
 Host sw2
 Hostname 192.168.99.3
-user Yosef
-port 42022
-IdentityFile ~/.ssh/routeros_rsa
 
 Host ap1
 Hostname 192.168.99.11
-user Yosef
-port 42022
-IdentityFile ~/.ssh/routeros_rsa
 
 Host ap2
 Hostname 192.168.99.12
-user Yosef
-port 42022
-IdentityFile ~/.ssh/routeros_rsa
 
 Host ap3
 Hostname 192.168.99.13
-user Yosef
-port 42022
-IdentityFile ~/.ssh/routeros_rsa
 
 # Read-only RouterOS access for Claude (mcp-user, read,ssh,test policies)
 Host rt1-ro sw1-ro sw2-ro ap1-ro ap3-ro

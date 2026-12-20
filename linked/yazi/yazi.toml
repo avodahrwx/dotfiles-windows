@@ -6,22 +6,33 @@
 # full list (previewers = [...]) only to replace the preset's list wholesale.
 
 [mgr]
-sort_by     = "natural"
+sort_by = "natural"
 show_hidden = true
+ratio = [2, 3, 3]
 # linemode  = "size_and_mtime"   # defined in init.lua
 
 [opener]
 # Each opener named here replaces the preset's opener of that name; the others
 # (open, play, reveal, download, trash) stay as Yazi ships them.
 edit = [
-	{ run = "${EDITOR:-vi} %s",  desc = "$EDITOR",      for = "unix", block = true },
-	{ run = "zed.exe --wait %s", desc = "zed",          for = "windows", block = true },
-	{ run = "code %s",           desc = "code",         for = "windows", orphan = true },
-	{ run = "code -w %s",        desc = "code (block)", for = "windows", block = true },
+  { run = "${EDITOR:-vi} %s", desc = "$EDITOR", for = "unix", block = true },
+  { run = "zed.exe --wait %s", desc = "zed", for = "windows", block = true },
+  { run = "code %s", desc = "code", for = "windows", orphan = true },
+  { run = "code -w %s", desc = "code (block)", for = "windows", block = true },
 ]
 extract = [
-	{ run = "ouch d -y %s",             desc = "Extract here with ouch" },
-	{ run = "ya pub extract --list %s", desc = "Extract here (built-in)" },
+  { run = "ouch d -y %s", desc = "Extract here with ouch" },
+  { run = "ya pub extract --list %s", desc = "Extract here (built-in)" },
+]
+typora = [
+  { run = '"C:\Users\simsrw73\AppData\Local\Programs\Typora\Typora.exe" %s', orphan = true, desc = "Typora", for = "windows" },
+]
+
+[open]
+# Markdown opens in Typora; O (open --interactive) still offers the editors,
+# the Windows default app and Explorer.
+prepend_rules = [
+  { url = "*.md", use = ["typora", "edit", "open", "reveal"] },
 ]
 
 [tasks]
@@ -29,36 +40,36 @@ image_alloc = 1073741824  # 1 GiB (preset: 512 MiB)
 
 [plugin]
 prepend_fetchers = [
-	{ url = "*",  run = "git", group = "git" },
-	{ url = "*/", run = "git", group = "git" },
+  { url = "*", run = "git", group = "git" },
+  { url = "*/", run = "git", group = "git" },
 ]
 
 prepend_preloaders = [
-	# Markdown through glow, Catppuccin style (glow/catppuccin-mocha.json here)
-	{ url = "*.md", run = 'faster-piper -- CLICOLOR_FORCE=1 glow -w=$w -s="$YAZI_CONFIG_HOME/glow/catppuccin-mocha.json" -- "$1"' },
+  # Markdown through glow, Catppuccin style (glow/catppuccin-mocha.json here)
+  { url = "*.md", run = 'faster-piper -- CLICOLOR_FORCE=1 glow -w=$w -s="$YAZI_CONFIG_HOME/glow/catppuccin-mocha.json" -- "$1"' },
 
-	# Tabular data through DuckDB
-	{ url = "*.{csv,tsv,parquet,avro,xlsx}", run = "duckdb", multi = false },
+  # Tabular data through DuckDB
+  { url = "*.{csv,tsv,parquet,avro,xlsx}", run = "duckdb", multi = false },
 
-	# mediainfo replaces the built-in image/video preloaders.
-	# Keep these in step with the mediainfo previewers below.
-	{ mime = "{audio,video,image}/*", run = "mediainfo" },
-	{ mime = "application/{subrip,postscript,illustrator,dvb.ait,vnd.adobe.illustrator,eps}", run = "mediainfo" },
-	# .ai files sometimes come through as application/pdf; match the extension too
-	{ url = "*.{ai,eps,ait}", run = "mediainfo" },
+  # mediainfo replaces the built-in image/video preloaders.
+  # Keep these in step with the mediainfo previewers below.
+  { mime = "{audio,video,image}/*", run = "mediainfo" },
+  { mime = "application/{subrip,postscript,illustrator,dvb.ait,vnd.adobe.illustrator,eps}", run = "mediainfo" },
+  # .ai files sometimes come through as application/pdf; match the extension too
+  { url = "*.{ai,eps,ait}", run = "mediainfo" },
 ]
 
 prepend_previewers = [
-	{ mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}", run = "ouch" },
+  { mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}", run = "ouch" },
 
-	{ url = "*.md", run = "faster-piper --rely-on-preloader" },
+  { url = "*.md", run = "faster-piper --rely-on-preloader" },
 
-	{ url = "*.{csv,tsv,parquet,avro,xlsx,db,duckdb}", run = "duckdb" },
-	{ url = "*.{rst,ipynb}", run = "rich-preview" },
+  { url = "*.{csv,tsv,parquet,avro,xlsx,db,duckdb}", run = "duckdb" },
+  { url = "*.{rst,ipynb}", run = "rich-preview" },
 
-	{ mime = "{audio,video,image}/*", run = "mediainfo" },
-	{ mime = "application/{subrip,postscript,illustrator,dvb.ait,vnd.adobe.illustrator,eps}", run = "mediainfo" },
-	{ url = "*.{ai,eps,ait}", run = "mediainfo" },
+  { mime = "{audio,video,image}/*", run = "mediainfo" },
+  { mime = "application/{subrip,postscript,illustrator,dvb.ait,vnd.adobe.illustrator,eps}", run = "mediainfo" },
+  { url = "*.{ai,eps,ait}", run = "mediainfo" },
 
-	{ mime = "*executable*", run = "exiftool" },
+  { mime = "*executable*", run = "exiftool" },
 ]

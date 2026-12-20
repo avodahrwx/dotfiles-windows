@@ -20,6 +20,7 @@ prepend_keymap = [
 
 	# Windows: PowerShell here, and drives
 	{ on = "!",          run = "shell 'pwsh -NoLogo' --block", desc = "Open PowerShell here" },
+	{ on = [ "g", "w" ], run = "shell --orphan -- rundll32 shell32.dll,OpenAs_RunDLL %h", desc = "Open with… (Windows dialog)" },
 	{ on = [ "g", "C" ], run = "cd C:/", desc = "Go to drive C:" },
 	{ on = [ "g", "G" ], run = "cd G:/", desc = "Go to drive G: (Games)" },
 	{ on = [ "g", "S" ], run = "cd S:/", desc = "Go to drive S: (store)" },
