@@ -22,6 +22,10 @@ if ($notes) {
     Write-Host "`nScoop notes for $($notes.Count) new app(s): $notesFile" -ForegroundColor Yellow
 }
 
+# rustup installs into these, so they come before winget (match DotForge's XDG layout).
+$env:RUSTUP_HOME = Join-Path $HOME '.local\share\rustup'
+$env:CARGO_HOME = Join-Path $HOME '.local\share\cargo'
+
 # --- winget
 if (Get-Command winget -ErrorAction SilentlyContinue) {
     # winget list truncates long IDs; export gives exact installed IDs.
@@ -60,22 +64,29 @@ if (-not (& "$psrg\Get-InstalledPSResource" -Name DotForge -ErrorAction Ignore))
     & "$psrg\Install-PSResource" -Name DotForge -Repository PSGallery -Prerelease -TrustRepository -Scope CurrentUser -Quiet
 }
 
-# --- MSVC linker for cargo builds: winget installs Visual Studio without the C++ workload.
+# --- MSVC linker and Windows SDK for cargo builds. Any Visual Studio with the C++
+# tools will do; without one, install the Build Tools (not in packages.yaml: that
+# would add a second copy next to a full Visual Studio).
 $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+$hasVC = $vs = $null
 if (Test-Path $vswhere) {
     $hasVC = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
-    $vs = & $vswhere -latest -products * -property installationPath
-    if (-not $hasVC -and $vs) {
-        $setup = Join-Path (Split-Path $vswhere) 'setup.exe'
-        Write-Host "Adding the C++ workload to $vs (for cargo's linker)"
-        gsudo pwsh -NoProfile -Command "Start-Process -Wait -FilePath '$setup' -ArgumentList 'modify', '--installPath', '`"$vs`"', '--add', 'Microsoft.VisualStudio.Workload.NativeDesktop', '--includeRecommended', '--passive', '--norestart'"
-    }
+    $vs = & $vswhere -latest -products * -format json | ConvertFrom-Json | Select-Object -First 1
 }
-else { Write-Warning 'Visual Studio not found; cargo installs will fail without the MSVC linker' }
+if (-not $hasVC -and $vs) {
+    # The Build Tools have their own C++ workload.
+    $workload = if ($vs.productId -like '*.BuildTools') { 'VCTools' } else { 'NativeDesktop' }
+    $setup = Join-Path (Split-Path $vswhere) 'setup.exe'
+    Write-Host "Adding the C++ workload to $($vs.installationPath) (for cargo's linker)"
+    gsudo pwsh -NoProfile -Command "Start-Process -Wait -FilePath '$setup' -ArgumentList 'modify', '--installPath', '`"$($vs.installationPath)`"', '--add', 'Microsoft.VisualStudio.Workload.$workload', '--includeRecommended', '--passive', '--norestart'"
+}
+elseif (-not $hasVC -and (Get-Command winget -ErrorAction SilentlyContinue)) {
+    Write-Host "Installing the Visual Studio Build Tools with C++ (for cargo's linker)"
+    gsudo pwsh -NoProfile -Command "winget install --id Microsoft.VisualStudio.BuildTools -e --source winget --accept-package-agreements --accept-source-agreements --disable-interactivity --override '--passive --wait --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended'"
+}
+elseif (-not $hasVC) { Write-Warning 'no C++ build tools and no winget; cargo installs will fail without the MSVC linker' }
 
-# --- cargo (rustup from winget; homes match DotForge's XDG layout)
-$env:RUSTUP_HOME = Join-Path $HOME '.local\share\rustup'
-$env:CARGO_HOME = Join-Path $HOME '.local\share\cargo'
+# --- cargo (rustup from winget)
 $cargo = Join-Path $env:CARGO_HOME 'bin\cargo.exe'
 if (-not (Test-Path $cargo)) { $cargo = (Get-Command cargo -ErrorAction SilentlyContinue).Source }
 if ($cargo) {

@@ -111,14 +111,13 @@ Defaults are my recommendation; strike through or change what you disagree with.
 | zellij, psmux, catppuccin-whiskers | cargo installs (zellij/psmux also in scoop) | Done: cargo zellij and psmux uninstalled (scoop's remain). whiskers stays in cargo |
 | wpmctl, wpmd | cargo, wpm replaced by process-compose | Done: uninstalled |
 
-### B. Cargo and Visual Studio
+### B. Cargo and Visual Studio (done 2026-12-24)
 
-`Microsoft.VisualStudio.Community` left the list, but the script still adds
-its C++ workload so cargo can link `choose`, `rustscan` and `sd`.
-Recommendation: install those three from scoop (or onboard them to DotForge),
-drop the cargo and VS blocks, and keep rustup (DotForge `+rust-dev`) for
-`rust-analyzer`. Alternative: `Microsoft.VisualStudio.BuildTools` with the VC
-workload.
+Keep a working Rust with Microsoft's C++ tools. rustup stays, and `choose`,
+`rustscan` and `sd` stay in cargo. The packages script uses any Visual Studio
+that has the C++ tools (Community here), adds the workload to one that lacks it,
+and otherwise installs `Microsoft.VisualStudio.BuildTools` with it. The Build
+Tools aren't in `packages.yaml`, which would install them next to Community.
 
 ### C. Duplicates outside DotForge (done 2026-12-23)
 
