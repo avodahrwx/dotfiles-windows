@@ -19,7 +19,9 @@
         'moor', 'ov', 'vcpkg', 'vivid', 'claude-code'
     )
     Defaults = @{ 'project-env' = 'mise' }
-    InstallOrder = @('scoop', 'winget')
+    # Vendor installers first, then winget, then scoop: scoop's manifests can reset
+    # environment variables on update that DotForge needs to own.
+    InstallOrder = @('script', 'winget', 'scoop')
     PSReadLineEditMode = 'Emacs'
     PSReadLineTheme = 'catppuccin-mocha'
     # Startup banner: clears the screen, then fastfetch, drive health and the public IP,

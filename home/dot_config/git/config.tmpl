@@ -10,7 +10,8 @@
 [init]
 	defaultBranch = main
 [gpg]
-	program = {{ .chezmoi.homeDir | replace "\\" "/" }}/.local/share/scoop/apps/gpg4win/current/GnuPG/bin/gpg.exe
+	# Gpg4win from winget (machine scope); not "gpg", which Git for Windows' own gpg can shadow
+	program = C:/Program Files/GnuPG/bin/gpg.exe
 [commit]
 	gpgsign = true
 	# gpgsign = true

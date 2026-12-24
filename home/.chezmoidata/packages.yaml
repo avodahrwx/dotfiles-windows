@@ -35,9 +35,7 @@ packages:
       - 7zip
       - aria2
       - bandwhich
-      - bat
       - bind
-      - bitwarden-cli
       - bottom
       - broot
       - btop
@@ -62,7 +60,6 @@ packages:
       - eza
       - fastfetch
       - fd
-      - ffmpeg
       - fx
       - fzf
       - gdu
@@ -72,7 +69,6 @@ packages:
       - git-filter-repo
       - gitleaks
       - glow
-      - gpg4win
       - grep
       - gsudo
       - hexyl
@@ -105,15 +101,12 @@ packages:
       - process-compose
       - psmux
       - resvg
-      - ripgrep
-      - ruff
       - scoop-search
       - sed
       - sfsu
       - skim
       - starship
       - stylua
-      - sysinternals
       - taplo
       - television
       - tidy
@@ -140,8 +133,10 @@ packages:
       - appmakes.Typora
       - astral-sh.uv
       - Bitwarden.Bitwarden
+      - Bitwarden.CLI
       - Blizzard.BattleNet
       - Blur009.BlurAutoClicker
+      - BurntSushi.ripgrep.MSVC
       - calibre.calibre
       - CPUID.CPU-Z
       - CrystalDewWorld.CrystalDiskInfo
@@ -159,14 +154,13 @@ packages:
       - GitHub.cli
       - GitHub.Copilot
       - GitHub.CopilotApp
-      - GnuPG.GnuPG
       - GOG.Galaxy
-      - Google.AntigravityCLI
       - Google.Chrome.EXE
       - Google.GoogleDesktop
       - Google.GoogleDrive
       - Guru3D.Afterburner
       - Guru3D.RTSS
+      - Gyan.FFmpeg
       - HermannSchinagl.LinkShellExtension
       - HTTPie.HTTPie
       - Inkscape.Inkscape
@@ -211,6 +205,7 @@ packages:
       - rmcrackan.Libation
       - Rustlang.Rustup
       - Schniz.fnm
+      - sharkdp.bat
       - SpikeHD.Dorion
       - srwi.EverythingToolbar.Launcher
       - StontyTech.SteamPalforCommandPalette
@@ -230,8 +225,6 @@ packages:
       - ZedIndustries.Zed
       - Zen-Team.Zen-Browser
       # added 2026-10-18 before reinstall (installed but unlisted)
-      - aria2.aria2
-      - DuongDieuPhap.ImageGlass.MSI
       - KDE.KDiff3
       - Meld.Meld
       - MiTeC.TaskManagerDeLuxe
@@ -243,12 +236,12 @@ packages:
       - Vivaldi.Vivaldi
       - Wilfred.difftastic
       - WinMerge.WinMerge
-      - yt-dlp.FFmpeg
-      - yt-dlp.yt-dlp
     elevated:
       - AmN.yasb
       # machine scope: only a Program Files install gets AutoHotkey64_UIA.exe (process-compose)
       - AutoHotkey.AutoHotkey
+      # git's gpg.program points at C:/Program Files/GnuPG/bin/gpg.exe
+      - GnuPG.Gpg4win
       - LGUG2Z.komorebi
       - LibreHardwareMonitor.LibreHardwareMonitor
       - namazso.PawnIO
@@ -312,3 +305,4 @@ packages:
     - basedpyright
     - pls
     - pynvim
+    - ruff
