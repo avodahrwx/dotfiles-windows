@@ -122,13 +122,11 @@ packages:
   winget:
     user:
       - Amazon.Games
-      - Amazon.SendToKindle
       - AntibodySoftware.WizTree
       - Appest.TickTick
       - appmakes.Typora
       - Bitwarden.Bitwarden
       - Bitwarden.CLI
-      - Blizzard.BattleNet
       - Blur009.BlurAutoClicker
       - BurntSushi.ripgrep.MSVC
       - calibre.calibre
@@ -221,7 +219,6 @@ packages:
       # added 2026-10-18 before reinstall (installed but unlisted)
       - KDE.KDiff3
       - Meld.Meld
-      - MiTeC.TaskManagerDeLuxe
       - mpv.net
       - Notion.Notion
       - qup1010.FilePilot

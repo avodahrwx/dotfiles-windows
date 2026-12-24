@@ -141,10 +141,10 @@ workload.
 | Oracle JRE 8 | OpenJDK 25 | Java 8 and its updater |
 | PowerShell modules | latest | old `Admin` ×2, `Fonts` ×2 (Pester already single) |
 
-### D. Listed but not installed (next apply reinstalls them)
+### D. Listed but not installed (done 2026-12-24)
 
 `Amazon.SendToKindle`, `Blizzard.BattleNet`, `MiTeC.TaskManagerDeLuxe`:
-keep on the list, or drop?
+dropped from the list.
 
 ### E. Installed, not listed: keep (and list), or uninstall
 
