@@ -1,0 +1,188 @@
+# Package ownership: DotForge for CLI tools, one app inventory for the rest
+
+Date: 2026-12-08. Status: draft for review. Section C done 2026-12-23.
+
+## Problem
+
+Installer choices live in two places that drift apart. DotForge records them
+per tool (`install.prefer`/`install.avoid` with reasons, plus `InstallOrder =
+scoop, winget` in `linked/dotforge/config.psd1`). `packages.yaml` repeats many
+of the same tools by hand. Experiments across package managers left tools
+installed two to four times. Nothing records natively installed apps (Claude,
+agy, opencode desktop). And because `chezmoi apply` only ever adds, anything
+uninstalled by hand but still listed comes back.
+
+## Decisions
+
+1. **DotForge owns every tool your DotForge config requests.** chezmoi installs
+   them by calling DotForge, never from its own list. A tool's installer
+   decision is made once, in DotForge: in the tool record when it's a fact about
+   the tool (`avoid: scoop` for rustup), in `InstallVia` when it's your
+   preference.
+2. **`packages.yaml` is the inventory of everything else**, one line per app,
+   recording how it's installed, native installs included.
+3. **Runtimes are left to the apps that need them** and are ignored by the
+   drift check instead of listed.
+4. **Removal stays manual**, but a drift check makes it visible: listed but
+   missing, installed but unlisted, installed twice.
+5. **Installer preference: vendor installer, then winget, then scoop**
+   (2026-12-23). Scoop manifests often set user environment variables
+   (`BAT_CONFIG_DIR`, `FNM_DIR`, uv's folders, `OPENCODE_DISABLE_AUTOUPDATE`)
+   and reset them on update, while DotForge needs to own them. DotForge's
+   `InstallOrder` is now `script, winget, scoop`, and records whose scoop
+   package sets such variables say `avoid: scoop` with the reason (bat, fnm,
+   uv, alongside tealdeer and tlrc).
+
+## Inventory format
+
+```yaml
+packages:
+  scoop:
+    buckets: [ ...unchanged... ]
+  apps:
+    - { name: Steam, via: winget, id: Valve.Steam, group: games }
+    - { name: AutoHotkey, via: winget, id: AutoHotkey.AutoHotkey, scope: machine, group: desktop,
+        why: "only a Program Files install gets AutoHotkey64_UIA.exe (process-compose)" }
+    - { name: Claude, via: native, url: "https://claude.ai/download", group: ai }
+    - { name: lldb-dap Python, via: python, id: "3.14", group: dev, why: "LLVM's lldb-dap embeds 3.14" }
+  ignore:   # never listed, never reported: runtimes apps install for themselves
+    - Microsoft.VCRedist.*
+    - Microsoft.DotNet.*
+    - Microsoft.WindowsAppRuntime.*
+    - Microsoft.UI.Xaml.*
+    - Microsoft.VCLibs.*
+    - Microsoft.DirectX
+    - Microsoft.GameInput
+```
+
+- `via`: `scoop`, `winget`, `msstore`, `npm`, `uv`, `pipx`, `cargo`,
+  `psgallery`, `python`, `native`. A `native` entry is a record only. chezmoi
+  never runs a vendor script; the packages step prints "not installed: X, get
+  it from <url>" when the app is missing.
+- `id`: the manager's id (scoop `bucket/app` as today). `scope: machine` is the
+  current `elevated` list.
+- `group`: free-form category (shell, dev, desktop, media, games, ai, office,
+  system, hardware) for reading it like a spreadsheet: `yq '.packages.apps[] |
+  select(.group == "games")'`.
+- `why`: only when the choice isn't obvious. It replaces today's comments.
+- One line per app keeps it skimmable and diffable.
+
+## Script changes
+
+`run_onchange_before_20-packages.ps1.tmpl`:
+
+- The hash also covers `linked/dotforge/config.psd1`, so a change to the
+  requested tools reruns it.
+- Each section filters `apps` by `via` instead of reading its own list.
+  Install logic is otherwise unchanged.
+- After scoop, winget and DotForge are in place: `Start-DFSession` with the
+  config, then `Install-DFTool -Missing -UseDefaults`. Gaps it reports are
+  printed, not fatal.
+- The cargo and Visual Studio blocks go away if cargo tools move to DotForge
+  or scoop (decision B below).
+
+New `scripts/Test-Packages.ps1` (run by hand; not part of apply), reusing the
+comparison done for this spec:
+
+- Listed but not installed (what the next apply would install).
+- Installed but neither listed nor owned by DotForge, minus `ignore`.
+- The same command from two or more sources, and which one wins on PATH.
+- An app that is both listed and requested in DotForge (it must be in one place only).
+
+## Migration decisions
+
+Defaults are my recommendation; strike through or change what you disagree with.
+
+### A. DotForge side
+
+| Item | Now | Recommendation |
+|---|---|---|
+| gh | list: winget; DotForge: scoop; both installed (winget wins on PATH) | winget now wins in DotForge too (InstallOrder). Uninstall scoop `gh` |
+| uv | list: winget; DotForge: scoop; native copy also installed (wins on PATH) | native: DotForge's uv record now has Astral's installer, preferred, and avoids scoop (its manifest sets UV_CACHE_DIR, UV_TOOL_DIR, UV_PYTHON_INSTALL_DIR). Uninstall winget `astral-sh.uv` |
+| fnm | list: winget; DotForge: scoop; only winget installed | winget: scoop's manifest sets FNM_DIR, so DotForge's record now avoids scoop. Nothing to uninstall |
+| PSFzf | psgallery; DotForge would pick scoop | `install.prefer: psgallery` in DotForge's PSFzf record (a module belongs in the Gallery) |
+| choco | requested, not installed, "no package in any source" | drop from `Tools`, or install it by hand (bootstrap) |
+| pip | requested; Python install manager doesn't put pip.exe on PATH | look into it in DotForge (`py -m pip` wrapper?) |
+| claude-code, mdcat, mdv | requested, installed, not in chezmoi | nothing: DotForge owns them now |
+| posh-git, Terminal-Icons, ps-dotenv, lsd | dropped in DotForge config, still in `packages.yaml` | remove from the list and uninstall |
+| zellij, psmux, catppuccin-whiskers | cargo installs (zellij/psmux also in scoop) | scoop only for zellij/psmux; whiskers: keep or onboard to DotForge |
+| wpmctl, wpmd | cargo, wpm replaced by process-compose | uninstall |
+
+### B. Cargo and Visual Studio
+
+`Microsoft.VisualStudio.Community` left the list, but the script still adds
+its C++ workload so cargo can link `choose`, `rustscan` and `sd`.
+Recommendation: install those three from scoop (or onboard them to DotForge),
+drop the cargo and VS blocks, and keep rustup (DotForge `+rust-dev`) for
+`rust-analyzer`. Alternative: `Microsoft.VisualStudio.BuildTools` with the VC
+workload.
+
+### C. Duplicates outside DotForge (done 2026-12-23)
+
+| Tool | Kept | Removed |
+|---|---|---|
+| ripgrep, bat | winget `BurntSushi.ripgrep.MSVC`, `sharkdp.bat` | scoop (also cleared scoop's `BAT_CONFIG_DIR`) |
+| bw | winget `Bitwarden.CLI` (vault still in `~/.local/share/bitwarden`) | scoop `bitwarden-cli` |
+| ffmpeg | winget `Gyan.FFmpeg` | scoop `ffmpeg` |
+| yt-dlp | nothing | winget `yt-dlp.yt-dlp`, `yt-dlp.FFmpeg` (never on PATH), its stale PATH entry |
+| aria2 | scoop (used by scoop) | winget `aria2.aria2` |
+| sysinternals | winget `Microsoft.Sysinternals.Suite` | scoop (extras); `sysinternals` bucket |
+| ImageGlass | winget `DuongDieuPhap.ImageGlass` | `.MSI` id from the list only: both ids match the one install |
+| ruff | uv tool | scoop `ruff` |
+| gpg | winget `GnuPG.Gpg4win`, machine scope (`C:\Program Files\GnuPG`); git's `gpg.program` points there | scoop `gpg4win`, whose installer had written the HKLM entries winget listed as `GnuPG.Gpg4win` and `GnuPG.GnuPG`. A gnupg DotForge tool is in DotForge's TODO-Tools. Leftover: `scoop\apps\gpg4win\5.1.2\Gpg4win\bin\gpgex.dll`, locked by Explorer until sign-out |
+| opencode | native desktop | scoop `opencode`, `opencode-desktop` (also cleared `OPENCODE_DISABLE_AUTOUPDATE`); `Anomaly.OpenCode.Desktop` from the list only, it matches the native install. No opencode CLI now |
+| agy | native | winget `Google.AntigravityCLI` |
+| codex | native, `irm https://chatgpt.com/codex/install.ps1 \| iex` (0.180.0, `%LOCALAPPDATA%\Programs\OpenAI\Codex\bin`). The installer rewrites the user PATH as a plain string, so the entry was added first as `REG_EXPAND_SZ` | npm `@openai/codex`, winget `OpenAI.Codex` (CLI; the desktop app stays) |
+| gemini | superseded by agy | npm `@google/gemini-cli`, Gemini desktop. `~/.gemini` data left in place |
+| node | fnm v26 | v24 |
+| Oracle JRE 8 | OpenJDK 25 | Java 8 and its updater |
+| PowerShell modules | latest | old `Admin` ×2, `Fonts` ×2 (Pester already single) |
+
+### D. Listed but not installed (next apply reinstalls them)
+
+`Amazon.SendToKindle`, `Blizzard.BattleNet`, `MiTeC.TaskManagerDeLuxe`:
+keep on the list, or drop?
+
+### E. Installed, not listed: keep (and list), or uninstall
+
+- Dropped from the list, still installed: `Anthropic.Claude` (desktop),
+  `Anysphere.Cursor`, `Apple.Bonjour`, `Dell.DisplayAndPeripheralManager`,
+  `MarkGriffiths.NetTime`, `Microsoft.CLRTypesSQLServer.2019`,
+  `Microsoft.Edge`, `Microsoft.Outlook`, `Microsoft.Teams`,
+  `Microsoft.VisualStudio.Community`, `Microsoft.VisualStudioCode`,
+  `Microsoft.WindowsTerminal`, `glzr-io.glazewm`, `karlstav.cava`,
+  `LGUG2Z.whkd`, `StartIsBack.StartAllBack`, `winaero.tweaker`,
+  `Microsoft.DotNet.SDK.10`, scoop `vcredist2022`.
+- Never listed (winget): `Bitwarden.BWS`, `CitroLabs.EgoLite`,
+  `CXWorld.CapFrameX`, `Devolutions.UniGetUI`, `dorssel.usbipd-win`,
+  `FilesCommunity.Files`, `Google.GeminiDesktop`, `Intel.PresentMon` (+
+  `.Console`), `MicaForEveryone.MicaForEveryone`, `Microsoft.OpenJDK.25`,
+  `NirSoft.ShellExView`, `OlegDanilov.RapidEnvironmentEditor`,
+  `OpenAI.ChatGPT`, `PlummersSoftwareLLC.TMOG`, `T3Tools.T3Code`,
+  `Zen-Team.Zen-Browser.Twilight`; Store: iCloud, Character Map UWP.
+- Never listed (scoop): `caddy`, `fontget` (+ bucket), `mdcat` (DotForge
+  owns it), `php85`, `vivetool`.
+- Native installs to record as `via: native`: Claude desktop?, Bun, Dia,
+  Perplexity, Jump Desktop, Zebar, Stardock Object Desktop, Knossos.NET,
+  Herdr, Codex app.
+- uv tools: `pytest`, `routeros-lsp`, `sara`, `ty`. pipx: move `beets`,
+  `glances`, `rich-cli` to uv and drop scoop `pipx`?
+
+### F. Config not under chezmoi (separate follow-up)
+
+- `~/.config/process-compose` is a plain copy, not the junction `links.yaml`
+  asks for (identical today). Replace it with the junction.
+- Unmanaged small configs: `broot`, `fastfetch`, `fzf`, `glow`, `less`,
+  `superfile` (config + hotkeys), `vivid`, `gnupg/gpg-agent.conf`,
+  `~/.local/bin/Typora.cmd`. Not yet checked: Windows Terminal, PowerToys,
+  Notepad++, Zed (`~/.config/zed` exists, unmanaged), Espanso.
+
+## Order of work
+
+1. You review this spec and settle A–E.
+2. DotForge changes (PSFzf prefer, InstallVia if any, choco/pip), in the
+   DotForge repo.
+3. Convert `packages.yaml` to the inventory format with the settled entries;
+   update the packages script; add `scripts/Test-Packages.ps1`.
+4. Uninstall the removals (listed back to you first). Section C is done.
+5. Run the drift check until it's clean, then commit.
