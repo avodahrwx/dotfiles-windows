@@ -5,7 +5,7 @@
       "repo": "anthropics/claude-plugins-official"
     },
     "installLocation": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\marketplaces\\claude-plugins-official",
-    "lastUpdated": "2026-11-16T15:26:07.320Z"
+    "lastUpdated": "2026-12-24T15:01:04.601Z"
   },
   "claude-hud": {
     "source": {
@@ -14,5 +14,21 @@
     },
     "installLocation": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\marketplaces\\claude-hud",
     "lastUpdated": "2026-10-21T23:51:29.751Z"
+  },
+  "claude-themes": {
+    "source": {
+      "source": "github",
+      "repo": "matcra587/claude-themes"
+    },
+    "installLocation": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\marketplaces\\claude-themes",
+    "lastUpdated": "2026-11-16T19:15:01.688Z"
+  },
+  "yasb-skills": {
+    "source": {
+      "source": "github",
+      "repo": "amnweb/yasb-skills"
+    },
+    "installLocation": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\marketplaces\\yasb-skills",
+    "lastUpdated": "2026-12-12T13:39:12.665Z"
   }
 }

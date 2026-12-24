@@ -34,21 +34,29 @@
     "context7@claude-plugins-official": [
       {
         "scope": "user",
-        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\claude-plugins-official\\context7\\b5b01ac4f889",
-        "version": "b5b01ac4f889",
+        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\claude-plugins-official\\context7\\c9308d8f85c0",
+        "version": "c9308d8f85c0",
         "installedAt": "2026-06-15T21:55:08.721Z",
-        "lastUpdated": "2026-11-14T15:21:37.760Z",
-        "gitCommitSha": "b5b01ac4f889fec0c4c6bb89f27ca7c8574473f6"
+        "lastUpdated": "2026-12-21T15:19:12.074Z",
+        "gitCommitSha": "c9308d8f85c000000000f9626e1ab5edf3e18c98",
+        "entryDeclarations": {
+          "strict": true,
+          "relativeSource": "./external_plugins/context7"
+        }
       }
     ],
     "skill-creator@claude-plugins-official": [
       {
         "scope": "user",
-        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\claude-plugins-official\\skill-creator\\b5b01ac4f889",
-        "version": "b5b01ac4f889",
+        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\claude-plugins-official\\skill-creator\\c9308d8f85c0",
+        "version": "c9308d8f85c0",
         "installedAt": "2026-06-15T21:55:08.798Z",
-        "lastUpdated": "2026-11-14T15:21:37.746Z",
-        "gitCommitSha": "b5b01ac4f889fec0c4c6bb89f27ca7c8574473f6"
+        "lastUpdated": "2026-12-21T15:19:12.088Z",
+        "gitCommitSha": "c9308d8f85c000000000f9626e1ab5edf3e18c98",
+        "entryDeclarations": {
+          "strict": true,
+          "relativeSource": "./plugins/skill-creator"
+        }
       }
     ],
     "code-simplifier@claude-plugins-official": [
@@ -84,11 +92,15 @@
     "security-guidance@claude-plugins-official": [
       {
         "scope": "user",
-        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\claude-plugins-official\\security-guidance\\2.0.20",
-        "version": "2.0.20",
+        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\claude-plugins-official\\security-guidance\\2.0.27",
+        "version": "2.0.27",
         "installedAt": "2026-06-15T21:55:09.068Z",
-        "lastUpdated": "2026-11-14T15:21:37.728Z",
-        "gitCommitSha": "b5b01ac4f889fec0c4c6bb89f27ca7c8574473f6"
+        "lastUpdated": "2026-12-16T14:50:06.512Z",
+        "gitCommitSha": "2495147df4e7000000004bf3b72715ec153240aa",
+        "entryDeclarations": {
+          "strict": true,
+          "relativeSource": "./plugins/security-guidance"
+        }
       }
     ],
     "typescript-lsp@claude-plugins-official": [
@@ -168,7 +180,39 @@
         "version": "0.12.1",
         "installedAt": "2026-06-21T00:06:49.293Z",
         "lastUpdated": "2026-10-21T23:51:29.763Z",
-        "gitCommitSha": "3e4e6b4a26e4a4263c6e0b8d60b5f124de4d84f0"
+        "gitCommitSha": "3e4e6b4a26e4a4263c6e0b8d60b5f124de4d84f0",
+        "entryDeclarations": {
+          "strict": true,
+          "relativeSource": "./"
+        }
+      }
+    ],
+    "catppuccin@claude-themes": [
+      {
+        "scope": "user",
+        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\claude-themes\\catppuccin\\0.2.2",
+        "version": "0.2.2",
+        "installedAt": "2026-11-16T19:15:03.096Z",
+        "lastUpdated": "2026-11-16T19:15:03.096Z",
+        "gitCommitSha": "8c3b74f7ec1b3d55cdafc0b18c3d84c21f242745",
+        "entryDeclarations": {
+          "strict": true,
+          "relativeSource": "./plugins/catppuccin"
+        }
+      }
+    ],
+    "yasb@yasb-skills": [
+      {
+        "scope": "user",
+        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\yasb-skills\\yasb\\1.4.0",
+        "version": "1.4.0",
+        "installedAt": "2026-12-02T13:28:32.330Z",
+        "lastUpdated": "2026-12-12T13:39:14.248Z",
+        "gitCommitSha": "7180dfed6d2ee1710542df11c6f05364f45a5b12",
+        "entryDeclarations": {
+          "strict": true,
+          "relativeSource": "./plugins/yasb"
+        }
       }
     ]
   }

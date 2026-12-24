@@ -25,6 +25,29 @@
             "statusMessage": "Waiting for you to OK a window..."
           }
         ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
+              "claude",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
       }
     ],
     "PostToolUse": [
@@ -37,6 +60,29 @@
             "shell": "powershell",
             "statusMessage": "Opening doc in Typora...",
             "async": true
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
+              "claude",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
           }
         ]
       }
@@ -60,6 +106,345 @@
             "type": "command",
             "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"$HOME\\.config\\claude\\hooks\\claude-notify.ps1\"",
             "shell": "powershell"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
+              "claude",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
+              "claude",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
+              "claude",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
+              "claude",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
+              "claude",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
+              "claude",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "TeammateIdle": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
+              "claude",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
+              "claude",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
+              "claude",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
+              "claude",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Elicitation": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
+              "claude",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "ElicitationResult": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
+              "claude",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
+              "claude",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolBatch": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
+              "claude",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
           }
         ]
       }
@@ -91,7 +476,9 @@
     "rust-analyzer-lsp@claude-plugins-official": true,
     "clangd-lsp@claude-plugins-official": true,
     "lua-lsp@claude-plugins-official": true,
-    "claude-hud@claude-hud": true
+    "claude-hud@claude-hud": true,
+    "catppuccin@claude-themes": true,
+    "yasb@yasb-skills": true
   },
   "extraKnownMarketplaces": {
     "claude-hud": {
@@ -99,18 +486,31 @@
         "source": "github",
         "repo": "jarrodwatts/claude-hud"
       }
+    },
+    "claude-themes": {
+      "source": {
+        "source": "github",
+        "repo": "matcra587/claude-themes"
+      }
+    },
+    "yasb-skills": {
+      "source": {
+        "source": "github",
+        "repo": "amnweb/yasb-skills"
+      }
     }
   },
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "medium"
+      "effortLevel": "medium",
+      "autoCompactWindow": 600000
     }
   },
   "dialogExpiry": "never",
   "autoUpdatesChannel": "latest",
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
-  "theme": "custom:catppuccin-mocha",
+  "theme": "custom:catppuccin:catppuccin-mocha",
   "editorMode": "normal",
   "verbose": true,
   "preferredNotifChannel": "auto",
@@ -150,5 +550,6 @@
       "**Org-specific CLIs**: None configured — project-specific tooling observed: scoop/winget/choco (package managers), PSResourceGet/Publish-PSResource (PowerShell Gallery publishing), gh (GitHub CLI for releases), Pester 6 (test runner), rustup/cargo (toolchain, used outside Claude per shell history)",
       "**routine under simsrw73/ prefix**: routine build/test/publish-to-local-gallery actions scoped to simsrw73/DotForge are low-risk; real PSGallery publishes and GitHub releases still require the documented tag-first sequence and explicit confirmation"
     ]
-  }
+  },
+  "model": "opus"
 }
