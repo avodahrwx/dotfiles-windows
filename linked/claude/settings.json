@@ -3,7 +3,7 @@
   "skillListingBudgetFraction": 0.02,
   "env": {
     "CLAUDE_CODE_USE_POWERSHELL_TOOL": "1",
-    "CLAUDE_CODE_GIT_BASH_PATH": "C:\\Users\\simsrw73\\.local\\share\\scoop\\apps\\git\\current\\bin\\bash.exe"
+    "CLAUDE_CODE_GIT_BASH_PATH": "C:\\Program Files\\Git\\bin\\bash.exe"
   },
   "permissions": {
     "allow": [],

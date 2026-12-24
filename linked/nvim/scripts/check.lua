@@ -417,7 +417,7 @@ end)
 
 test('lldb-dap gets Python 3.14 on PATH but no PYTHONHOME (it would leak into the program)', function()
   local tools = require('config.tools')
-  ok(tools.lldb_python and tools.lldb_python:find('%-64$'), 'expected the 64-bit Python 3.14: ' .. tostring(tools.lldb_python))
+  ok(tools.lldb_python and tools.lldb_python:find('cpython%-3%.14%-windows%-x86_64%-none$'), 'expected uv\'s 64-bit Python 3.14: ' .. tostring(tools.lldb_python))
   local env = (require('dap').adapters.lldb.options or {}).env or {}
   local path, home
   for _, item in ipairs(env) do

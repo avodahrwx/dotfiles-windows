@@ -113,14 +113,18 @@ if (Get-Command fnm -ErrorAction SilentlyContinue) {
 }
 else { Write-Warning 'fnm not found; skipping node and npm packages' }
 
-# --- python (Python install manager)
-if (Get-Command py -ErrorAction SilentlyContinue) {
+# uv's folders as DotForge's uv record sets them (this script runs without the profile).
+$env:UV_CACHE_DIR = Join-Path $HOME '.cache\uv'
+$env:UV_TOOL_DIR = Join-Path $HOME '.local\share\uv\tools'
+$env:UV_PYTHON_INSTALL_DIR = Join-Path $HOME '.local\share\uv\python'
+
+# --- python (uv; a no-op for a version already installed)
+if (Get-Command uv -ErrorAction SilentlyContinue) {
 {{- range .packages.python }}
-    py -V:{{ . }} -c 'pass' *> $null
-    if ($LASTEXITCODE -ne 0) { py install {{ . }} }
+    uv python install {{ . }}
 {{- end }}
 }
-else { Write-Warning 'py not found; skipping python versions' }
+else { Write-Warning 'uv not found; skipping python versions' }
 
 # --- pipx and uv tools
 $env:PIPX_HOME = Join-Path $HOME '.local\share\pipx'

@@ -12,8 +12,6 @@ packages:
         url: https://github.com/psmux/scoop-psmux
       - name: tmuxpanel
         url: https://github.com/marlocarlo/scoop-tmuxpanel
-      - name: insomnia
-        url: https://github.com/insomnimus/scoop-bucket
     apps:
       # added 2026-10-18 before reinstall (installed but unlisted)
       - btop-lhm
@@ -26,7 +24,6 @@ packages:
       - ov
       - peco
       - poppler
-      - insomnia/ps-dotenv
       - shellcheck
       - shfmt
       - smartmontools
@@ -64,7 +61,6 @@ packages:
       - fzf
       - gdu
       - ghostscript
-      - git
       - git-crypt
       - git-filter-repo
       - gitleaks
@@ -83,7 +79,6 @@ packages:
       - less
       - libwebp
       - llvm
-      - lsd
       - lua-language-server
       - mandoc
       - mediainfo
@@ -131,7 +126,6 @@ packages:
       - AntibodySoftware.WizTree
       - Appest.TickTick
       - appmakes.Typora
-      - astral-sh.uv
       - Bitwarden.Bitwarden
       - Bitwarden.CLI
       - Blizzard.BattleNet
@@ -240,6 +234,7 @@ packages:
       - AmN.yasb
       # machine scope: only a Program Files install gets AutoHotkey64_UIA.exe (process-compose)
       - AutoHotkey.AutoHotkey
+      - Git.Git
       # git's gpg.program points at C:/Program Files/GnuPG/bin/gpg.exe
       - GnuPG.Gpg4win
       - LGUG2Z.komorebi
@@ -257,7 +252,6 @@ packages:
     - Microsoft.WinGet.CommandNotFound
     - NerdFonts
     - Pester
-    - posh-git
     - powershell-yaml
     - PSEverything
     - PSFzf
@@ -265,7 +259,6 @@ packages:
     - PSSQLite
     - PSWindowsUpdate
     - PwshSpectreConsole
-    - Terminal-Icons
 
   # cargo install (needs Rustlang.Rustup from winget). git: installs from a repo.
   cargo:
@@ -292,11 +285,12 @@ packages:
       - vscode-langservers-extracted
       - yaml-language-server
 
-  # Python via the Python install manager (Python.PythonInstallManager from winget).
+  # Extra Pythons, installed with uv. The default python.exe is DotForge's (python
+  # record: uv python install --default).
   python:
     - "3.14" # Neovim: LLVM's lldb-dap embeds Python 3.14 (linked/nvim/lua/config/tools.lua)
 
-  # pipx from scoop; uv from winget (astral-sh.uv).
+  # pipx from scoop; uv from Astral's installer (DotForge's uv record).
   pipx:
     - beets
     - glances

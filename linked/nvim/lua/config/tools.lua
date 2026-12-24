@@ -10,12 +10,14 @@ M.js_debug = M.share .. '/js-debug/src/dapDebugServer.js'
 
 -- LLVM's liblldb embeds Python 3.14 (python314.dll). Windows would otherwise
 -- load the first python314.dll on PATH (YASB ships one without the standard
--- library) and lldb-dap dies with "No module named 'encodings'". The Python
--- install manager puts 3.14 here (64-bit, like LLVM); nil if it isn't
--- installed. Keep in step with `python:` in packages.yaml.
+-- library) and lldb-dap dies with "No module named 'encodings'". uv keeps
+-- 3.14 (64-bit, like LLVM) behind a junction named for the minor version, so
+-- patch updates don't move it; nil if it isn't installed. Keep in step with
+-- `python:` in packages.yaml.
 M.lldb_python = (function()
-  local base = vim.env.LOCALAPPDATA and (vim.fs.normalize(vim.env.LOCALAPPDATA) .. '/Python') or ''
-  local dir = base .. '/pythoncore-3.14-64'
+  local base = vim.env.UV_PYTHON_INSTALL_DIR
+    or ((vim.env.XDG_DATA_HOME or (vim.env.USERPROFILE .. '/.local/share')) .. '/uv/python')
+  local dir = vim.fs.normalize(base) .. '/cpython-3.14-windows-x86_64-none'
   if vim.uv.fs_stat(dir .. '/python314.dll') then return dir end
 end)()
 

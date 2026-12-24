@@ -97,16 +97,19 @@ Defaults are my recommendation; strike through or change what you disagree with.
 
 | Item | Now | Recommendation |
 |---|---|---|
-| gh | list: winget; DotForge: scoop; both installed (winget wins on PATH) | winget now wins in DotForge too (InstallOrder). Uninstall scoop `gh` |
-| uv | list: winget; DotForge: scoop; native copy also installed (wins on PATH) | native: DotForge's uv record now has Astral's installer, preferred, and avoids scoop (its manifest sets UV_CACHE_DIR, UV_TOOL_DIR, UV_PYTHON_INSTALL_DIR). Uninstall winget `astral-sh.uv` |
+| gh | list: winget; DotForge: scoop; both installed (winget wins on PATH) | winget now wins in DotForge too (InstallOrder). Scoop `gh` uninstalled 2026-12-23 |
+| uv | list: winget; DotForge: scoop; native copy also installed (wins on PATH) | native: DotForge's uv record now has Astral's installer, preferred, and avoids scoop (its manifest sets UV_CACHE_DIR, UV_TOOL_DIR, UV_PYTHON_INSTALL_DIR). Winget `astral-sh.uv` uninstalled and dropped from the list 2026-12-23. Until the packages script calls DotForge, a fresh machine has no uv, and the uv tools step skips with a warning |
 | fnm | list: winget; DotForge: scoop; only winget installed | winget: scoop's manifest sets FNM_DIR, so DotForge's record now avoids scoop. Nothing to uninstall |
-| PSFzf | psgallery; DotForge would pick scoop | `install.prefer: psgallery` in DotForge's PSFzf record (a module belongs in the Gallery) |
-| choco | requested, not installed, "no package in any source" | drop from `Tools`, or install it by hand (bootstrap) |
-| pip | requested; Python install manager doesn't put pip.exe on PATH | look into it in DotForge (`py -m pip` wrapper?) |
+| PSFzf | psgallery; DotForge would pick scoop | Done: `install.prefer: psgallery` in DotForge's record |
+| choco | requested, not installed, "no package in any source" | Chocolatey's own installer (`https://community.chocolatey.org/install.ps1`). DotForge's script source can't run it yet (needs admin, installs outside home): DotForge T-96 |
+| pip | requested; Python install manager doesn't put pip.exe on PATH | Done: uv owns Python (`uv pip`, `uv tool`), so `ExcludeTools = @('pip')` |
+| python | Python install manager (3.14 for lldb-dap) and uv (default 3.15) | Done: uv only. DotForge's python record prefers uv; the packages script installs `python:` with `uv python install`; Neovim finds uv's 3.14 (`cpython-3.14-windows-x86_64-none`). Install manager and its 3.14 uninstalled; `%LOCALAPPDATA%\Python` (500 MB of downloads) left |
+| Pinned runtimes | DotForge's tools run on the user's default Python and Node | Open: DotForge T-97 (pin them for DotForge's tools, isolated from the user's own versions) |
+| git | scoop | winget `Git.Git`, machine scope. Same system settings as scoop's (autocrlf true, GCM). Done 2026-12-24: installed, `CLAUDE_CODE_GIT_BASH_PATH` and `YAZI_FILE_ONE` repointed (user-env script and Claude settings), scoop `git` uninstalled |
 | claude-code, mdcat, mdv | requested, installed, not in chezmoi | nothing: DotForge owns them now |
-| posh-git, Terminal-Icons, ps-dotenv, lsd | dropped in DotForge config, still in `packages.yaml` | remove from the list and uninstall |
-| zellij, psmux, catppuccin-whiskers | cargo installs (zellij/psmux also in scoop) | scoop only for zellij/psmux; whiskers: keep or onboard to DotForge |
-| wpmctl, wpmd | cargo, wpm replaced by process-compose | uninstall |
+| posh-git, Terminal-Icons, ps-dotenv, lsd | dropped in DotForge config, still in `packages.yaml` | Done: off the list and uninstalled; `insomnia` bucket removed |
+| zellij, psmux, catppuccin-whiskers | cargo installs (zellij/psmux also in scoop) | Done: cargo zellij and psmux uninstalled (scoop's remain). whiskers stays in cargo |
+| wpmctl, wpmd | cargo, wpm replaced by process-compose | Done: uninstalled |
 
 ### B. Cargo and Visual Studio
 

@@ -18,11 +18,11 @@ $vars.KOMOREBI_CONFIG_HOME = Join-Path $HOME '.config\komorebi'
 $vars.GNUPGHOME = Join-Path $HOME '.config\gnupg'
 # Claude Code, also when started outside pwsh (desktop app, editors).
 $vars.CLAUDE_CONFIG_DIR = Join-Path $HOME '.config\claude'
-$vars.CLAUDE_CODE_GIT_BASH_PATH = Join-Path $vars.SCOOP 'apps\git\current\bin\bash.exe'
+$vars.CLAUDE_CODE_GIT_BASH_PATH = Join-Path $env:ProgramFiles 'Git\bin\bash.exe'
 # yazi, also when started outside pwsh (Flow Launcher, a Terminal profile):
 # without these it reads %APPDATA%\yazi\config and has no file(1) for MIME types.
 $vars.YAZI_CONFIG_HOME = Join-Path $HOME '.config\yazi'
-$vars.YAZI_FILE_ONE = Join-Path $vars.SCOOP 'apps\git\current\usr\bin\file.exe'
+$vars.YAZI_FILE_ONE = Join-Path $env:ProgramFiles 'Git\usr\bin\file.exe'
 
 # Written to the registry with one broadcast at the end: SetEnvironmentVariable
 # broadcasts on every call and waits on slow windows (seconds per variable).
