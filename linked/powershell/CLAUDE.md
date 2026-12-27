@@ -9,7 +9,7 @@ Documents/PowerShell/
 ├── profile.ps1              # Main entry point — sourced by $PROFILE
 └── ProfileModules/
     ├── Env.ps1              # Profile-wide env vars (XDG dirs, PATH, PAGER, EDITOR)
-    ├── Aliases.ps1          # Non-tool aliases (printenv, touch, rmrf, ssh-copy-id)
+    ├── Aliases.ps1          # Non-tool aliases (printenv, touch, ssh-copy-id)
     ├── Functions.ps1        # Non-tool utilities (Test-AdminRole, Update-AllModules, Show-*, cd...)
     ├── Completers.ps1       # Microsoft.WinGet.CommandNotFound import (guarded)
     ├── PSReadline.ps1       # PSReadLine options and key handlers
