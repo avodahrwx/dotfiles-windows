@@ -151,6 +151,24 @@ Describe 'Blocked links' {
         Get-Content "$path\f.txt" | Should -Be 'hi'
         @(Get-ChildItem $TestDrive | Where-Object Name -like "$(Split-Path -Leaf $path).*").Count | Should -Be 0
     }
+    It 'replaces a read-only link, as OneDrive marks them, and keeps it read-only' {
+        Mock -ModuleName Dotfiles Test-LinkBlocked { $Path -notlike '*.new-*' }
+        [IO.File]::SetAttributes($path, [IO.FileAttributes]::ReadOnly)
+        try {
+            Set-DirectoryLink -Path $path -Target $target | Should -Be 'renewed'
+            [IO.File]::GetAttributes($path).HasFlag([IO.FileAttributes]::ReadOnly) | Should -BeTrue
+            @(Get-ChildItem $TestDrive | Where-Object Name -like "$(Split-Path -Leaf $path).*").Count | Should -Be 0
+        }
+        finally { Get-ChildItem $TestDrive | Where-Object LinkType | ForEach-Object { [IO.File]::SetAttributes($_.FullName, 'Normal') } }
+    }
+    It 'relinks a read-only link pointing elsewhere' {
+        $other = Join-Path $TestDrive "other $(New-Guid)"
+        New-Item -ItemType Directory $other | Out-Null
+        [IO.File]::SetAttributes($path, [IO.FileAttributes]::ReadOnly)
+        try { Set-DirectoryLink -Path $path -Target $other | Should -Be 'relinked' }
+        finally { [IO.File]::SetAttributes($path, 'Normal') }
+        (Get-Item $path).Target | Should -Be $other
+    }
 }
 
 Describe 'Move-IntoLinked' {

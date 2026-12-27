@@ -172,8 +172,8 @@ dropped from the list.
 
 ### F. Config not under chezmoi (separate follow-up)
 
-- `~/.config/process-compose` is a plain copy, not the junction `links.yaml`
-  asks for (identical today). Replace it with the junction.
+- `~/.config/process-compose`: done 2026-12-27, now the junction `links.yaml`
+  asks for.
 - Unmanaged small configs: `broot`, `fastfetch`, `fzf`, `glow`, `less`,
   `superfile` (config + hotkeys), `vivid`, `gnupg/gpg-agent.conf`,
   `~/.local/bin/Typora.cmd`. Not yet checked: Windows Terminal, PowerToys,

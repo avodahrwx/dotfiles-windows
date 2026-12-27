@@ -70,6 +70,7 @@ function Set-DirectoryLink {
         $current = [IO.Path]::GetFullPath(@($item.Target)[0]).TrimEnd('\')
         if ($current -ieq $Target) {
             if (-not (Test-LinkBlocked $Path)) { return 'unchanged' }
+            $readOnly = [IO.File]::GetAttributes($Path).HasFlag([IO.FileAttributes]::ReadOnly)
             $new = "$Path.new-$PID"
             $old = "$Path.old-$PID"
             New-Item -ItemType $item.LinkType -Path $new -Target $Target -ErrorAction Stop | Out-Null
@@ -78,9 +79,13 @@ function Set-DirectoryLink {
             catch { [IO.Directory]::Delete($new, $false); throw }
             try { [IO.Directory]::Move($new, $Path) }
             catch { [IO.Directory]::Move($old, $Path); [IO.Directory]::Delete($new, $false); throw }
+            # A read-only link (OneDrive marks them) can't be deleted until that's cleared.
+            if ($readOnly) { [IO.File]::SetAttributes($old, [IO.FileAttributes]::Normal) }
             [IO.Directory]::Delete($old, $false)
+            if ($readOnly) { [IO.File]::SetAttributes($Path, [IO.FileAttributes]::ReadOnly) }
             return 'renewed'
         }
+        if ($item.Attributes.HasFlag([IO.FileAttributes]::ReadOnly)) { [IO.File]::SetAttributes($Path, [IO.FileAttributes]::Normal) }
         $item.Delete()   # removes only the link, never the old target's contents
         $result = 'relinked'
     }
