@@ -41,6 +41,9 @@ The source lives at `~/.local/share/chezmoi`. `chezmoi cd` opens a shell there.
 
 ## Add an app
 
+Command-line tools DotForge knows: request them in `linked/dotforge/config.psd1`, and
+`chezmoi apply` installs them through DotForge. For everything else:
+
 Add it to `home/.chezmoidata/packages.yaml` (scoop, winget `user` or
 `elevated`, `msstore`, `cargo`, `node.npm`, `bun`, `python`, `uvtools`, `pwsh`), then
 `chezmoi apply`. Apps under `native` are only reported when missing.

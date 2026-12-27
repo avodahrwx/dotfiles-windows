@@ -19,7 +19,8 @@
         'moor', 'ov', 'vcpkg', 'vivid', 'claude-code'
     )
     # pip comes with +python-dev; uv owns Python here (uv pip, uv tool), so no pip on PATH.
-    ExcludeTools = @('pip')
+    # pipx comes with a group too; its apps moved to uv tool.
+    ExcludeTools = @('pip', 'pipx')
     Defaults = @{ 'project-env' = 'mise' }
     # Vendor installers first, then winget, then scoop: scoop's manifests can reset
     # environment variables on update that DotForge needs to own.

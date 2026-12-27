@@ -1,7 +1,8 @@
 # Package ownership: DotForge for CLI tools, one app inventory for the rest
 
 Date: 2026-12-08. Status: sections A to E decided; the
-drift check is built (`scripts/Test-Packages.ps1`, 2026-12-27), the inventory format isn't.
+drift check is built (`scripts/Test-Packages.ps1`, 2026-12-27), and the packages script
+installs DotForge's tools (not yet run on a new PC); the inventory format isn't.
 
 ## Problem
 
@@ -89,6 +90,10 @@ comparison done for this spec:
 - Installed but neither listed nor owned by DotForge, minus `ignore`.
 - The same command from two or more sources, and which one wins on PATH.
 - An app that is both listed and requested in DotForge (it must be in one place only).
+
+Built 2026-12-27. The config is passed to `Start-DFSession` from the repo, because the
+packages script runs before the links exist. 30 shared apps left `packages.yaml`; `curl`,
+`PSFzf`, `dust` and `smartmontools` stay, for the reasons at the top of that file.
 
 ## Migration decisions
 

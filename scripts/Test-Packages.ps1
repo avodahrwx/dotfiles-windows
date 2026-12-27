@@ -5,7 +5,8 @@ Compares packages.yaml and DotForge's requests with what is installed. Changes n
 
 .DESCRIPTION
 Reports:
-  Missing    listed but not installed: the next chezmoi apply installs it (native apps: you do)
+  Missing    listed, or requested in DotForge, but not installed: the next chezmoi apply
+             installs it (native apps: you do)
   Unlisted   installed, but not listed, not DotForge's and not under ignore
   Source     installed from somewhere other than the list says
   Duplicate  a command that two package managers provide; the first one runs
@@ -93,15 +94,17 @@ $readers = [ordered]@{
         $json = pwsh -NoProfile -Command {
             Import-Module DotForge
             Start-DFSession *> $null
-            $wanted = @(Get-DFToolStatus | Where-Object State -ne 'Excluded' | ForEach-Object Name)
+            $status = @(Get-DFToolStatus | Where-Object State -ne 'Excluded')
+            $wanted = @($status | ForEach-Object Name)
+            $absent = @($status | Where-Object State -notin 'Active' | ForEach-Object { [pscustomobject]@{ M = 'dotforge'; I = $_.Name; S = "$($_.State)" } })
             $out = foreach ($t in Get-DFTool | Where-Object name -in $wanted) {
-                foreach ($k in $t.packages.PSObject.Properties) { $id = $k.Value -is [string] ? $k.Value : $k.Value.id; [pscustomobject]@{ M = $k.Name; I = $id } }
+                foreach ($k in $t.packages.PSObject.Properties) { $id = $k.Value -is [string] ? $k.Value : $k.Value.id; [pscustomobject]@{ M = $k.Name; I = $id; S = '' } }
             }
-            ConvertTo-Json @($out) -Compress
+            ConvertTo-Json (@($out) + $absent) -Compress
         } -OutputFormat Text 6>$null
         if (-not $json) { throw 'DotForge reported no tools' }
         $managers = @{ pypi = 'uv'; crates = 'cargo' }
-        $json | ConvertFrom-Json | ForEach-Object { @{ M = $managers[$_.M] ?? $_.M; I = $_.M -eq 'scoop' ? ($_.I -split '/')[-1] : $_.I; S = '' } }
+        $json | ConvertFrom-Json | ForEach-Object { @{ M = $managers[$_.M] ?? $_.M; I = $_.M -eq 'scoop' ? ($_.I -split '/')[-1] : $_.I; S = $_.S } }
     }
 }
 $jobs = [ordered]@{}
@@ -115,7 +118,8 @@ foreach ($name in $jobs.Keys) {
     if (-not $read[$name] -and $name -notin $unread) { $unread += $name; Write-Warning "$name reported nothing" }
 }
 $jobs.Values | Remove-Job -Force
-$owned = $read.dotforge
+$owned = @($read.dotforge | Where-Object Manager -ne 'dotforge')
+$absentTools = @($read.dotforge | Where-Object Manager -eq 'dotforge')
 $installed = @($readers.Keys | Where-Object { $_ -ne 'dotforge' } | ForEach-Object { $read[$_] }) + @(
     foreach ($a in $p.native) {
         $check = [Environment]::ExpandEnvironmentVariables($a.check) -replace '^~', $HOME
@@ -125,7 +129,9 @@ $installed = @($readers.Keys | Where-Object { $_ -ne 'dotforge' } | ForEach-Obje
 )
 # A manager that couldn't be read would make everything it lists look missing.
 $skip = $unread | ForEach-Object { $_ -eq 'winget' ? @('winget', 'msstore') : $_ }
-$drift = @(Compare-Package -Listed @($listed | Where-Object Manager -notin $skip) -Installed $installed -Owned $owned -Ignore $p.ignore)
+$drift = @(Compare-Package -Listed @($listed | Where-Object Manager -notin $skip) -Installed $installed -Owned $owned -Ignore $p.ignore) + @(
+    foreach ($t in $absentTools) { [pscustomobject]@{ Kind = 'Missing'; Manager = 'dotforge'; Id = $t.Id; Detail = $t.Source.ToLowerInvariant() } }
+)
 
 # --- the same command from two managers, in the saved PATH's order
 $ownerOf = @{
@@ -141,7 +147,7 @@ foreach ($dir in @($saved) + $fnmDefault) {
 $duplicates = @(Find-DuplicateCommand -Folder $folders)
 
 # --- report
-$titles = [ordered]@{ Missing = 'Listed but not installed'; Unlisted = 'Installed but not listed'; Source = 'Installed from another source' }
+$titles = [ordered]@{ Missing = 'Listed or requested, but not installed'; Unlisted = 'Installed but not listed'; Source = 'Installed from another source' }
 foreach ($kind in $titles.Keys) {
     $rows = @($drift | Where-Object Kind -eq $kind)
     if (-not $rows) { continue }

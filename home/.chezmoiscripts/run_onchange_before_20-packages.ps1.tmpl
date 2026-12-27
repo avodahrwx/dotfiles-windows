@@ -1,4 +1,5 @@
 # packages hash: {{ .packages | toJson | sha256sum }}
+# DotForge config hash: {{ include (joinPath .chezmoi.workingTree "linked" "dotforge" "config.psd1") | sha256sum }}
 $ErrorActionPreference = 'Stop'
 Import-Module '{{ joinPath .chezmoi.workingTree "lib" "Dotfiles.psm1" }}' -Force
 
@@ -91,7 +92,30 @@ elseif (-not $hasVC -and (Get-Command winget -ErrorAction SilentlyContinue)) {
 }
 elseif (-not $hasVC) { Write-Warning 'no C++ build tools and no winget; cargo installs will fail without the MSVC linker' }
 
-# --- cargo (rustup from winget)
+# Tools installed above land on PATH only for new processes; add their dirs here.
+$env:PATH = @(
+    (Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\Links')
+    (Join-Path $env:LOCALAPPDATA 'Microsoft\WindowsApps')
+    (Join-Path $env:SCOOP 'shims')
+    (Join-Path $HOME '.local\bin')
+    $env:PATH
+) -join ';'
+
+# --- the tools DotForge's config requests (before cargo, node and uv below: rustup, fnm and
+# uv come from here). A process of its own, because a session changes environment variables.
+# The config is read from the repo: on a new PC ~/.config/dotforge isn't linked yet.
+pwsh -NoProfile -Command {
+    param($file)
+    $ErrorActionPreference = 'Stop'
+    Import-Module DotForge
+    $config = Import-PowerShellDataFile -LiteralPath $file
+    $config.ShowBanner = $false
+    Start-DFSession -Config $config *> $null
+    Install-DFTool -Missing -UseDefaults
+} -args '{{ joinPath .chezmoi.workingTree "linked" "dotforge" "config.psd1" }}'
+if ($LASTEXITCODE) { Write-Warning 'DotForge could not install its tools; run Install-DFTool -Missing in a new terminal' }
+
+# --- cargo (rustup from DotForge)
 $cargo = Join-Path $env:CARGO_HOME 'bin\cargo.exe'
 if (-not (Test-Path $cargo)) { $cargo = (Get-Command cargo -ErrorAction SilentlyContinue).Source }
 if ($cargo) {
@@ -105,15 +129,6 @@ if ($cargo) {
 {{- end }}
 }
 else { Write-Warning 'cargo not found; skipping cargo crates (install rustup, then re-run chezmoi apply)' }
-
-# Tools installed above land on PATH only for new processes; add their dirs here.
-$env:PATH = @(
-    (Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\Links')
-    (Join-Path $env:LOCALAPPDATA 'Microsoft\WindowsApps')
-    (Join-Path $env:SCOOP 'shims')
-    (Join-Path $HOME '.local\bin')
-    $env:PATH
-) -join ';'
 
 # --- node (fnm) + global npm packages
 $env:FNM_DIR = Join-Path $HOME '.local\share\fnm'
