@@ -299,6 +299,7 @@ packages:
     - GoogleFonts
     - ImportExcel
     - Microsoft.PowerShell.PlatyPS
+    - Microsoft.PowerShell.SecretManagement
     - Microsoft.WinGet.Client
     - Microsoft.WinGet.CommandNotFound
     - NerdFonts
@@ -310,10 +311,12 @@ packages:
     - PSSQLite
     - PSWindowsUpdate
     - PwshSpectreConsole
+    - Scoop
 
   # cargo install (needs Rustlang.Rustup from winget). git: installs from a repo.
   cargo:
     - crate: choose
+    - crate: ondisk
     - crate: rustscan
     - crate: sd
 

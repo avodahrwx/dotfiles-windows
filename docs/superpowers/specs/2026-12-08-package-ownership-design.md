@@ -109,7 +109,7 @@ Defaults are my recommendation; strike through or change what you disagree with.
 | git | scoop | winget `Git.Git`, machine scope. Same system settings as scoop's (autocrlf true, GCM). Done 2026-12-24: installed, `CLAUDE_CODE_GIT_BASH_PATH` and `YAZI_FILE_ONE` repointed (user-env script and Claude settings), scoop `git` uninstalled |
 | claude-code, mdcat, mdv | requested, installed, not in chezmoi | nothing: DotForge owns them now |
 | posh-git, Terminal-Icons, ps-dotenv, lsd | dropped in DotForge config, still in `packages.yaml` | Done: off the list and uninstalled; `insomnia` bucket removed |
-| zellij, psmux, catppuccin-whiskers | cargo installs (zellij/psmux also in scoop) | Done: cargo zellij and psmux uninstalled (scoop's remain). whiskers stays in cargo |
+| zellij, psmux, catppuccin-whiskers | cargo installs (zellij/psmux also in scoop) | Done: cargo zellij and psmux uninstalled (scoop's remain). whiskers uninstalled 2026-12-27 |
 | wpmctl, wpmd | cargo, wpm replaced by process-compose | Done: uninstalled |
 
 ### B. Cargo and Visual Studio (done 2026-12-24)
@@ -156,8 +156,8 @@ dropped from the list.
   `PlummersSoftwareLLC.TMOG`, `T3Tools.T3Code`, `Tailscale.Tailscale`,
   `topgrade-rs.topgrade`, `Anomaly.OpenCode.Desktop`, `Intel.PresentMon.Console`; Store: iCloud; scoop: `caddy`,
   `fontget`, `php85`, `vivetool`; bun: OpenCode CLI, Oh My Pi,
-  `mermaid-cli`, `ticktick-cli`, `skills`; uv tools:
-  `graphifyy`, `pytest`, `routeros-lsp`, `sara`, `ty`. `mdcat` stays with DotForge, which requests it.
+  `mermaid-cli`, `ticktick-cli`, `skills`; cargo: `ondisk`; modules:
+  `Scoop`, `Microsoft.PowerShell.SecretManagement`; uv tools: `graphifyy`, `pytest`, `routeros-lsp`, `sara`, `ty`. `mdcat` stays with DotForge, which requests it.
 - **Listed as `native`** (reported when missing, never run): Bun, Codex, Herdr CLI
   and Desktop, Jump Desktop, Pi, Perplexity CLI, Perplexity (a Store app winget has no
   Store id for).
@@ -169,7 +169,8 @@ dropped from the list.
 - **Omitted by choice:** Stardock Object Desktop, Knossos.NET (also for `ignore`).
 - **Removed:** Cursor, Bonjour, Dell Display and Peripheral Manager, NetTime,
   GlazeWM, cava, whkd, StartAllBack, Files, Zebar (all found already gone) and
-  Mica For Everyone, Winaero Tweaker, ego lite, Character Map UWP, Dia, Deno.
+  Mica For Everyone, Winaero Tweaker, ego lite, Character Map UWP, Dia, Deno,
+  `samply`.
 - **pipx:** `beets`, `glances` and `rich-cli` moved to uv; scoop `pipx` dropped.
 - **Source matters:** `sara` comes from its GitHub repo (PyPI's `sara` is unrelated),
   so the drift check compares each tool's source as well as its name.
