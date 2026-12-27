@@ -5,8 +5,8 @@ The repo is private, so get this file from the GitHub web UI (or a USB copy /
 clone) and run it from Windows PowerShell or pwsh:
     powershell -ExecutionPolicy Bypass -File .\bootstrap.ps1
 
-It sets the XDG folders, turns on Developer Mode (one UAC prompt), installs
-scoop + the tools chezmoi needs, signs in to GitHub and Bitwarden, then runs
+It sets the XDG folders, turns on Developer Mode and installs git (a UAC prompt
+each), installs scoop + the tools chezmoi needs, signs in to GitHub and Bitwarden, then runs
 `chezmoi init --apply`, which installs everything else.
 #>
 $ErrorActionPreference = 'Stop'
@@ -44,7 +44,14 @@ if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) {
 }
 $env:PATH = "$env:SCOOP\shims;$env:PATH"
 
-scoop install git
+# git from winget, for the whole machine (one UAC prompt): the copy packages.yaml lists.
+# Scoop needs it for buckets, and a scoop copy would leave two gits.
+if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
+    winget install --id Git.Git --exact --source winget --scope machine --silent --disable-interactivity `
+        --accept-package-agreements --accept-source-agreements
+    if ($LASTEXITCODE -ne 0) { throw "winget could not install git (exit $LASTEXITCODE)." }
+    $env:PATH = "$env:ProgramFiles\Git\cmd;$env:PATH"
+}
 scoop bucket add extras
 scoop install chezmoi bitwarden-cli gsudo gh gitleaks git-crypt
 
