@@ -359,5 +359,9 @@ packages:
     - rich-cli
     - routeros-lsp
     - ruff
-    - sara
     - ty
+  # uv tools from a repo, pinned to a commit.
+  uvgit:
+    - name: sara # RouterOS security checks; the sara on PyPI is an unrelated project
+      git: https://github.com/ifritnoises/sara
+      rev: 29bf0da1532bc2d734879c8191c482910c56e4c1

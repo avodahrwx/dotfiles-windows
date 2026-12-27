@@ -158,6 +158,9 @@ else { Write-Warning 'uv not found; skipping python versions' }
 if (Get-Command uv -ErrorAction SilentlyContinue) {
     $haveUv = @(ConvertFrom-NameVersionList (uv tool list))
     foreach ($t in (Get-Missing -Wanted @({{ range $i, $a := .packages.uvtools }}{{ if $i }}, {{ end }}'{{ $a }}'{{ end }}) -Installed $haveUv)) { uv tool install $t }
+{{- range .packages.uvgit }}
+    if (Get-Missing -Wanted '{{ .name }}' -Installed $haveUv) { uv tool install '{{ .name }} @ git+{{ .git }}@{{ .rev }}' }
+{{- end }}
 }
 else { Write-Warning 'uv not found; skipping uv tools' }
 
