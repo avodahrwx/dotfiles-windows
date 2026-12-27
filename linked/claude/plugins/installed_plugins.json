@@ -176,11 +176,11 @@
     "claude-hud@claude-hud": [
       {
         "scope": "user",
-        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\claude-hud\\claude-hud\\0.12.1",
-        "version": "0.12.1",
+        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\claude-hud\\claude-hud\\0.23.0",
+        "version": "0.23.0",
         "installedAt": "2026-06-21T00:06:49.293Z",
-        "lastUpdated": "2026-10-21T23:51:29.763Z",
-        "gitCommitSha": "3e4e6b4a26e4a4263c6e0b8d60b5f124de4d84f0",
+        "lastUpdated": "2026-12-27T18:56:37.458Z",
+        "gitCommitSha": "34bd955b6d42937ab6f34e3bee7c6b3deeade1a7",
         "entryDeclarations": {
           "strict": true,
           "relativeSource": "./"
@@ -204,14 +204,42 @@
     "yasb@yasb-skills": [
       {
         "scope": "user",
-        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\yasb-skills\\yasb\\1.4.0",
-        "version": "1.4.0",
+        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\yasb-skills\\yasb\\1.6.5",
+        "version": "1.6.5",
         "installedAt": "2026-12-02T13:28:32.330Z",
-        "lastUpdated": "2026-12-12T13:39:14.248Z",
-        "gitCommitSha": "7180dfed6d2ee1710542df11c6f05364f45a5b12",
+        "lastUpdated": "2026-12-27T18:56:35.952Z",
+        "gitCommitSha": "9b8e49f9d938bf46f2245627d28fd019a474ccaf",
         "entryDeclarations": {
           "strict": true,
           "relativeSource": "./plugins/yasb"
+        }
+      }
+    ],
+    "humanizer@humanizer": [
+      {
+        "scope": "user",
+        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\humanizer\\humanizer\\5.0.2",
+        "version": "5.0.2",
+        "installedAt": "2026-12-27T18:18:19.204Z",
+        "lastUpdated": "2026-12-27T18:18:19.204Z",
+        "gitCommitSha": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+        "entryDeclarations": {
+          "strict": true,
+          "relativeSource": "./"
+        }
+      }
+    ],
+    "closeout@closeout": [
+      {
+        "scope": "user",
+        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\closeout\\closeout\\0.1.1",
+        "version": "0.1.1",
+        "installedAt": "2026-12-27T18:18:21.120Z",
+        "lastUpdated": "2026-12-27T18:18:21.120Z",
+        "gitCommitSha": "b7019055002fa6731633c965343dcfd9f294fd2b",
+        "entryDeclarations": {
+          "strict": true,
+          "relativeSource": "./"
         }
       }
     ]

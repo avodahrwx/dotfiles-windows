@@ -12,6 +12,7 @@
       "~/projects"
     ]
   },
+  "model": "opus",
   "autoMemoryDirectory": "~/.config/claude/projects/_shared/memory",
   "hooks": {
     "PreToolUse": [
@@ -462,7 +463,7 @@
   },
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true,
-    "superpowers@claude-plugins-official": false,
+    "superpowers@claude-plugins-official": true,
     "code-review@claude-plugins-official": true,
     "context7@claude-plugins-official": true,
     "skill-creator@claude-plugins-official": true,
@@ -479,25 +480,43 @@
     "lua-lsp@claude-plugins-official": true,
     "claude-hud@claude-hud": true,
     "catppuccin@claude-themes": true,
-    "yasb@yasb-skills": true
+    "yasb@yasb-skills": true,
+    "humanizer@humanizer": true,
+    "closeout@closeout": true
   },
   "extraKnownMarketplaces": {
     "claude-hud": {
       "source": {
         "source": "github",
         "repo": "jarrodwatts/claude-hud"
-      }
+      },
+      "autoUpdate": true
     },
     "claude-themes": {
       "source": {
         "source": "github",
         "repo": "matcra587/claude-themes"
-      }
+      },
+      "autoUpdate": true
     },
     "yasb-skills": {
       "source": {
         "source": "github",
         "repo": "amnweb/yasb-skills"
+      },
+      "autoUpdate": true
+    },
+    "humanizer": {
+      "source": {
+        "source": "github",
+        "repo": "blader/humanizer"
+      },
+      "autoUpdate": true
+    },
+    "closeout": {
+      "source": {
+        "source": "github",
+        "repo": "avodahrwx/closeout"
       }
     }
   },
@@ -551,6 +570,5 @@
       "**Org-specific CLIs**: None configured — project-specific tooling observed: scoop/winget/choco (package managers), PSResourceGet/Publish-PSResource (PowerShell Gallery publishing), gh (GitHub CLI for releases), Pester 6 (test runner), rustup/cargo (toolchain, used outside Claude per shell history)",
       "**routine under simsrw73/ prefix**: routine build/test/publish-to-local-gallery actions scoped to simsrw73/DotForge are low-risk; real PSGallery publishes and GitHub releases still require the documented tag-first sequence and explicit confirmation"
     ]
-  },
-  "model": "opus"
+  }
 }

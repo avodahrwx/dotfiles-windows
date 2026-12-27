@@ -14,6 +14,22 @@ $opensWindow = '(?i)AutoHotkey(64|32|_UIA)?\.exe|Start-Process|Invoke-Item|(^|[;
 $headless = '(?i)/Validate\b|Run-Tests\.ps1|Verify-AutoHotkeyStructure\.ps1'
 if ($cmd -notmatch $opensWindow -or $cmd -match $headless) { exit 0 }
 
+# Away mode: until the date in this file, ask through Claude's own permission prompt
+# (it reaches a phone through Remote Control) instead of a box nobody is here to click.
+# A missing, past or unreadable date means the box below.
+$awayFile = Join-Path $HOME '.local/state/claude-away-until'
+$awayUntil = [datetime]::MinValue
+if ((Test-Path -LiteralPath $awayFile) -and
+    [datetime]::TryParse([string](Get-Content -LiteralPath $awayFile -TotalCount 1), [ref]$awayUntil) -and
+    (Get-Date) -lt $awayUntil) {
+    @{ hookSpecificOutput = @{
+        hookEventName = 'PreToolUse'
+        permissionDecision = 'ask'
+        permissionDecisionReason = "This command opens a window on the PC (away mode until $($awayUntil.ToString('yyyy-MM-dd HH:mm')))."
+    } } | ConvertTo-Json -Depth 3 -Compress
+    exit 0
+}
+
 Add-Type -AssemblyName System.Windows.Forms
 $preview = if ($cmd.Length -gt 400) { $cmd.Substring(0, 400) + ' …' } else { $cmd }
 $owner = [System.Windows.Forms.Form]@{ TopMost = $true; ShowInTaskbar = $false; Opacity = 0 }

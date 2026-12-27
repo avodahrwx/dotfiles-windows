@@ -5,7 +5,7 @@
       "repo": "anthropics/claude-plugins-official"
     },
     "installLocation": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\marketplaces\\claude-plugins-official",
-    "lastUpdated": "2026-12-24T15:01:04.601Z"
+    "lastUpdated": "2026-12-27T21:21:19.268Z"
   },
   "claude-hud": {
     "source": {
@@ -13,7 +13,8 @@
       "repo": "jarrodwatts/claude-hud"
     },
     "installLocation": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\marketplaces\\claude-hud",
-    "lastUpdated": "2026-10-21T23:51:29.751Z"
+    "lastUpdated": "2026-12-27T21:12:36.560Z",
+    "autoUpdate": true
   },
   "claude-themes": {
     "source": {
@@ -21,7 +22,8 @@
       "repo": "matcra587/claude-themes"
     },
     "installLocation": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\marketplaces\\claude-themes",
-    "lastUpdated": "2026-11-16T19:15:01.688Z"
+    "lastUpdated": "2026-12-27T21:12:36.520Z",
+    "autoUpdate": true
   },
   "yasb-skills": {
     "source": {
@@ -29,6 +31,24 @@
       "repo": "amnweb/yasb-skills"
     },
     "installLocation": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\marketplaces\\yasb-skills",
-    "lastUpdated": "2026-12-12T13:39:12.665Z"
+    "lastUpdated": "2026-12-27T21:12:36.531Z",
+    "autoUpdate": true
+  },
+  "humanizer": {
+    "source": {
+      "source": "github",
+      "repo": "blader/humanizer"
+    },
+    "installLocation": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\marketplaces\\humanizer",
+    "lastUpdated": "2026-12-27T21:12:36.549Z",
+    "autoUpdate": true
+  },
+  "closeout": {
+    "source": {
+      "source": "github",
+      "repo": "avodahrwx/closeout"
+    },
+    "installLocation": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\marketplaces\\closeout",
+    "lastUpdated": "2026-12-27T19:08:18.253Z"
   }
 }
