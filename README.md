@@ -42,7 +42,7 @@ The source lives at `~/.local/share/chezmoi`. `chezmoi cd` opens a shell there.
 ## Add an app
 
 Add it to `home/.chezmoidata/packages.yaml` (scoop, winget `user` or
-`elevated`, `msstore`, `cargo`, `node.npm`, `python`, `uvtools`, `pwsh`), then
+`elevated`, `msstore`, `cargo`, `node.npm`, `bun`, `python`, `uvtools`, `pwsh`), then
 `chezmoi apply`. Apps under `native` are only reported when missing. The installer only installs what's missing and never uninstalls.
 
 ## Add a secret

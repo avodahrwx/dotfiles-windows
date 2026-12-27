@@ -153,10 +153,12 @@ dropped from the list.
   `Intel.PresentMon`, `Microsoft.OpenJDK.25`, `Microsoft.VisualStudio.Community`,
   `Microsoft.VisualStudioCode`, `NirSoft.ShellExView`,
   `OlegDanilov.RapidEnvironmentEditor`, `OpenAI.ChatGPT`,
-  `PlummersSoftwareLLC.TMOG`, `T3Tools.T3Code`; Store: iCloud; scoop: `caddy`,
-  `fontget`, `php85`, `vivetool`. `mdcat` stays with DotForge, which requests it.
+  `PlummersSoftwareLLC.TMOG`, `T3Tools.T3Code`, `Tailscale.Tailscale`,
+  `topgrade-rs.topgrade`, `Anomaly.OpenCode.Desktop`, `Intel.PresentMon.Console`; Store: iCloud; scoop: `caddy`,
+  `fontget`, `php85`, `vivetool`; bun: OpenCode CLI, Oh My Pi; uv tools:
+  `graphifyy`, `pytest`, `routeros-lsp`, `sara`, `ty`. `mdcat` stays with DotForge, which requests it.
 - **Listed as `native`** (reported when missing, never run): Bun, Codex, Herdr CLI
-  and Desktop, Jump Desktop, Perplexity CLI, Perplexity (a Store app winget has no
+  and Desktop, Jump Desktop, Pi, Perplexity CLI, Perplexity (a Store app winget has no
   Store id for).
 - **Not tracked,** because Windows or another app brings them:
   `Microsoft.CLRTypesSQLServer.2019`, `Microsoft.Edge`, `Microsoft.Outlook`,
@@ -166,11 +168,10 @@ dropped from the list.
 - **Omitted by choice:** Stardock Object Desktop, Knossos.NET (also for `ignore`).
 - **Removed:** Cursor, Bonjour, Dell Display and Peripheral Manager, NetTime,
   GlazeWM, cava, whkd, StartAllBack, Files, Zebar (all found already gone) and
-  Mica For Everyone. Winaero Tweaker and ego lite need an admin uninstall.
+  Mica For Everyone, Winaero Tweaker, ego lite, Character Map UWP, Dia.
 - **pipx:** `beets`, `glances` and `rich-cli` moved to uv; scoop `pipx` dropped.
-- **Undecided:** Dia, Character Map UWP, `Intel.PresentMon.Console`,
-  `Anomaly.OpenCode.Desktop`, `DenoLand.Deno`, `Tailscale.Tailscale`,
-  `topgrade-rs.topgrade`; uv tools `graphifyy`, `pytest`, `routeros-lsp`, `sara`, `ty`.
+- **Undecided:** `DenoLand.Deno`; bun packages `@mermaid-js/mermaid-cli`,
+  `@ticktick/ticktick-cli`, `skills`.
 
 ### F. Config not under chezmoi (separate follow-up)
 

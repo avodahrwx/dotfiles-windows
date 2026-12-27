@@ -129,6 +129,18 @@ if (Get-Command fnm -ErrorAction SilentlyContinue) {
 }
 else { Write-Warning 'fnm not found; skipping node and npm packages' }
 
+# --- bun global packages
+$env:BUN_INSTALL = Join-Path $HOME '.local\share\bun'
+$bun = Join-Path $env:BUN_INSTALL 'bin\bun.exe'
+if (Test-Path $bun) {
+    $bunGlobal = Join-Path $env:BUN_INSTALL 'install\global\package.json'
+    $haveBun = @(if (Test-Path $bunGlobal) { (Get-Content $bunGlobal -Raw | ConvertFrom-Json -AsHashtable).dependencies.Keys })
+{{- range .packages.bun }}
+    if (Get-Missing -Wanted '{{ .name }}' -Installed $haveBun) { & $bun install -g {{ if get . "trust" }}--trust {{ end }}'{{ .name }}' }
+{{- end }}
+}
+else { Write-Warning 'bun not found; skipping bun packages (install Bun, then re-run chezmoi apply)' }
+
 # uv's folders as DotForge's uv record sets them (this script runs without the profile).
 $env:UV_CACHE_DIR = Join-Path $HOME '.cache\uv'
 $env:UV_TOOL_DIR = Join-Path $HOME '.local\share\uv\tools'

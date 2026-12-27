@@ -232,6 +232,7 @@ packages:
       - Wilfred.difftastic
       - WinMerge.WinMerge
       # added 2026-12-27 (package ownership spec, section E)
+      - Anomaly.OpenCode.Desktop
       - Anthropic.Claude
       - Bitwarden.BWS
       - CXWorld.CapFrameX
@@ -239,6 +240,7 @@ packages:
       - dorssel.usbipd-win
       - Google.GeminiDesktop
       - Intel.PresentMon
+      - Intel.PresentMon.Console
       - Microsoft.OpenJDK.25
       - Microsoft.VisualStudio.Community
       - Microsoft.VisualStudioCode
@@ -247,6 +249,8 @@ packages:
       - OpenAI.ChatGPT
       - PlummersSoftwareLLC.TMOG
       - T3Tools.T3Code
+      - Tailscale.Tailscale
+      - topgrade-rs.topgrade
     elevated:
       - AmN.yasb
       # machine scope: only a Program Files install gets AutoHotkey64_UIA.exe (process-compose)
@@ -278,6 +282,9 @@ packages:
     - name: Jump Desktop
       check: "%ProgramFiles%/Phase Five Systems/Jump Desktop"
       get: "https://jumpdesktop.com"
+    - name: Pi
+      check: pi
+      get: "irm https://pi.dev/install.ps1 | iex"
     - name: Perplexity
       check: "%LOCALAPPDATA%/Packages/PerplexityAI.PerplexityApp_3jh4kjrg4dzr2"
       get: "Microsoft Store (winget has no Store id for it)"
@@ -329,6 +336,12 @@ packages:
       - vscode-langservers-extracted
       - yaml-language-server
 
+  # Global bun packages (Bun itself is under native). trust: run its install scripts.
+  bun:
+    - name: "@oh-my-pi/pi-coding-agent"
+    - name: "@opencode/cli"
+      trust: true
+
   # Extra Pythons, installed with uv. The default python.exe is DotForge's (python
   # record: uv python install --default).
   python:
@@ -339,7 +352,12 @@ packages:
     - basedpyright
     - beets
     - glances
+    - graphifyy
     - pls
     - pynvim
+    - pytest
     - rich-cli
+    - routeros-lsp
     - ruff
+    - sara
+    - ty
