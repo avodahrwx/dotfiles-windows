@@ -16,6 +16,20 @@ That's my personal profile. Use it in every session. When you learn something la
   CLAUDE.md, project memory, the dotfiles repo, external services).
 - Facts about a single project still go in that project's memory.
 
+## Memory: one shared folder, tagged by project
+
+All sessions share one memory folder (`autoMemoryDirectory` in my user settings), whatever folder they start in.
+
+- Tag every memory with `projects: [name, …]` under `metadata`. Use the project the memory is *about* (its folder name
+  under `~/projects`, or a tag already in use such as `dotfiles`), not the folder the session started in. Use
+  `[global]` for rules that apply everywhere.
+- List it in `MEMORY.md` once, under its main project's heading. Add a heading for a new project.
+- When the work moves to another project, check that project's section and read the notes that apply.
+- Before adding a memory, look for an existing one in every section, and extend its tags instead of copying it.
+- `MEMORY.md` loads only up to 200 lines or 25 KB. Closeout warns at session start above 160 lines or 20 KB; you warn me
+  too if a write takes it past that. Fix it by merging or retiring notes, or by moving a large project's lines to its
+  own index file linked from `MEMORY.md`.
+
 ## Signed git commits
 
 All of my repos sign commits with GPG (`commit.gpgsign=true`). When the gpg-agent passphrase

@@ -12,6 +12,7 @@
       "~/projects"
     ]
   },
+  "autoMemoryDirectory": "~/.config/claude/projects/_shared/memory",
   "hooks": {
     "PreToolUse": [
       {
