@@ -1,6 +1,7 @@
 # Package ownership: DotForge for CLI tools, one app inventory for the rest
 
-Date: 2026-12-08. Status: draft for review. Section C done 2026-12-23.
+Date: 2026-12-08. Status: sections A to E decided; the
+inventory format and drift check aren't built yet.
 
 ## Problem
 
@@ -145,30 +146,31 @@ Tools aren't in `packages.yaml`, which would install them next to Community.
 `Amazon.SendToKindle`, `Blizzard.BattleNet`, `MiTeC.TaskManagerDeLuxe`:
 dropped from the list.
 
-### E. Installed, not listed: keep (and list), or uninstall
+### E. Installed, not listed (decided 2026-12-27)
 
-- Dropped from the list, still installed: `Anthropic.Claude` (desktop),
-  `Anysphere.Cursor`, `Apple.Bonjour`, `Dell.DisplayAndPeripheralManager`,
-  `MarkGriffiths.NetTime`, `Microsoft.CLRTypesSQLServer.2019`,
-  `Microsoft.Edge`, `Microsoft.Outlook`, `Microsoft.Teams`,
-  `Microsoft.VisualStudio.Community`, `Microsoft.VisualStudioCode`,
-  `Microsoft.WindowsTerminal`, `glzr-io.glazewm`, `karlstav.cava`,
-  `LGUG2Z.whkd`, `StartIsBack.StartAllBack`, `winaero.tweaker`,
-  `Microsoft.DotNet.SDK.10`, scoop `vcredist2022`.
-- Never listed (winget): `Bitwarden.BWS`, `CitroLabs.EgoLite`,
-  `CXWorld.CapFrameX`, `Devolutions.UniGetUI`, `dorssel.usbipd-win`,
-  `FilesCommunity.Files`, `Google.GeminiDesktop`, `Intel.PresentMon` (+
-  `.Console`), `MicaForEveryone.MicaForEveryone`, `Microsoft.OpenJDK.25`,
-  `NirSoft.ShellExView`, `OlegDanilov.RapidEnvironmentEditor`,
-  `OpenAI.ChatGPT`, `PlummersSoftwareLLC.TMOG`, `T3Tools.T3Code`,
-  `Zen-Team.Zen-Browser.Twilight`; Store: iCloud, Character Map UWP.
-- Never listed (scoop): `caddy`, `fontget` (+ bucket), `mdcat` (DotForge
-  owns it), `php85`, `vivetool`.
-- Native installs to record as `via: native`: Claude desktop?, Bun, Dia,
-  Perplexity, Jump Desktop, Zebar, Stardock Object Desktop, Knossos.NET,
-  Herdr, Codex app.
-- uv tools: `pytest`, `routeros-lsp`, `sara`, `ty`. pipx: move `beets`,
-  `glances`, `rich-cli` to uv and drop scoop `pipx`?
+- **Listed:** `Anthropic.Claude`, `Bitwarden.BWS`, `CXWorld.CapFrameX`,
+  `Devolutions.UniGetUI`, `dorssel.usbipd-win`, `Google.GeminiDesktop`,
+  `Intel.PresentMon`, `Microsoft.OpenJDK.25`, `Microsoft.VisualStudio.Community`,
+  `Microsoft.VisualStudioCode`, `NirSoft.ShellExView`,
+  `OlegDanilov.RapidEnvironmentEditor`, `OpenAI.ChatGPT`,
+  `PlummersSoftwareLLC.TMOG`, `T3Tools.T3Code`; Store: iCloud; scoop: `caddy`,
+  `fontget`, `php85`, `vivetool`. `mdcat` stays with DotForge, which requests it.
+- **Listed as `native`** (reported when missing, never run): Bun, Codex, Herdr CLI
+  and Desktop, Jump Desktop, Perplexity CLI, Perplexity (a Store app winget has no
+  Store id for).
+- **Not tracked,** because Windows or another app brings them:
+  `Microsoft.CLRTypesSQLServer.2019`, `Microsoft.Edge`, `Microsoft.Outlook`,
+  `Microsoft.Teams`, `Microsoft.WindowsTerminal`, `Microsoft.DotNet.SDK.10`, scoop
+  `vcredist2022`, `Zen-Team.Zen-Browser.Twilight`. The drift check's `ignore` list
+  needs these.
+- **Omitted by choice:** Stardock Object Desktop, Knossos.NET (also for `ignore`).
+- **Removed:** Cursor, Bonjour, Dell Display and Peripheral Manager, NetTime,
+  GlazeWM, cava, whkd, StartAllBack, Files, Zebar (all found already gone) and
+  Mica For Everyone. Winaero Tweaker and ego lite need an admin uninstall.
+- **pipx:** `beets`, `glances` and `rich-cli` moved to uv; scoop `pipx` dropped.
+- **Undecided:** Dia, Character Map UWP, `Intel.PresentMon.Console`,
+  `Anomaly.OpenCode.Desktop`, `DenoLand.Deno`, `Tailscale.Tailscale`,
+  `topgrade-rs.topgrade`; uv tools `graphifyy`, `pytest`, `routeros-lsp`, `sara`, `ty`.
 
 ### F. Config not under chezmoi (separate follow-up)
 

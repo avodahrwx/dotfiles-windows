@@ -12,6 +12,8 @@ packages:
         url: https://github.com/psmux/scoop-psmux
       - name: tmuxpanel
         url: https://github.com/marlocarlo/scoop-tmuxpanel
+      - name: fontget
+        url: https://github.com/Graphixa/scoop-bucket
     apps:
       # added 2026-10-18 before reinstall (installed but unlisted)
       - btop-lhm
@@ -91,7 +93,6 @@ packages:
       - ntop
       - ouch
       - pandoc
-      - pipx
       - procs
       - process-compose
       - psmux
@@ -109,7 +110,6 @@ packages:
       - tree-sitter
       - unzip
       - vcpkg
-      - vcredist2022
       - vivid
       - wget
       - which
@@ -119,6 +119,11 @@ packages:
       - yq
       - zellij
       - zoxide
+      # added 2026-12-27 (package ownership spec, section E)
+      - caddy
+      - fontget/fontget
+      - versions/php85
+      - vivetool
   winget:
     user:
       - Amazon.Games
@@ -187,7 +192,6 @@ packages:
       - PaprikaApp.Paprika.3
       - PDFgear.PDFgear
       - PhapDieuDuong.ExifGlass
-      - Python.PythonInstallManager
       - Qalculate.Qalculate
       - qBittorrent.qBittorrent
       - Rainmeter.Rainmeter
@@ -227,6 +231,22 @@ packages:
       - Vivaldi.Vivaldi
       - Wilfred.difftastic
       - WinMerge.WinMerge
+      # added 2026-12-27 (package ownership spec, section E)
+      - Anthropic.Claude
+      - Bitwarden.BWS
+      - CXWorld.CapFrameX
+      - Devolutions.UniGetUI
+      - dorssel.usbipd-win
+      - Google.GeminiDesktop
+      - Intel.PresentMon
+      - Microsoft.OpenJDK.25
+      - Microsoft.VisualStudio.Community
+      - Microsoft.VisualStudioCode
+      - NirSoft.ShellExView
+      - OlegDanilov.RapidEnvironmentEditor
+      - OpenAI.ChatGPT
+      - PlummersSoftwareLLC.TMOG
+      - T3Tools.T3Code
     elevated:
       - AmN.yasb
       # machine scope: only a Program Files install gets AutoHotkey64_UIA.exe (process-compose)
@@ -237,6 +257,33 @@ packages:
       - LGUG2Z.komorebi
       - LibreHardwareMonitor.LibreHardwareMonitor
       - namazso.PawnIO
+    # Microsoft Store apps, by Store id
+    msstore:
+      - 9PKTQ5699M62 # iCloud
+  # Apps with their own installer. Nothing here is installed for you: the packages
+  # script names the missing ones and how to get them. check: a command or a path.
+  native:
+    - name: Bun
+      check: "~/.local/share/bun/bin/bun.exe"
+      get: "irm https://bun.sh/install.ps1 | iex"
+    - name: Codex
+      check: "%LOCALAPPDATA%/Programs/OpenAI/Codex/bin/codex.exe"
+      get: "irm https://chatgpt.com/codex/install.ps1 | iex"
+    - name: Herdr CLI
+      check: herdr
+      get: "irm https://herdr.dev/install.ps1 | iex"
+    - name: Herdr Desktop
+      check: "%LOCALAPPDATA%/Programs/herdr-app/herdr-app.exe"
+      get: "irm https://releases.herdr.dev/app/install.ps1 | iex"
+    - name: Jump Desktop
+      check: "%ProgramFiles%/Phase Five Systems/Jump Desktop"
+      get: "https://jumpdesktop.com"
+    - name: Perplexity
+      check: "%LOCALAPPDATA%/Packages/PerplexityAI.PerplexityApp_3jh4kjrg4dzr2"
+      get: "Microsoft Store (winget has no Store id for it)"
+    - name: Perplexity CLI
+      check: pplx
+      get: "irm https://releases.perplexity.ai/install.ps1 | iex"
   pwsh:
     - Admin
     - BurntToast
@@ -287,13 +334,12 @@ packages:
   python:
     - "3.14" # Neovim: LLVM's lldb-dap embeds Python 3.14 (linked/nvim/lua/config/tools.lua)
 
-  # pipx from scoop; uv from Astral's installer (DotForge's uv record).
-  pipx:
-    - beets
-    - glances
-    - rich-cli
+  # uv from Astral's installer (DotForge's uv record).
   uvtools:
     - basedpyright
+    - beets
+    - glances
     - pls
     - pynvim
+    - rich-cli
     - ruff

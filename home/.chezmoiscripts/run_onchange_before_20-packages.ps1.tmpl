@@ -30,8 +30,10 @@ $env:CARGO_HOME = Join-Path $HOME '.local\share\cargo'
 if (Get-Command winget -ErrorAction SilentlyContinue) {
     # winget list truncates long IDs; export gives exact installed IDs.
     $exp = Join-Path $env:TEMP "winget-installed-$PID.json"
-    winget export -o $exp --source winget --accept-source-agreements --disable-interactivity | Out-Null
-    $haveWinget = @((Get-Content $exp -Raw | ConvertFrom-Json).Sources.Packages.PackageIdentifier)
+    winget export -o $exp --accept-source-agreements --disable-interactivity | Out-Null
+    $sources = (Get-Content $exp -Raw | ConvertFrom-Json).Sources
+    $haveWinget = @(($sources | Where-Object { $_.SourceDetails.Name -eq 'winget' }).Packages.PackageIdentifier)
+    $haveStore = @(($sources | Where-Object { $_.SourceDetails.Name -eq 'msstore' }).Packages.PackageIdentifier)
     Remove-Item $exp -ErrorAction SilentlyContinue
     foreach ($id in (Get-Missing -Wanted @({{ range $i, $a := .packages.winget.user }}{{ if $i }}, {{ end }}'{{ $a }}'{{ end }}) -Installed $haveWinget)) {
         winget install --id $id -e --source winget --accept-package-agreements --accept-source-agreements --disable-interactivity
@@ -40,6 +42,9 @@ if (Get-Command winget -ErrorAction SilentlyContinue) {
     if ($elev) {
         $cmds = ($elev | % { "winget install --id $_ -e --source winget --scope machine --accept-package-agreements --accept-source-agreements --disable-interactivity" }) -join '; '
         gsudo pwsh -NoProfile -Command $cmds
+    }
+    foreach ($id in (Get-Missing -Wanted @({{ range $i, $a := .packages.winget.msstore }}{{ if $i }}, {{ end }}'{{ $a }}'{{ end }}) -Installed $haveStore)) {
+        winget install --id $id -e --source msstore --accept-package-agreements --accept-source-agreements --disable-interactivity
     }
 }
 else { Write-Warning 'winget not found; skipping winget packages (install App Installer and re-run chezmoi apply)' }
@@ -137,15 +142,25 @@ if (Get-Command uv -ErrorAction SilentlyContinue) {
 }
 else { Write-Warning 'uv not found; skipping python versions' }
 
-# --- pipx and uv tools
-$env:PIPX_HOME = Join-Path $HOME '.local\share\pipx'
-if (Get-Command pipx -ErrorAction SilentlyContinue) {
-    $havePipx = @(ConvertFrom-NameVersionList (pipx list --short))
-    foreach ($t in (Get-Missing -Wanted @({{ range $i, $a := .packages.pipx }}{{ if $i }}, {{ end }}'{{ $a }}'{{ end }}) -Installed $havePipx)) { pipx install $t }
-}
-else { Write-Warning 'pipx not found; skipping pipx apps' }
+# --- uv tools
 if (Get-Command uv -ErrorAction SilentlyContinue) {
     $haveUv = @(ConvertFrom-NameVersionList (uv tool list))
     foreach ($t in (Get-Missing -Wanted @({{ range $i, $a := .packages.uvtools }}{{ if $i }}, {{ end }}'{{ $a }}'{{ end }}) -Installed $haveUv)) { uv tool install $t }
 }
 else { Write-Warning 'uv not found; skipping uv tools' }
+
+# --- native installers: only reported, never run
+$native = @(
+{{- range .packages.native }}
+    @{ Name = '{{ .name }}'; Check = '{{ .check }}'; Get = '{{ .get }}' }
+{{- end }}
+)
+$absent = @($native | Where-Object {
+    $check = [Environment]::ExpandEnvironmentVariables($_.Check) -replace '^~', $HOME
+    if ($check -match '[\\/]') { -not (Test-Path -LiteralPath $check) }
+    else { -not (Get-Command $check -ErrorAction SilentlyContinue) }
+})
+if ($absent) {
+    Write-Host "`nNot installed (they have their own installers):" -ForegroundColor Yellow
+    $absent | ForEach-Object { Write-Host "  $($_.Name): $($_.Get)" }
+}
