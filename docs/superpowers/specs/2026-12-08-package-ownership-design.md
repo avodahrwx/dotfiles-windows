@@ -155,7 +155,8 @@ dropped from the list.
   `OlegDanilov.RapidEnvironmentEditor`, `OpenAI.ChatGPT`,
   `PlummersSoftwareLLC.TMOG`, `T3Tools.T3Code`, `Tailscale.Tailscale`,
   `topgrade-rs.topgrade`, `Anomaly.OpenCode.Desktop`, `Intel.PresentMon.Console`; Store: iCloud; scoop: `caddy`,
-  `fontget`, `php85`, `vivetool`; bun: OpenCode CLI, Oh My Pi; uv tools:
+  `fontget`, `php85`, `vivetool`; bun: OpenCode CLI, Oh My Pi,
+  `mermaid-cli`, `ticktick-cli`, `skills`; uv tools:
   `graphifyy`, `pytest`, `routeros-lsp`, `sara`, `ty`. `mdcat` stays with DotForge, which requests it.
 - **Listed as `native`** (reported when missing, never run): Bun, Codex, Herdr CLI
   and Desktop, Jump Desktop, Pi, Perplexity CLI, Perplexity (a Store app winget has no
@@ -168,10 +169,10 @@ dropped from the list.
 - **Omitted by choice:** Stardock Object Desktop, Knossos.NET (also for `ignore`).
 - **Removed:** Cursor, Bonjour, Dell Display and Peripheral Manager, NetTime,
   GlazeWM, cava, whkd, StartAllBack, Files, Zebar (all found already gone) and
-  Mica For Everyone, Winaero Tweaker, ego lite, Character Map UWP, Dia.
+  Mica For Everyone, Winaero Tweaker, ego lite, Character Map UWP, Dia, Deno.
 - **pipx:** `beets`, `glances` and `rich-cli` moved to uv; scoop `pipx` dropped.
-- **Undecided:** `DenoLand.Deno`; bun packages `@mermaid-js/mermaid-cli`,
-  `@ticktick/ticktick-cli`, `skills`.
+- **Source matters:** `sara` comes from its GitHub repo (PyPI's `sara` is unrelated),
+  so the drift check compares each tool's source as well as its name.
 
 ### F. Config not under chezmoi (separate follow-up)
 

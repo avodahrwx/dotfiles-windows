@@ -338,9 +338,12 @@ packages:
 
   # Global bun packages (Bun itself is under native). trust: run its install scripts.
   bun:
+    - name: "@mermaid-js/mermaid-cli"
     - name: "@oh-my-pi/pi-coding-agent"
     - name: "@opencode/cli"
       trust: true
+    - name: "@ticktick/ticktick-cli"
+    - name: skills
 
   # Extra Pythons, installed with uv. The default python.exe is DotForge's (python
   # record: uv python install --default).
