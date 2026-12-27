@@ -46,12 +46,17 @@ come from packages.yaml / .chezmoiexternal, never mason. Commit
 
 ## yasb (`linked/yasb`)
 
-The styles are a live dev install of the public theme repo `~/projects/catelier`
-(simsrw73/catelier): `styles.css` here is only an `@import` of it, plus any
-personal overrides, and `flavors/` is a junction to the repo's flavors
-(links.yaml). Edit theme styles in catelier. `config.yaml` stays here: it has
-this machine's drives and LibreHardwareMonitor sensors, which catelier's
-config replaces with placeholders.
+The live bar is YASB 3 running from the public repo `~/projects/catelier`
+(avodahrwx/catelier): `~/.config/yasb` is a junction to its `catelier/` folder
+(links.yaml). Edit the bar there. `linked/yasb` is the old YASB 2 setup, kept
+as an archive (`~/.config/yasb.archive`); nothing live uses it.
+
+## Links
+
+Over SSH, Windows won't follow junctions or symlinks made without admin rights.
+Add links to `links.yaml`; its script makes them elevated and asks for admin
+only when a link is missing or blocked. Don't make them by hand from a normal
+terminal.
 
 ## Public mirror
 

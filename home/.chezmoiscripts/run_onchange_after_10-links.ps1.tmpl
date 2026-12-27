@@ -1,4 +1,13 @@
 # links.yaml hash: {{ .links | toJson | sha256sum }}
+# Over SSH, Windows won't follow links made without admin rights, so this script checks its
+# links in a process with the same block on and, if any is missing or blocked, makes them
+# elevated. It asks for admin rights only then.
+#   (none)    clone what's missing, run Check, then Elevated if needed
+#   Check     exit 0 when every link is right and trusted
+#   Elevated  make the links with admin rights
+#   Plain     make them without: they work on the desktop but not over SSH
+param([ValidateSet('', 'Check', 'Elevated', 'Plain')][string] $Mode = '')
+Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 Import-Module '{{ joinPath .chezmoi.workingTree "lib" "Dotfiles.psm1" }}' -Force
 
@@ -10,13 +19,50 @@ function Resolve-LinkPath([string] $p) {
 
 $links = @(
 {{- range .links }}
-    @{ Path = '{{ .path }}'; Target = '{{ .target }}' }
+    @{ Path = '{{ .path }}'; Target = '{{ .target }}'; Clone = '{{ get . "clone" }}'; Into = '{{ get . "into" }}' }
 {{- end }}
 )
-foreach ($l in $links) {
-    $path = Resolve-LinkPath $l.Path
-    $target = Resolve-LinkPath $l.Target
-    if (-not (Test-Path -LiteralPath $target)) { New-Item -ItemType Directory -Force $target | Out-Null }
-    $r = Set-DirectoryLink -Path $path -Target $target -Kind Junction
-    Write-Host "link $path -> $target : $r"
+
+if ($Mode -eq 'Check') {
+    Enable-LinkTrustCheck
+    foreach ($l in $links) {
+        $item = Get-Item -LiteralPath (Resolve-LinkPath $l.Path) -Force -ErrorAction SilentlyContinue
+        if (-not $item -or -not $item.LinkType -or @($item.Target)[0].TrimEnd('\') -ine (Resolve-LinkPath $l.Target) -or
+            (Test-LinkBlocked $item.FullName)) { exit 1 }
+    }
+    exit 0
 }
+
+if ($Mode) {
+    if ($Mode -eq 'Elevated') { Enable-LinkTrustCheck }
+    $failed = 0
+    foreach ($l in $links) {
+        $path = Resolve-LinkPath $l.Path
+        $target = Resolve-LinkPath $l.Target
+        try {
+            if (-not (Test-Path -LiteralPath $target)) {
+                if ($l.Clone) { Write-Warning "skipped $path : clone $($l.Clone) to $(Resolve-LinkPath $l.Into) first"; continue }
+                New-Item -ItemType Directory -Force $target | Out-Null
+            }
+            $r = Set-DirectoryLink -Path $path -Target $target -Kind Junction
+            Write-Host "link $path -> $target : $r"
+            if ($r -eq 'blocked') { $failed++ }
+        }
+        catch { $failed++; Write-Warning "$path : $($_.Exception.Message)" }
+    }
+    exit [int] ($failed -gt 0)
+}
+
+foreach ($l in $links | Where-Object { $_.Clone }) {
+    if (Test-Path -LiteralPath (Resolve-LinkPath $l.Target)) { continue }
+    if (Get-Command git -ErrorAction SilentlyContinue) { git clone $l.Clone (Resolve-LinkPath $l.Into) }
+}
+pwsh -NoProfile -File $PSCommandPath -Mode Check
+if ($LASTEXITCODE -eq 0) { Write-Host 'links: all in place'; exit 0 }
+if (Get-Command gsudo -ErrorAction SilentlyContinue) {
+    gsudo pwsh -NoProfile -File $PSCommandPath -Mode Elevated
+    exit $LASTEXITCODE
+}
+Write-Warning "gsudo isn't available, so these links won't work over SSH until this script runs with it."
+pwsh -NoProfile -File $PSCommandPath -Mode Plain
+exit $LASTEXITCODE

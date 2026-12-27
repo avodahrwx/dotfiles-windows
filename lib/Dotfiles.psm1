@@ -19,7 +19,41 @@ function Get-BackupPath {
     $candidate
 }
 
+# Over SSH, Windows won't follow a junction or symlink made without admin rights (error
+# 448, "untrusted mount point"). Enable-LinkTrustCheck turns the same block on for this
+# process, so Test-LinkBlocked can see it from the desktop. It can't be turned off again:
+# call it only in a process of its own.
+function Enable-LinkTrustCheck {
+    if (-not ('Dotfiles.Mitigation' -as [type])) {
+        Add-Type -Namespace Dotfiles -Name Mitigation -MemberDefinition @'
+[DllImport("kernel32.dll", SetLastError = true)]
+[return: MarshalAs(UnmanagedType.Bool)]
+public static extern bool SetProcessMitigationPolicy(int policy, ref uint flags, UIntPtr length);
+'@
+    }
+    $enforce = [uint32] 1
+    $redirectionTrust = 16
+    if (-not [Dotfiles.Mitigation]::SetProcessMitigationPolicy($redirectionTrust, [ref] $enforce, [UIntPtr]::new(4))) {
+        throw [ComponentModel.Win32Exception]::new([Runtime.InteropServices.Marshal]::GetLastWin32Error())
+    }
+}
+
+function Test-LinkBlocked {
+    # True when this process may not follow the link. Always false in a desktop process
+    # that hasn't called Enable-LinkTrustCheck.
+    [OutputType([bool])]
+    param([Parameter(Mandatory)][string] $Path)
+    try {
+        $entries = [IO.Directory]::EnumerateFileSystemEntries($Path).GetEnumerator()
+        try { [void] $entries.MoveNext() } finally { $entries.Dispose() }
+        $false
+    }
+    catch { ($_.Exception.GetBaseException().HResult -band 0xFFFF) -eq 448 }
+}
+
 function Set-DirectoryLink {
+    # Returns created, relinked, backed-up, unchanged, renewed (same target, made again
+    # because it was blocked) or blocked (it still is: this process has no admin rights).
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)][string] $Path,
@@ -34,7 +68,19 @@ function Set-DirectoryLink {
     $item = Get-Item -LiteralPath $Path -Force -ErrorAction SilentlyContinue
     if ($item -and $item.LinkType) {
         $current = [IO.Path]::GetFullPath(@($item.Target)[0]).TrimEnd('\')
-        if ($current -ieq $Target) { return 'unchanged' }
+        if ($current -ieq $Target) {
+            if (-not (Test-LinkBlocked $Path)) { return 'unchanged' }
+            $new = "$Path.new-$PID"
+            $old = "$Path.old-$PID"
+            New-Item -ItemType $item.LinkType -Path $new -Target $Target -ErrorAction Stop | Out-Null
+            if (Test-LinkBlocked $new) { [IO.Directory]::Delete($new, $false); return 'blocked' }
+            try { [IO.Directory]::Move($Path, $old) }
+            catch { [IO.Directory]::Delete($new, $false); throw }
+            try { [IO.Directory]::Move($new, $Path) }
+            catch { [IO.Directory]::Move($old, $Path); [IO.Directory]::Delete($new, $false); throw }
+            [IO.Directory]::Delete($old, $false)
+            return 'renewed'
+        }
         $item.Delete()   # removes only the link, never the old target's contents
         $result = 'relinked'
     }
@@ -170,4 +216,4 @@ function Get-ScoopNote {
     [pscustomobject]@{ App = $App; Notes = $text }
 }
 
-Export-ModuleMember -Function ConvertFrom-CargoInstallList, ConvertFrom-NameVersionList, Get-Missing, Get-ScoopNote, Get-BackupPath, Set-DirectoryLink, Move-IntoLinked, Update-HomePath
+Export-ModuleMember -Function ConvertFrom-CargoInstallList, ConvertFrom-NameVersionList, Get-Missing, Get-ScoopNote, Get-BackupPath, Enable-LinkTrustCheck, Test-LinkBlocked, Set-DirectoryLink, Move-IntoLinked, Update-HomePath

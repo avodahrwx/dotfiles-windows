@@ -32,7 +32,7 @@ The source lives at `~/.local/share/chezmoi`. `chezmoi cd` opens a shell there.
 
 ## Daily use
 
-- Linked folders (`AutoHotKey`, `FlowLauncher`, `yasb`, `komorebi`, `process-compose`,
+- Linked folders (`AutoHotKey`, `FlowLauncher`, `komorebi`, `process-compose`,
   `claude`, `psmux`, `yazi`, `nvim`, `powershell`, `dotforge`): edit in place, then
   `chezmoi cd` and `git add/commit/push`.
 - Copied files: `chezmoi edit <file>`, or edit the live file and run
@@ -55,7 +55,8 @@ the pre-commit hook runs gitleaks.
 ## Add a linked folder
 
 Move the folder into `linked/<name>`, add a `~/.config/<name>` entry to
-`home/.chezmoidata/links.yaml`, then `chezmoi apply`.
+`home/.chezmoidata/links.yaml`, then `chezmoi apply`. It asks for admin rights: links made without them don't
+work over SSH.
 
 ## Before wiping this machine
 

@@ -116,6 +116,43 @@ Describe 'Set-DirectoryLink' {
     }
 }
 
+Describe 'Blocked links' {
+    BeforeAll {
+        # The trust check can't be turned off again, so it runs in a child process.
+        function Invoke-Trusted([string] $Code) {
+            $module = (Resolve-Path "$PSScriptRoot/../lib/Dotfiles.psm1").Path
+            pwsh -NoProfile -Command "Import-Module '$module'; Enable-LinkTrustCheck; $Code"
+        }
+        $isAdmin = ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole('Administrators')
+    }
+    BeforeEach {
+        $target = Join-Path $TestDrive "target $(New-Guid)"
+        $path = Join-Path $TestDrive "link-$(New-Guid)"
+        New-Item -ItemType Directory $target | Out-Null
+        Set-Content "$target\f.txt" 'hi'
+        New-Item -ItemType Junction -Path $path -Target $target | Out-Null
+    }
+    It 'sees a link made without admin rights only when the check is on' {
+        if ($isAdmin) { Set-ItResult -Skipped -Because 'links made as admin are trusted' }
+        Test-LinkBlocked $path | Should -BeFalse
+        Invoke-Trusted "Test-LinkBlocked '$path'; Test-LinkBlocked '$target'" | Should -Be 'True', 'False'
+    }
+    It 'reports blocked and keeps the old link when it has no admin rights' {
+        if ($isAdmin) { Set-ItResult -Skipped -Because 'links made as admin are trusted' }
+        Invoke-Trusted "Set-DirectoryLink -Path '$path' -Target '$target'" | Should -Be 'blocked'
+        Get-Content "$path\f.txt" | Should -Be 'hi'
+        @(Get-ChildItem $TestDrive | Where-Object Name -like "$(Split-Path -Leaf $path).*").Count | Should -Be 0
+    }
+    It 'swaps in a new link when the old one is blocked' {
+        # Blocked for the old link, fine for the new one: what an elevated run sees.
+        Mock -ModuleName Dotfiles Test-LinkBlocked { $Path -notlike '*.new-*' }
+        Set-DirectoryLink -Path $path -Target $target | Should -Be 'renewed'
+        (Get-Item $path).Target | Should -Be $target
+        Get-Content "$path\f.txt" | Should -Be 'hi'
+        @(Get-ChildItem $TestDrive | Where-Object Name -like "$(Split-Path -Leaf $path).*").Count | Should -Be 0
+    }
+}
+
 Describe 'Move-IntoLinked' {
     BeforeEach {
         $live = Join-Path $TestDrive "live $(New-Guid)"

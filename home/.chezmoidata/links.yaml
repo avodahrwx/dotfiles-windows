@@ -1,4 +1,6 @@
 # Junctions made by run_onchange_after_10-links.ps1.
+# Made with admin rights, so they also work over SSH (see the script).
+# clone: repo to clone into `into` first when the target is missing.
 # Tokens: ~/ = home, {docs} = .documents, {src} = chezmoi working tree, %VAR% = env var.
 links:
   - path: "~/.config/AutoHotKey"
@@ -6,11 +8,9 @@ links:
   - path: "~/.config/FlowLauncher"
     target: "{src}/linked/FlowLauncher"
   - path: "~/.config/yasb"
-    target: "{src}/linked/yasb"
-  # yasb styles come from the catelier theme repo (styles.css @imports it). YASB
-  # resolves nested @imports from this folder, so catelier's flavors must be here too.
-  - path: "{src}/linked/yasb/flavors"
-    target: "~/projects/catelier/flavors"
+    target: "~/projects/catelier/catelier"
+    clone: "https://github.com/avodahrwx/catelier"
+    into: "~/projects/catelier"
   - path: "~/.config/komorebi"
     target: "{src}/linked/komorebi"
   - path: "~/.config/process-compose"
