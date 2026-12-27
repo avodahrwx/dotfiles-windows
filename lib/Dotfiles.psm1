@@ -221,4 +221,58 @@ function Get-ScoopNote {
     [pscustomobject]@{ App = $App; Notes = $text }
 }
 
-Export-ModuleMember -Function ConvertFrom-CargoInstallList, ConvertFrom-NameVersionList, Get-Missing, Get-ScoopNote, Get-BackupPath, Enable-LinkTrustCheck, Test-LinkBlocked, Set-DirectoryLink, Move-IntoLinked, Update-HomePath
+function Compare-Package {
+    # Drift between the package list and this PC. Entries have Manager, Id and Source;
+    # an empty Source in the list means any. Owned entries (DotForge's) and Ignore
+    # wildcards only keep things out of Unlisted. Returns Kind, Manager, Id, Detail.
+    param([object[]] $Listed = @(), [object[]] $Installed = @(), [object[]] $Owned = @(), [string[]] $Ignore = @())
+    $key = { param($e) "$($e.Manager)|$($e.Id)".ToLowerInvariant() }
+    $plain = { param($s) ($s.TrimEnd('/') -replace '\.git$', '').ToLowerInvariant() }
+    $have = @{}
+    foreach ($e in $Installed) { $have[(& $key $e)] = $e }
+    $known = [Collections.Generic.HashSet[string]]::new()
+    foreach ($e in $Owned) { [void] $known.Add((& $key $e)) }
+
+    foreach ($e in $Listed) {
+        $k = & $key $e
+        [void] $known.Add($k)
+        $found = $have[$k]
+        if (-not $found) {
+            [pscustomobject]@{ Kind = 'Missing'; Manager = $e.Manager; Id = $e.Id; Detail = '' }
+        }
+        elseif ($e.Source -and (& $plain $e.Source) -ne (& $plain $found.Source)) {
+            [pscustomobject]@{ Kind = 'Source'; Manager = $e.Manager; Id = $e.Id; Detail = "installed from $($found.Source), list says $($e.Source)" }
+        }
+    }
+    foreach ($e in $Installed) {
+        if ($known.Contains((& $key $e)) -or ($Ignore | Where-Object { $e.Id -like $_ })) { continue }
+        [pscustomobject]@{ Kind = 'Unlisted'; Manager = $e.Manager; Id = $e.Id; Detail = $e.Source }
+    }
+}
+
+function Get-UvToolSource {
+    # Where a uv tool came from, given its uv-receipt.toml: a repo, an address or folder, or pypi.
+    [OutputType([string])]
+    param([Parameter(Mandatory)][string] $Receipt)
+    if ($Receipt -match '(?<![\w-])(?:git|url|path|directory|editable)\s*=\s*"([^"?#]+)') { $Matches[1] } else { 'pypi' }
+}
+
+function Find-DuplicateCommand {
+    # Commands that more than one owner provides. Folder maps each folder, in PATH order,
+    # to its owner. Returns Command and Owners; the first owner is the one that runs.
+    param([Parameter(Mandatory)][Collections.Specialized.OrderedDictionary] $Folder)
+    $owners = [ordered]@{}
+    foreach ($dir in $Folder.Keys) {
+        if (-not (Test-Path -LiteralPath $dir -PathType Container)) { continue }
+        foreach ($f in Get-ChildItem -LiteralPath $dir -File | Where-Object Extension -in '.exe', '.cmd', '.bat', '.ps1', '.com') {
+            $name = $f.BaseName.ToLowerInvariant()
+            if (-not $owners.Contains($name)) { $owners[$name] = [Collections.Generic.List[string]]::new() }
+            if (-not $owners[$name].Contains($Folder[$dir])) { $owners[$name].Add($Folder[$dir]) }
+        }
+    }
+    foreach ($name in $owners.Keys) {
+        if ($owners[$name].Count -gt 1) { [pscustomobject]@{ Command = $name; Owners = @($owners[$name]) } }
+    }
+}
+
+Export-ModuleMember -Function Compare-Package, Get-UvToolSource, Find-DuplicateCommand, ConvertFrom-CargoInstallList, ConvertFrom-NameVersionList, Get-Missing, Get-ScoopNote, Get-BackupPath, Enable-LinkTrustCheck, Test-LinkBlocked, Set-DirectoryLink, Move-IntoLinked, Update-HomePath

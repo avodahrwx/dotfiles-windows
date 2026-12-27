@@ -368,3 +368,28 @@ packages:
     - name: sara # RouterOS security checks; the sara on PyPI is an unrelated project
       git: https://github.com/ifritnoises/sara
       rev: 29bf0da1532bc2d734879c8191c482910c56e4c1
+
+  # Not listed on purpose; scripts/Test-Packages.ps1 doesn't report these. Wildcards work.
+  ignore:
+    # part of Windows, or installed by the apps that need them
+    - Microsoft.VCRedist.*
+    - Microsoft.DotNet.*
+    - Microsoft.WindowsAppRuntime.*
+    - Microsoft.UI.Xaml.*
+    - Microsoft.VCLibs.*
+    - Microsoft.DirectX
+    - Microsoft.GameInput
+    - Microsoft.CLRTypesSQLServer.*
+    - Microsoft.Edge
+    - Microsoft.EdgeWebView2Runtime
+    - Microsoft.Outlook
+    - Microsoft.Teams
+    - Microsoft.WindowsTerminal
+    - vcredist2022
+    - npm # comes with node
+    # a second winget id for something listed
+    - DuongDieuPhap.ImageGlass.MSI
+    - GnuPG.GnuPG # inside Gpg4win
+    # by choice
+    - Zen-Team.Zen-Browser.Twilight
+    - DotForge # the packages script installs it

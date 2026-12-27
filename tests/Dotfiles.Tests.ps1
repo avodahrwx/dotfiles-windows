@@ -313,3 +313,83 @@ Describe 'ConvertFrom-NameVersionList' {
         @(ConvertFrom-NameVersionList @('', 'No tools installed')).Count | Should -Be 0
     }
 }
+
+Describe 'Compare-Package' {
+    BeforeAll {
+        function New-Entry($Manager, $Id, $Source = '') { [pscustomobject]@{ Manager = $Manager; Id = $Id; Source = $Source } }
+    }
+    It 'finds nothing when list and PC match, whatever the case' {
+        Compare-Package -Listed (New-Entry winget 'Valve.Steam') -Installed (New-Entry winget 'valve.steam') | Should -BeNullOrEmpty
+    }
+    It 'reports listed but not installed as Missing' {
+        $r = @(Compare-Package -Listed (New-Entry scoop 'jq') -Installed @())
+        $r.Count | Should -Be 1
+        $r[0].Kind | Should -Be 'Missing'
+        $r[0].Id | Should -Be 'jq'
+    }
+    It 'reports installed but not listed as Unlisted, per manager' {
+        $r = @(Compare-Package -Listed (New-Entry scoop 'jq') -Installed (New-Entry scoop 'jq'), (New-Entry cargo 'jq'))
+        $r.Count | Should -Be 1
+        $r[0].Kind | Should -Be 'Unlisted'
+        $r[0].Manager | Should -Be 'cargo'
+    }
+    It 'leaves out what DotForge owns and what is ignored' {
+        $installed = (New-Entry winget 'sharkdp.fd'), (New-Entry winget 'Microsoft.VCRedist.2015+.x64'), (New-Entry npm 'npm')
+        Compare-Package -Listed @() -Installed $installed -Owned (New-Entry winget 'sharkdp.fd') -Ignore 'Microsoft.VCRedist.*', 'npm' |
+            Should -BeNullOrEmpty
+    }
+    It 'still reports a listed app that is missing when it matches ignore' {
+        @(Compare-Package -Listed (New-Entry winget 'A.B') -Installed @() -Ignore 'A.*')[0].Kind | Should -Be 'Missing'
+    }
+    It 'reports the same name from another source' {
+        $r = @(Compare-Package -Listed (New-Entry uv 'sara' 'https://github.com/ifritnoises/sara') -Installed (New-Entry uv 'sara' 'pypi'))
+        $r.Count | Should -Be 1
+        $r[0].Kind | Should -Be 'Source'
+        $r[0].Detail | Should -BeLike '*pypi*ifritnoises*'
+    }
+    It 'compares sources only when the list names one' {
+        Compare-Package -Listed (New-Entry scoop 'jq') -Installed (New-Entry scoop 'jq' 'main') | Should -BeNullOrEmpty
+    }
+    It 'ignores .git, a trailing slash and case in repo addresses' {
+        Compare-Package -Listed (New-Entry uv 'a' 'https://github.com/X/a') -Installed (New-Entry uv 'a' 'https://github.com/x/a.git/') |
+            Should -BeNullOrEmpty
+    }
+}
+
+Describe 'Get-UvToolSource' {
+    It 'reads a git source without its commit' {
+        Get-UvToolSource 'requirements = [{ name = "sara", git = "https://github.com/ifritnoises/sara?rev=29bf0da" }]' |
+            Should -Be 'https://github.com/ifritnoises/sara'
+    }
+    It 'reads a plain package as pypi, whatever its install-path' {
+        Get-UvToolSource "requirements = [{ name = `"ruff`" }]`nentrypoints = [`n    { name = `"ruff`", install-path = `"C:/x/ruff.exe`" }`n]" | Should -Be 'pypi'
+    }
+    It 'reads a local folder' {
+        Get-UvToolSource 'requirements = [{ name = "x", editable = "C:/src/x" }]' | Should -Be 'C:/src/x'
+    }
+}
+
+Describe 'Find-DuplicateCommand' {
+    BeforeAll {
+        function New-Command($Dir, $Name) {
+            New-Item -ItemType Directory -Force $Dir | Out-Null
+            Set-Content (Join-Path $Dir $Name) ''
+        }
+    }
+    It 'names a command found under two owners, first on PATH first' {
+        $a = Join-Path $TestDrive "a $(New-Guid)"; $b = Join-Path $TestDrive "b $(New-Guid)"
+        New-Command $a 'zellij.exe'; New-Command $b 'zellij.exe'; New-Command $b 'only.exe'
+        $r = @(Find-DuplicateCommand -Folder ([ordered]@{ $a = 'cargo'; $b = 'scoop' }))
+        $r.Count | Should -Be 1
+        $r[0].Command | Should -Be 'zellij'
+        $r[0].Owners | Should -Be @('cargo', 'scoop')
+    }
+    It 'does not count one owner twice, or files that are not commands' {
+        $a = Join-Path $TestDrive "a $(New-Guid)"; $b = Join-Path $TestDrive "b $(New-Guid)"
+        New-Command $a 'x.exe'; New-Command $a 'x.cmd'; New-Command $a 'x.shim'; New-Command $b 'x.txt'
+        Find-DuplicateCommand -Folder ([ordered]@{ $a = 'scoop'; $b = 'uv' }) | Should -BeNullOrEmpty
+    }
+    It 'skips folders that do not exist' {
+        Find-DuplicateCommand -Folder ([ordered]@{ "$TestDrive\nope" = 'scoop' }) | Should -BeNullOrEmpty
+    }
+}

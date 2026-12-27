@@ -1,7 +1,7 @@
 # Package ownership: DotForge for CLI tools, one app inventory for the rest
 
 Date: 2026-12-08. Status: sections A to E decided; the
-inventory format and drift check aren't built yet.
+drift check is built (`scripts/Test-Packages.ps1`, 2026-12-27), the inventory format isn't.
 
 ## Problem
 

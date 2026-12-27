@@ -43,7 +43,9 @@ The source lives at `~/.local/share/chezmoi`. `chezmoi cd` opens a shell there.
 
 Add it to `home/.chezmoidata/packages.yaml` (scoop, winget `user` or
 `elevated`, `msstore`, `cargo`, `node.npm`, `bun`, `python`, `uvtools`, `pwsh`), then
-`chezmoi apply`. Apps under `native` are only reported when missing. The installer only installs what's missing and never uninstalls.
+`chezmoi apply`. Apps under `native` are only reported when missing.
+`scripts/Test-Packages.ps1` compares the list with this PC: missing, unlisted,
+wrong source, or installed twice. It changes nothing. The installer only installs what's missing and never uninstalls.
 
 ## Add a secret
 
