@@ -22,7 +22,9 @@ All of my repos sign commits with GPG (`commit.gpgsign=true`). When the gpg-agen
 cache has expired, `git commit` fails with `gpg: signing failed: Timeout`, because the pinentry
 window can't appear from your session.
 
-- Ask me to run `! 'unlock' | gpg --clearsign | Out-Null` and enter my passphrase, then retry.
+- Ask me to run this and enter my passphrase, then retry (it works whichever shell `!` uses):
+  `! pwsh -NoProfile -Command "'unlock' | & 'C:/Program Files/GnuPG/bin/gpg.exe' --clearsign"`
+- Commit from PowerShell: Git Bash finds Git's own `gpg`, which can't read my key folder.
 - Never bypass signing (`-c commit.gpgsign=false`, `--no-gpg-sign`), not even in scratch repos.
 - Batch commits toward the end of a task so I only have to unlock once.
 
@@ -47,6 +49,32 @@ LogToConsole(err, mode) {
 A script started through ShellExecute (e.g. `AutoHotkey64_UIA.exe`) has no console:
 then the output is lost, but there is still no dialog.
 
+## WSL: run commands from a script file
+
+In `wsl.exe -- bash -c '…'`, an outer shell expands `$variables` first, so `cd $d` can end up in the home folder.
+Write the commands to a file and run that instead.
+
+## Specs: show every decision
+
+A spec or design document (any project, any skill that writes one) has a **Decisions** section. Each choice that
+shapes the design gets a numbered entry (`D1`, `D2`, …) with:
+
+- **The options** that were realistic, in a table with the pros and cons of each. Give the chosen option's real cons too.
+- **The choice**, marked in the table: *selected* (I decided), *recommended* (needs my answer) or *proposed* (you
+  chose it while writing; it stands unless I object). Never present your own choice as mine.
+- **Why** that option won, in a sentence or two. If I gave no reason, say the reasoning is yours.
+
+Put decisions that need my answer first, and start the section with an index table (number, decision, status, choice).
+Don't bury a choice in the design text or invent weak options to fill a table. When a decision changes, update its
+entry and the design text together.
+
+## Skills: use what fits
+
+These override the Superpowers plugin's own wording:
+
+- Use a skill when its description fits the task, not on a small chance that it might apply.
+- Give normal progress updates during long work; ignore a skill's limit of one short line between tool calls.
+
 # graphify
-- **graphify** (`~\.config\claude\skills\graphify\SKILL.md`) - any input to knowledge graph. Trigger: `/graphify`
+- **graphify** (`C:\Users\simsrw73\.config\claude\skills\graphify\SKILL.md`) - any input to knowledge graph. Trigger: `/graphify`
 When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
