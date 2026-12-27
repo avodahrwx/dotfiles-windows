@@ -17,7 +17,7 @@ if ($running) { throw "Close these first: $(($running.ProcessName | Sort-Object 
 
 # 1. source repo
 if (-not (Test-Path $src)) {
-    git clone --recurse-submodules -b chezmoi https://github.com/simsrw73/dotfiles-windows.git $src
+    git clone --recurse-submodules -b chezmoi https://github.com/avodahrwx/dotfiles-windows.git $src
     if ($LASTEXITCODE) { throw 'clone failed' }
 }
 git -C $src config core.hooksPath .githooks

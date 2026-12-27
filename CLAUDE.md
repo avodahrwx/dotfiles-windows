@@ -1,7 +1,7 @@
 # Dotfiles: notes for Claude
 
 The user's Windows setup, managed with chezmoi (public repo
-simsrw73/dotfiles-windows). Layout is in `README.md`: `home/` is chezmoi
+avodahrwx/dotfiles-windows). Layout is in `README.md`: `home/` is chezmoi
 source, `linked/` holds folders that `~/.config/<name>` junctions point to
 (edited live). Specs and plans live in `docs/superpowers/`.
 
@@ -60,7 +60,7 @@ terminal.
 
 ## Public mirror
 
-`~/projects/w11dwm-config` (simsrw73/w11dwm-config) publishes the desktop
+`~/projects/w11dwm-config` (avodahrwx/w11dwm-config) publishes the desktop
 configs. After changing AutoHotkey, komorebi, yasb, Flow Launcher or wpm
 files: run its `sync.ps1` (copies an allowlist, scans for secrets), bump its
 `autohotkey/Lib/Legend` submodule to the same commit, commit, push.
