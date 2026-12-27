@@ -22,7 +22,7 @@ The source lives at `~/.local/share/chezmoi`. `chezmoi cd` opens a shell there.
 
 ## Fresh machine
 
-1. Download [`bootstrap.ps1`](https://raw.githubusercontent.com/simsrw73/dotfiles-windows/main/bootstrap.ps1) and run:
+1. Download [`bootstrap.ps1`](https://raw.githubusercontent.com/avodahrwx/dotfiles-windows/main/bootstrap.ps1) and run:
    `powershell -ExecutionPolicy Bypass -File .\bootstrap.ps1`
    Run it from a normal (not elevated) window: it asks through UAC to turn on
    Developer Mode, so winget links its apps instead of filling PATH, and to install git.

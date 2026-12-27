@@ -1,8 +1,8 @@
 <#
-Fresh-machine setup for simsrw73/dotfiles-windows (chezmoi).
+Fresh-machine setup for avodahrwx/dotfiles-windows (chezmoi).
 
-The repo is private, so get this file from the GitHub web UI (or a USB copy /
-clone) and run it from Windows PowerShell or pwsh:
+Download this file from the repo (the README has the link) and run it from Windows
+PowerShell or pwsh:
     powershell -ExecutionPolicy Bypass -File .\bootstrap.ps1
 
 It sets the XDG folders, turns on Developer Mode and installs git (a UAC prompt
@@ -69,7 +69,7 @@ gh auth setup-git
 if ((bw status | ConvertFrom-Json).status -eq 'unauthenticated') { bw login }
 
 $src = Join-Path $HOME '.local\share\chezmoi'
-chezmoi init https://github.com/simsrw73/dotfiles-windows.git --source $src
+chezmoi init https://github.com/avodahrwx/dotfiles-windows.git --source $src
 git -C $src config core.hooksPath .githooks
 git -C $src config filter.flowstate.clean "sed -E -f lib/flow-state.sed"
 chezmoi apply -v
