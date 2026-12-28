@@ -16,7 +16,7 @@ links/junctions the apps expect.
 | `home/.chezmoidata/links.yaml` | junctions to create |
 | `home/.chezmoiscripts/` | install / setup scripts chezmoi runs |
 | `lib/Dotfiles.psm1` | helpers the scripts use (tests in `tests/`, run `Invoke-Pester tests`) |
-| `scripts/` | one-off tools: seed Bitwarden, draft package list, cutover, sandbox test |
+| `scripts/` | one-off tools: seed Bitwarden, check packages, cutover, sandbox test |
 
 The source lives at `~/.local/share/chezmoi`. `chezmoi cd` opens a shell there.
 
@@ -25,7 +25,7 @@ The source lives at `~/.local/share/chezmoi`. `chezmoi cd` opens a shell there.
 1. Download [`bootstrap.ps1`](https://raw.githubusercontent.com/avodahrwx/dotfiles-windows/main/bootstrap.ps1) and run:
    `powershell -ExecutionPolicy Bypass -File .\bootstrap.ps1`
    Run it from a normal (not elevated) window: it asks through UAC to turn on
-   Developer Mode, so winget links its apps instead of filling PATH, and to install git.
+   Developer Mode, so winget links its apps instead of filling PATH, and to install git and gh.
 2. Sign in to GitHub and Bitwarden when asked; enter the Bitwarden master
    password once when chezmoi applies.
 3. Sign out and back in. Then re-login to Claude Code, Copilot, Docker and OneDrive.

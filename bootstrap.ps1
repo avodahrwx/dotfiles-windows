@@ -5,8 +5,8 @@ Download this file from the repo (the README has the link) and run it from Windo
 PowerShell or pwsh:
     powershell -ExecutionPolicy Bypass -File .\bootstrap.ps1
 
-It sets the XDG folders, turns on Developer Mode and installs git (a UAC prompt
-each), installs scoop + the tools chezmoi needs, signs in to GitHub and Bitwarden, then runs
+It sets the XDG folders, turns on Developer Mode and installs git and gh (a UAC
+prompt each), installs scoop + the tools chezmoi needs, signs in to GitHub and Bitwarden, then runs
 `chezmoi init --apply`, which installs everything else.
 #>
 $ErrorActionPreference = 'Stop'
@@ -44,25 +44,35 @@ if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) {
 }
 $env:PATH = "$env:SCOOP\shims;$env:PATH"
 
-# git from winget, for the whole machine (one UAC prompt): the copy packages.yaml lists.
-# Scoop needs it for buckets, and a scoop copy would leave two gits.
-if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
-    winget install --id Git.Git --exact --source winget --scope machine --silent --disable-interactivity `
-        --accept-package-agreements --accept-source-agreements
-    if ($LASTEXITCODE -ne 0) { throw "winget could not install git (exit $LASTEXITCODE)." }
-    $env:PATH = "$env:ProgramFiles\Git\cmd;$env:PATH"
+# Tools the winget way when that's where this setup gets them, so a new PC doesn't start
+# with scoop copies. Skips a command that's already there.
+function Install-WingetTool([string] $Command, [string] $Id, [string[]] $Option = @()) {
+    if (Get-Command $Command -ErrorAction SilentlyContinue) { return }
+    winget install --id $Id --exact --source winget --silent --disable-interactivity `
+        --accept-package-agreements --accept-source-agreements @Option
+    if ($LASTEXITCODE -ne 0) { throw "winget could not install $Id (exit $LASTEXITCODE)." }
+    if (-not (Get-Command $Command -ErrorAction SilentlyContinue)) {
+        throw "winget installed $Id, but '$Command' isn't on PATH yet. Open a new terminal and run this again."
+    }
 }
+# Where they land; this window's PATH was set before they existed.
+$env:PATH = "$env:ProgramFiles\Git\cmd;$env:ProgramFiles\GitHub CLI;$env:LOCALAPPDATA\Microsoft\WinGet\Links;$env:PATH"
+
+# git and gh install for the whole machine (a UAC prompt each). Scoop needs git for buckets.
+Install-WingetTool git Git.Git '--scope', 'machine'
+Install-WingetTool gh GitHub.cli
+Install-WingetTool bw Bitwarden.CLI
+Install-WingetTool pwsh Microsoft.PowerShell   # MSIX: no admin, on PATH at once
+
 scoop bucket add extras
-scoop install chezmoi bitwarden-cli gsudo gh gitleaks git-crypt
+scoop install chezmoi gsudo gitleaks git-crypt
 
-# pwsh from winget (Microsoft's own package, MSIX: no admin, `pwsh` is on PATH at once).
-if (-not (Get-Command pwsh -ErrorAction SilentlyContinue)) {
-    winget install --id Microsoft.PowerShell --exact --source winget --disable-interactivity `
-        --accept-package-agreements --accept-source-agreements
-    if ($LASTEXITCODE -ne 0) { throw "winget could not install PowerShell (exit $LASTEXITCODE)." }
-}
+# DotForge's folder for the Bitwarden CLI, so the sign-in below is still there afterwards.
+$env:BITWARDENCLI_APPDATA_DIR = Join-Path $HOME '.local\share\bitwarden'
+New-Item -ItemType Directory -Force $env:BITWARDENCLI_APPDATA_DIR | Out-Null
 
-gh auth status *> $null
+# Through cmd: Windows PowerShell would stop at gh's "not logged in" message.
+cmd /c 'gh auth status >nul 2>&1'
 if ($LASTEXITCODE -ne 0) { gh auth login --hostname github.com --git-protocol https --web }
 gh auth setup-git
 
