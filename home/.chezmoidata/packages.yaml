@@ -32,7 +32,6 @@ packages:
       - shellcheck
       - shfmt
       - smartmontools
-      - superfile
       - vifm
       - 7zip
       - aria2

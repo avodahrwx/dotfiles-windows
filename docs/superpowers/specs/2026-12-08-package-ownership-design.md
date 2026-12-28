@@ -184,10 +184,17 @@ dropped from the list.
 
 - `~/.config/process-compose`: done 2026-12-27, now the junction `links.yaml`
   asks for.
-- Unmanaged small configs: `broot`, `fastfetch`, `fzf`, `glow`, `less`,
-  `superfile` (config + hotkeys), `vivid`, `gnupg/gpg-agent.conf`,
-  `~/.local/bin/Typora.cmd`. Not yet checked: Windows Terminal, PowerToys,
-  Notepad++, Zed (`~/.config/zed` exists, unmanaged), Espanso.
+- Checked 2026-12-27. **Added:** Windows Terminal, `skills/config.yaml`,
+  `Typora.cmd` (now returns at once) and `Repair-BlockedJunction.ps1`.
+- **DotForge writes them:** `broot`, `fastfetch`, `fzf`, `less`, `vivid`,
+  `inshellisense`; the files here match its own copies.
+- **Left out:** `glow` (plain defaults); VS Code (uses Settings Sync); PowerToys,
+  Notepad++ and Everything (rewrite their own settings); `gnupg/gpg-agent.conf`
+  (`.gitignore` keeps the whole `gnupg` folder out of this public repo). Zed was
+  already managed; Espanso has no config here.
+- **Dropped:** superfile, app and config (yazi replaced it); the `cava` and
+  `glazewm` configs, whose apps are gone.
+- Not checked closely: `opencode`, `herdr-app`.
 
 ## Order of work
 
