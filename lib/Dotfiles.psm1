@@ -221,6 +221,32 @@ function Get-ScoopNote {
     [pscustomobject]@{ App = $App; Notes = $text }
 }
 
+function ConvertTo-PackageEntry {
+    # The apps in packages.yaml as Compare-Package entries: the id is the name unless the app
+    # has its own, and Source says where it must come from. Throws on an entry it can't read,
+    # so a typo doesn't quietly drop an app. Python versions are left out: uv handles those.
+    param([object[]] $App = @())
+    $usual = @{ cargo = 'crates.io'; bun = 'npm'; uv = 'pypi' }
+    $managers = 'scoop', 'winget', 'msstore', 'npm', 'bun', 'uv', 'cargo', 'psgallery', 'python', 'native'
+    $fields = 'name', 'via', 'id', 'group', 'why', 'scope', 'trust', 'git', 'rev', 'check', 'get'
+    $seen = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    foreach ($a in $App) {
+        $name, $via = $a['name'], $a['via']
+        if (-not $name) { throw "packages.yaml: an app has no name ($($a['id']))" }
+        $odd = @($a.Keys | Where-Object { $_ -notin $fields })
+        if ($odd) { throw "packages.yaml: $name has an unknown field: $($odd -join ', ')" }
+        if ($via -notin $managers) { throw "packages.yaml: $name has an unknown via: $via" }
+        if (-not $a['group']) { throw "packages.yaml: $name has no group" }
+        if ($a['scope'] -and ($via -ne 'winget' -or $a['scope'] -ne 'machine')) { throw "packages.yaml: $name has an unknown scope: $($a['scope'])" }
+        if ($via -eq 'native' -and -not ($a['check'] -and $a['get'])) { throw "packages.yaml: $name needs check and get" }
+        $id = $a['id'] ? [string] $a['id'] : [string] $name
+        $source = $a['git'] ? $a['git'] : $usual[$via]
+        if ($via -eq 'scoop' -and $id -match '^([^/]+)/(.+)$') { $source, $id = $Matches[1], $Matches[2] }
+        if (-not $seen.Add("$via|$id")) { throw "packages.yaml: $name is listed twice ($via $id)" }
+        if ($via -ne 'python') { [pscustomobject]@{ Manager = $via; Id = $id; Source = [string] $source } }
+    }
+}
+
 function Compare-Package {
     # Drift between the package list and this PC. Entries have Manager, Id and Source;
     # an empty Source in the list means any. Owned entries (DotForge's) and Ignore
@@ -275,4 +301,4 @@ function Find-DuplicateCommand {
     }
 }
 
-Export-ModuleMember -Function Compare-Package, Get-UvToolSource, Find-DuplicateCommand, ConvertFrom-CargoInstallList, ConvertFrom-NameVersionList, Get-Missing, Get-ScoopNote, Get-BackupPath, Enable-LinkTrustCheck, Test-LinkBlocked, Set-DirectoryLink, Move-IntoLinked, Update-HomePath
+Export-ModuleMember -Function ConvertTo-PackageEntry, Compare-Package, Get-UvToolSource, Find-DuplicateCommand, ConvertFrom-CargoInstallList, ConvertFrom-NameVersionList, Get-Missing, Get-ScoopNote, Get-BackupPath, Enable-LinkTrustCheck, Test-LinkBlocked, Set-DirectoryLink, Move-IntoLinked, Update-HomePath

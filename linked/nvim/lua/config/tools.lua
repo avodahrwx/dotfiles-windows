@@ -13,7 +13,7 @@ M.js_debug = M.share .. '/js-debug/src/dapDebugServer.js'
 -- library) and lldb-dap dies with "No module named 'encodings'". uv keeps
 -- 3.14 (64-bit, like LLVM) behind a junction named for the minor version, so
 -- patch updates don't move it; nil if it isn't installed. Keep in step with
--- `python:` in packages.yaml.
+-- `via: python` in packages.yaml.
 M.lldb_python = (function()
   local base = vim.env.UV_PYTHON_INSTALL_DIR
     or ((vim.env.XDG_DATA_HOME or (vim.env.USERPROFILE .. '/.local/share')) .. '/uv/python')

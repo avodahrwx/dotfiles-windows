@@ -1,9 +1,307 @@
-# Everything DotForge doesn't install. The tools requested in linked/dotforge/config.psd1
-# are installed by the packages script through DotForge, so don't list them here, except:
-#   curl                 Windows has its own, so DotForge counts it as installed
-#   PSFzf                DotForge can't install it until fzf is there
-#   dust, smartmontools  not in the published DotForge (0.7.0-preview) yet
+# Everything DotForge doesn't install, one app per line. The tools requested in
+# linked/dotforge/config.psd1 are installed through DotForge, so they aren't listed here;
+# the few that are say why.
+#
+#   name   what it's called
+#   via    scoop, winget, msstore, npm, bun, uv, cargo, psgallery, python or native
+#   id     what that installer calls it, when that isn't the name (scoop: bucket/app)
+#   group  for reading only: yq '.packages.apps[] | select(.group == "games") | .name'
+#   why    only when the choice isn't obvious
+#
+#   scope: machine   winget, for all users (needs admin rights)
+#   trust: true      bun, runs the package's install scripts
+#   git, rev         cargo or uv, from a repo; uv pins the commit
+#   check, get       native: the command or path that shows it's installed, and where to
+#                    get it. Never installed for you, only reported when missing.
 packages:
+  apps:
+    # --- ai
+    - { name: ChatGPT,                            via: winget,    id: OpenAI.ChatGPT, group: ai }
+    - { name: Claude,                             via: winget,    id: Anthropic.Claude, group: ai }
+    - { name: Codex,                              via: native,    group: ai, check: "%LOCALAPPDATA%/Programs/OpenAI/Codex/bin/codex.exe", get: "irm https://chatgpt.com/codex/install.ps1 | iex" }
+    - { name: Gemini,                             via: winget,    id: Google.GeminiDesktop, group: ai }
+    - { name: GitHub Copilot,                     via: winget,    id: GitHub.CopilotApp, group: ai }
+    - { name: GitHub Copilot CLI,                 via: winget,    id: GitHub.Copilot, group: ai }
+    - { name: graphify,                           via: uv,        id: graphifyy, group: ai }
+    - { name: Herdr CLI,                          via: native,    group: ai, check: herdr, get: "irm https://herdr.dev/install.ps1 | iex" }
+    - { name: Herdr Desktop,                      via: native,    group: ai, check: "%LOCALAPPDATA%/Programs/herdr-app/herdr-app.exe", get: "irm https://releases.herdr.dev/app/install.ps1 | iex" }
+    - { name: Microsoft 365 Copilot,              via: winget,    id: Microsoft.365Copilot, group: ai }
+    - { name: Oh My Pi,                           via: bun,       id: "@oh-my-pi/pi-coding-agent", group: ai }
+    - { name: OpenCode CLI,                       via: bun,       id: "@opencode/cli", group: ai, trust: true }
+    - { name: OpenCode Desktop,                   via: winget,    id: Anomaly.OpenCode.Desktop, group: ai }
+    - { name: Orca,                               via: winget,    id: StablyAI.Orca, group: ai }
+    - { name: Orca CLI,                           via: scoop,     id: orca-ide, group: ai }
+    - { name: Perplexity,                         via: native,    group: ai, check: "%LOCALAPPDATA%/Packages/PerplexityAI.PerplexityApp_3jh4kjrg4dzr2", get: Microsoft Store (winget has no Store id for it) }
+    - { name: Perplexity CLI,                     via: native,    group: ai, check: pplx, get: "irm https://releases.perplexity.ai/install.ps1 | iex" }
+    - { name: Pi,                                 via: native,    group: ai, check: pi, get: "irm https://pi.dev/install.ps1 | iex" }
+    - { name: skills,                             via: bun,       group: ai }
+    - { name: T3 Code,                            via: winget,    id: T3Tools.T3Code, group: ai }
+
+    # --- desktop
+    - { name: AutoHotkey,                         via: winget,    id: AutoHotkey.AutoHotkey, group: desktop, scope: machine, why: only a Program Files install gets AutoHotkey64_UIA.exe (process-compose) }
+    - { name: Blur Auto Clicker,                  via: winget,    id: Blur009.BlurAutoClicker, group: desktop }
+    - { name: Colors for Command Palette,         via: winget,    id: JiriPolasek.ColorsforCommandPalette, group: desktop }
+    - { name: Everything for Command Palette,     via: winget,    id: lin-ycv.EverythingCmdPal, group: desktop }
+    - { name: EverythingToolbar,                  via: winget,    id: srwi.EverythingToolbar.Launcher, group: desktop }
+    - { name: Flow Launcher,                      via: winget,    id: Flow-Launcher.Flow-Launcher, group: desktop }
+    - { name: GitHub for Command Palette,         via: winget,    id: Microsoft.CmdPalGitHubExtension, group: desktop }
+    - { name: komorebi,                           via: winget,    id: LGUG2Z.komorebi, group: desktop, scope: machine }
+    - { name: Obsidian for Command Palette,       via: winget,    id: zadjii.ObsidianNotesExtension, group: desktop }
+    - { name: PowerToys,                          via: winget,    id: Microsoft.PowerToys, group: desktop }
+    - { name: Rainmeter,                          via: winget,    id: Rainmeter.Rainmeter, group: desktop }
+    - { name: Recent Files for Command Palette,   via: winget,    id: JiriPolasek.RecentFilesforCommandPalette, group: desktop }
+    - { name: SteamPal for Command Palette,       via: winget,    id: StontyTech.SteamPalforCommandPalette, group: desktop }
+    - { name: Windhawk,                           via: winget,    id: RamenSoftware.Windhawk, group: desktop }
+    - { name: YASB,                               via: winget,    id: AmN.yasb, group: desktop, scope: machine }
+
+    # --- dev
+    - { name: basedpyright,                       via: uv,        group: dev }
+    - { name: Bun,                                via: native,    group: dev, check: "~/.local/share/bun/bin/bun.exe", get: "irm https://bun.sh/install.ps1 | iex" }
+    - { name: cmake,                              via: scoop,     group: dev }
+    - { name: DBeaver,                            via: winget,    id: DBeaver.DBeaver.Community, group: dev }
+    - { name: DevToys,                            via: winget,    id: DevToys-app.DevToys, group: dev }
+    - { name: difftastic,                         via: winget,    id: Wilfred.difftastic, group: dev }
+    - { name: Docker Desktop,                     via: winget,    id: Docker.DockerDesktop, group: dev }
+    - { name: duckdb,                             via: scoop,     group: dev }
+    - { name: Git,                                via: winget,    id: Git.Git, group: dev, scope: machine }
+    - { name: git-crypt,                          via: scoop,     group: dev }
+    - { name: git-filter-repo,                    via: scoop,     group: dev }
+    - { name: gitleaks,                           via: scoop,     group: dev }
+    - { name: HTTPie,                             via: winget,    id: HTTPie.HTTPie, group: dev }
+    - { name: hyperfine,                          via: scoop,     group: dev }
+    - { name: KDiff3,                             via: winget,    id: KDE.KDiff3, group: dev }
+    - { name: llvm,                               via: scoop,     group: dev }
+    - { name: lua,                                via: scoop,     group: dev }
+    - { name: lua-language-server,                via: scoop,     group: dev }
+    - { name: luacheck,                           via: scoop,     group: dev }
+    - { name: luarocks,                           via: scoop,     group: dev }
+    - { name: Meld,                               via: winget,    id: Meld.Meld, group: dev }
+    - { name: mermaid-cli,                        via: bun,       id: "@mermaid-js/mermaid-cli", group: dev }
+    - { name: neovim,                             via: npm,       group: dev }
+    - { name: Neovim,                             via: winget,    id: Neovim.Neovim, group: dev }
+    - { name: Notepad++,                          via: winget,    id: Notepad++.Notepad++, group: dev }
+    - { name: OpenJDK 25,                         via: winget,    id: Microsoft.OpenJDK.25, group: dev }
+    - { name: Pester,                             via: psgallery, group: dev }
+    - { name: php85,                              via: scoop,     id: versions/php85, group: dev }
+    - { name: PlatyPS,                            via: psgallery, id: Microsoft.PowerShell.PlatyPS, group: dev }
+    - { name: powershell-yaml,                    via: psgallery, group: dev }
+    - { name: prettier,                           via: npm,       group: dev }
+    - { name: PSScriptAnalyzer,                   via: psgallery, group: dev }
+    - { name: PSSQLite,                           via: psgallery, group: dev }
+    - { name: pynvim,                             via: uv,        group: dev }
+    - { name: pytest,                             via: uv,        group: dev }
+    - { name: Python 3.14,                        via: python,    id: "3.14", group: dev, why: LLVM's lldb-dap embeds it (linked/nvim/lua/config/tools.lua) }
+    - { name: ruff,                               via: uv,        group: dev }
+    - { name: shellcheck,                         via: scoop,     group: dev }
+    - { name: shfmt,                              via: scoop,     group: dev }
+    - { name: Strawberry Perl,                    via: winget,    id: StrawberryPerl.StrawberryPerl, group: dev }
+    - { name: stylua,                             via: scoop,     group: dev }
+    - { name: taplo,                              via: scoop,     group: dev }
+    - { name: tree-sitter,                        via: scoop,     group: dev }
+    - { name: tsx,                                via: npm,       group: dev }
+    - { name: ty,                                 via: uv,        group: dev }
+    - { name: Visual Studio Code,                 via: winget,    id: Microsoft.VisualStudioCode, group: dev }
+    - { name: Visual Studio Community,            via: winget,    id: Microsoft.VisualStudio.Community, group: dev }
+    - { name: vscode-langservers-extracted,       via: npm,       group: dev }
+    - { name: vtsls,                              via: npm,       id: "@vtsls/language-server", group: dev }
+    - { name: WinMerge,                           via: winget,    id: WinMerge.WinMerge, group: dev }
+    - { name: yaml-language-server,               via: npm,       group: dev }
+    - { name: Zed,                                via: winget,    id: ZedIndustries.Zed, group: dev }
+
+    # --- games
+    - { name: Amazon Games,                       via: winget,    id: Amazon.Games, group: games }
+    - { name: Epic Games Launcher,                via: winget,    id: EpicGames.EpicGamesLauncher, group: games }
+    - { name: GOG Galaxy,                         via: winget,    id: GOG.Galaxy, group: games }
+    - { name: Steam,                              via: winget,    id: Valve.Steam, group: games }
+    - { name: Ubisoft Connect,                    via: winget,    id: Ubisoft.Connect, group: games }
+    - { name: Vortex,                             via: winget,    id: NexusMods.Vortex, group: games }
+
+    # --- hardware
+    - { name: CapFrameX,                          via: winget,    id: CXWorld.CapFrameX, group: hardware }
+    - { name: CPU-Z,                              via: winget,    id: CPUID.CPU-Z, group: hardware }
+    - { name: CrystalDiskInfo,                    via: winget,    id: CrystalDewWorld.CrystalDiskInfo, group: hardware }
+    - { name: Display Driver Uninstaller,         via: winget,    id: Wagnardsoft.DisplayDriverUninstaller, group: hardware }
+    - { name: HWiNFO,                             via: winget,    id: REALiX.HWiNFO, group: hardware }
+    - { name: LibreHardwareMonitor,               via: winget,    id: LibreHardwareMonitor.LibreHardwareMonitor, group: hardware, scope: machine }
+    - { name: MSI Afterburner,                    via: winget,    id: Guru3D.Afterburner, group: hardware }
+    - { name: PawnIO,                             via: winget,    id: namazso.PawnIO, group: hardware, scope: machine }
+    - { name: PresentMon,                         via: winget,    id: Intel.PresentMon, group: hardware }
+    - { name: PresentMon Console,                 via: winget,    id: Intel.PresentMon.Console, group: hardware }
+    - { name: RivaTuner Statistics Server,        via: winget,    id: Guru3D.RTSS, group: hardware }
+    - { name: smartmontools,                      via: scoop,     group: hardware, why: not in the published DotForge (0.7.0-preview) yet }
+
+    # --- media
+    - { name: beets,                              via: uv,        group: media }
+    - { name: calibre,                            via: winget,    id: calibre.calibre, group: media }
+    - { name: digiKam,                            via: winget,    id: KDE.digiKam, group: media }
+    - { name: ExifGlass,                          via: winget,    id: PhapDieuDuong.ExifGlass, group: media }
+    - { name: exiftool,                           via: scoop,     group: media }
+    - { name: FFmpeg,                             via: winget,    id: Gyan.FFmpeg, group: media }
+    - { name: GIMP,                               via: winget,    id: GIMP.GIMP.3, group: media }
+    - { name: ImageGlass,                         via: winget,    id: DuongDieuPhap.ImageGlass, group: media }
+    - { name: imagemagick,                        via: scoop,     group: media }
+    - { name: Inkscape,                           via: winget,    id: Inkscape.Inkscape, group: media }
+    - { name: JPEXS Free Flash Decompiler,        via: winget,    id: JPEXS.FFDec, group: media }
+    - { name: Libation,                           via: winget,    id: rmcrackan.Libation, group: media }
+    - { name: libwebp,                            via: scoop,     group: media }
+    - { name: mediainfo,                          via: scoop,     group: media }
+    - { name: Mp3tag,                             via: winget,    id: FlorianHeidenreich.Mp3tag, group: media }
+    - { name: mpv.net,                            via: winget,    group: media }
+    - { name: OpenAudible,                        via: winget,    id: OpenAudible.OpenAudible, group: media }
+    - { name: resvg,                              via: scoop,     group: media }
+    - { name: Sweet Home 3D,                      via: winget,    id: eTeks.SweetHome3D, group: media }
+    - { name: VLC,                                via: winget,    id: VideoLAN.VLC, group: media }
+    - { name: XnConvert,                          via: winget,    id: XnSoft.XnConvert, group: media }
+    - { name: XnResize,                           via: winget,    id: XnSoft.XnResize, group: media }
+    - { name: XnView MP,                          via: winget,    id: XnSoft.XnViewMP, group: media }
+
+    # --- network
+    - { name: bandwhich,                          via: scoop,     group: network }
+    - { name: bind,                               via: scoop,     group: network }
+    - { name: caddy,                              via: scoop,     group: network }
+    - { name: curl,                               via: scoop,     group: network, why: "Windows has its own, so DotForge counts it as installed" }
+    - { name: doggo,                              via: scoop,     group: network }
+    - { name: iperf3,                             via: scoop,     group: network }
+    - { name: Jump Desktop,                       via: native,    group: network, check: "%ProgramFiles%/Phase Five Systems/Jump Desktop", get: "https://jumpdesktop.com" }
+    - { name: MQTT Explorer,                      via: winget,    id: thomasnordquist.MQTT-Explorer, group: network }
+    - { name: Nmap,                               via: winget,    id: Insecure.Nmap, group: network }
+    - { name: psnet,                              via: winget,    id: marlocarlo.psnet, group: network }
+    - { name: routeros-lsp,                       via: uv,        group: network }
+    - { name: rustscan,                           via: cargo,     group: network }
+    - { name: sara,                               via: uv,        group: network, git: "https://github.com/ifritnoises/sara", rev: "29bf0da1532bc2d734879c8191c482910c56e4c1", why: "RouterOS security checks; the sara on PyPI is an unrelated project" }
+    - { name: Tailscale,                          via: winget,    id: Tailscale.Tailscale, group: network }
+    - { name: WinBox,                             via: winget,    id: Mikrotik.Winbox, group: network }
+    - { name: Wireshark,                          via: winget,    id: WiresharkFoundation.Wireshark, group: network }
+
+    # --- office
+    - { name: Bitwarden,                          via: winget,    id: Bitwarden.Bitwarden, group: office }
+    - { name: Bitwarden Secrets Manager CLI,      via: winget,    id: Bitwarden.BWS, group: office }
+    - { name: draw.io,                            via: winget,    id: JGraph.Draw, group: office }
+    - { name: Espanso,                            via: winget,    id: Espanso.Espanso, group: office }
+    - { name: ghostscript,                        via: scoop,     group: office }
+    - { name: Google Drive,                       via: winget,    id: Google.GoogleDrive, group: office }
+    - { name: iCloud,                             via: msstore,   id: 9PKTQ5699M62, group: office }
+    - { name: ImportExcel,                        via: psgallery, group: office }
+    - { name: Notion,                             via: winget,    id: Notion.Notion, group: office }
+    - { name: Obsidian,                           via: winget,    id: Obsidian.Obsidian, group: office }
+    - { name: OneDrive,                           via: winget,    id: Microsoft.OneDrive, group: office }
+    - { name: pandoc,                             via: scoop,     group: office }
+    - { name: Paprika 3,                          via: winget,    id: PaprikaApp.Paprika.3, group: office }
+    - { name: PDFgear,                            via: winget,    id: PDFgear.PDFgear, group: office }
+    - { name: poppler,                            via: scoop,     group: office }
+    - { name: Qalculate,                          via: winget,    id: Qalculate.Qalculate, group: office }
+    - { name: Spark,                              via: winget,    id: Readdle.Spark, group: office }
+    - { name: TickTick,                           via: winget,    id: Appest.TickTick, group: office }
+    - { name: ticktick-cli,                       via: bun,       id: "@ticktick/ticktick-cli", group: office }
+    - { name: Typora,                             via: winget,    id: appmakes.Typora, group: office }
+
+    # --- shell
+    - { name: charm-gum,                          via: scoop,     group: shell }
+    - { name: choose,                             via: cargo,     group: shell }
+    - { name: cht,                                via: scoop,     group: shell }
+    - { name: clink,                              via: scoop,     group: shell }
+    - { name: Coreutils,                          via: winget,    id: Microsoft.Coreutils, group: shell }
+    - { name: dasel,                              via: scoop,     group: shell }
+    - { name: diffutils,                          via: scoop,     group: shell }
+    - { name: dua,                                via: scoop,     group: shell }
+    - { name: duf,                                via: scoop,     group: shell }
+    - { name: dust,                               via: scoop,     group: shell, why: not in the published DotForge (0.7.0-preview) yet }
+    - { name: DynamicParams,                      via: psgallery, group: shell }
+    - { name: fx,                                 via: scoop,     group: shell }
+    - { name: gdu,                                via: scoop,     group: shell }
+    - { name: grep,                               via: scoop,     group: shell }
+    - { name: hexyl,                              via: scoop,     group: shell }
+    - { name: Intelligent Terminal,               via: winget,    id: Microsoft.IntelligentTerminal, group: shell }
+    - { name: jc,                                 via: scoop,     group: shell }
+    - { name: jid,                                via: scoop,     group: shell }
+    - { name: mandoc,                             via: scoop,     group: shell }
+    - { name: nano,                               via: scoop,     group: shell }
+    - { name: navi,                               via: scoop,     group: shell }
+    - { name: ondisk,                             via: cargo,     group: shell }
+    - { name: ouch,                               via: scoop,     group: shell }
+    - { name: peco,                               via: scoop,     group: shell }
+    - { name: pls,                                via: uv,        group: shell }
+    - { name: PowerShell,                         via: winget,    id: Microsoft.PowerShell, group: shell }
+    - { name: PSFzf,                              via: psgallery, group: shell, why: DotForge can't install it until fzf is there }
+    - { name: psmux,                              via: scoop,     group: shell }
+    - { name: PwshSpectreConsole,                 via: psgallery, group: shell }
+    - { name: rich-cli,                           via: uv,        group: shell }
+    - { name: sd,                                 via: cargo,     group: shell }
+    - { name: SecretManagement,                   via: psgallery, id: Microsoft.PowerShell.SecretManagement, group: shell }
+    - { name: sed,                                via: scoop,     group: shell }
+    - { name: skim,                               via: scoop,     group: shell }
+    - { name: tealdeer,                           via: winget,    id: dbrgn.tealdeer, group: shell }
+    - { name: television,                         via: scoop,     group: shell }
+    - { name: tidy,                               via: scoop,     group: shell }
+    - { name: tmuxpanel,                          via: scoop,     id: tmuxpanel/tmuxpanel, group: shell }
+    - { name: unzip,                              via: scoop,     group: shell }
+    - { name: vifm,                               via: scoop,     group: shell }
+    - { name: which,                              via: scoop,     group: shell }
+    - { name: win32yank,                          via: scoop,     group: shell }
+    - { name: xidel,                              via: scoop,     group: shell }
+    - { name: yazi,                               via: scoop,     group: shell }
+    - { name: yq,                                 via: scoop,     group: shell }
+    - { name: zellij,                             via: scoop,     group: shell }
+
+    # --- system
+    - { name: 7zip,                               via: scoop,     group: system }
+    - { name: Admin,                              via: psgallery, group: system }
+    - { name: App Installer (winget),             via: winget,    id: Microsoft.AppInstaller, group: system }
+    - { name: aria2,                              via: scoop,     group: system }
+    - { name: bottom,                             via: scoop,     group: system }
+    - { name: btop,                               via: scoop,     group: system }
+    - { name: btop-lhm,                           via: scoop,     group: system }
+    - { name: BurntToast,                         via: psgallery, group: system }
+    - { name: cacert,                             via: scoop,     group: system }
+    - { name: dark,                               via: scoop,     group: system }
+    - { name: Everything,                         via: winget,    id: voidtools.Everything, group: system }
+    - { name: Everything CLI,                     via: winget,    id: voidtools.Everything.Cli, group: system }
+    - { name: File Pilot,                         via: winget,    id: qup1010.FilePilot, group: system }
+    - { name: filetypesman,                       via: scoop,     id: nirsoft/filetypesman, group: system }
+    - { name: fontget,                            via: scoop,     id: fontget/fontget, group: system }
+    - { name: Fonts,                              via: psgallery, group: system }
+    - { name: glances,                            via: uv,        group: system }
+    - { name: GoogleFonts,                        via: psgallery, group: system }
+    - { name: Gpg4win,                            via: winget,    id: GnuPG.Gpg4win, group: system, scope: machine, why: "git's gpg.program points at C:/Program Files/GnuPG/bin/gpg.exe" }
+    - { name: gtop,                               via: npm,       group: system }
+    - { name: innounp,                            via: scoop,     group: system }
+    - { name: koffee,                             via: scoop,     group: system }
+    - { name: Link Shell Extension,               via: winget,    id: HermannSchinagl.LinkShellExtension, group: system }
+    - { name: Microsoft.WinGet.Client,            via: psgallery, group: system }
+    - { name: Microsoft.WinGet.CommandNotFound,   via: psgallery, group: system }
+    - { name: NanaZip,                            via: winget,    id: M2Team.NanaZip, group: system }
+    - { name: NerdFonts,                          via: psgallery, group: system }
+    - { name: nircmd,                             via: scoop,     group: system }
+    - { name: ntop,                               via: scoop,     group: system }
+    - { name: process-compose,                    via: scoop,     group: system }
+    - { name: PSEverything,                       via: psgallery, group: system }
+    - { name: pstop,                              via: winget,    id: marlocarlo.pstop, group: system }
+    - { name: PSWindowsUpdate,                    via: psgallery, group: system }
+    - { name: Rapid Environment Editor,           via: winget,    id: OlegDanilov.RapidEnvironmentEditor, group: system }
+    - { name: Scoop,                              via: psgallery, group: system }
+    - { name: scoop-search,                       via: scoop,     group: system }
+    - { name: sfsu,                               via: scoop,     group: system }
+    - { name: ShellExView,                        via: winget,    id: NirSoft.ShellExView, group: system }
+    - { name: Sysinternals Suite,                 via: winget,    id: Microsoft.Sysinternals.Suite, group: system }
+    - { name: System Informer,                    via: winget,    id: WinsiderSS.SystemInformer, group: system }
+    - { name: TMOG,                               via: winget,    id: PlummersSoftwareLLC.TMOG, group: system }
+    - { name: topgrade,                           via: winget,    id: topgrade-rs.topgrade, group: system }
+    - { name: UniGetUI,                           via: winget,    id: Devolutions.UniGetUI, group: system }
+    - { name: usbipd-win,                         via: winget,    id: dorssel.usbipd-win, group: system }
+    - { name: vivetool,                           via: scoop,     group: system }
+    - { name: WizTree,                            via: winget,    id: AntibodySoftware.WizTree, group: system }
+    - { name: WSL,                                via: winget,    id: Microsoft.WSL, group: system }
+
+    # --- web
+    - { name: Dorion,                             via: winget,    id: SpikeHD.Dorion, group: web }
+    - { name: Firefox,                            via: winget,    id: Mozilla.Firefox, group: web }
+    - { name: Google app,                         via: winget,    id: Google.GoogleDesktop, group: web }
+    - { name: Google Chrome,                      via: winget,    id: Google.Chrome.EXE, group: web }
+    - { name: qBittorrent,                        via: winget,    id: qBittorrent.qBittorrent, group: web }
+    - { name: Thunderbird,                        via: winget,    id: Mozilla.Thunderbird, group: web }
+    - { name: Vivaldi,                            via: winget,    id: Vivaldi.Vivaldi, group: web }
+    - { name: Zen Browser,                        via: winget,    id: Zen-Team.Zen-Browser, group: web }
+
   scoop:
     buckets:
       - name: main
@@ -19,332 +317,16 @@ packages:
         url: https://github.com/marlocarlo/scoop-tmuxpanel
       - name: fontget
         url: https://github.com/Graphixa/scoop-bucket
-    apps:
-      # added 2026-10-18 before reinstall (installed but unlisted)
-      - btop-lhm
-      - charm-gum
-      - lua
-      - luacheck
-      - luarocks
-      - orca-ide
-      - peco
-      - poppler
-      - shellcheck
-      - shfmt
-      - smartmontools
-      - vifm
-      - 7zip
-      - aria2
-      - bandwhich
-      - bind
-      - bottom
-      - btop
-      - cacert
-      - cht
-      - clink
-      - cmake
-      - curl
-      - dark
-      - dasel
-      - diffutils
-      - doggo
-      - dua
-      - duckdb
-      - duf
-      - dust
-      - exiftool
-      - fx
-      - gdu
-      - ghostscript
-      - git-crypt
-      - git-filter-repo
-      - gitleaks
-      - grep
-      - hexyl
-      - hyperfine
-      - imagemagick
-      - innounp
-      - iperf3
-      - jc
-      - jid
-      - koffee
-      - libwebp
-      - llvm
-      - lua-language-server
-      - mandoc
-      - mediainfo
-      - nano
-      - navi
-      - nircmd
-      - nirsoft/filetypesman
-      - ntop
-      - ouch
-      - pandoc
-      - process-compose
-      - psmux
-      - resvg
-      - scoop-search
-      - sed
-      - sfsu
-      - skim
-      - stylua
-      - taplo
-      - television
-      - tidy
-      - tmuxpanel/tmuxpanel
-      - tree-sitter
-      - unzip
-      - which
-      - win32yank
-      - xidel
-      - yazi
-      - yq
-      - zellij
-      # added 2026-12-27 (package ownership spec, section E)
-      - caddy
-      - fontget/fontget
-      - versions/php85
-      - vivetool
-  winget:
-    user:
-      - Amazon.Games
-      - AntibodySoftware.WizTree
-      - Appest.TickTick
-      - appmakes.Typora
-      - Bitwarden.Bitwarden
-      - Blur009.BlurAutoClicker
-      - calibre.calibre
-      - CPUID.CPU-Z
-      - CrystalDewWorld.CrystalDiskInfo
-      - DBeaver.DBeaver.Community
-      - dbrgn.tealdeer
-      - DevToys-app.DevToys
-      - Docker.DockerDesktop
-      - DuongDieuPhap.ImageGlass
-      - EpicGames.EpicGamesLauncher
-      - Espanso.Espanso
-      - eTeks.SweetHome3D
-      - FlorianHeidenreich.Mp3tag
-      - Flow-Launcher.Flow-Launcher
-      - GIMP.GIMP.3
-      - GitHub.Copilot
-      - GitHub.CopilotApp
-      - GOG.Galaxy
-      - Google.Chrome.EXE
-      - Google.GoogleDesktop
-      - Google.GoogleDrive
-      - Guru3D.Afterburner
-      - Guru3D.RTSS
-      - Gyan.FFmpeg
-      - HermannSchinagl.LinkShellExtension
-      - HTTPie.HTTPie
-      - Inkscape.Inkscape
-      - Insecure.Nmap
-      - JGraph.Draw
-      - JiriPolasek.ColorsforCommandPalette
-      - JiriPolasek.RecentFilesforCommandPalette
-      - JPEXS.FFDec
-      - KDE.digiKam
-      - lin-ycv.EverythingCmdPal
-      - M2Team.NanaZip
-      - marlocarlo.psnet
-      - marlocarlo.pstop
-      - Microsoft.365Copilot
-      - Microsoft.AppInstaller
-      - Microsoft.CmdPalGitHubExtension
-      - Microsoft.Coreutils
-      - Microsoft.IntelligentTerminal
-      - Microsoft.OneDrive
-      - Microsoft.PowerShell
-      - Microsoft.PowerToys
-      - Microsoft.Sysinternals.Suite
-      - Microsoft.WSL
-      - Mikrotik.Winbox
-      - Mozilla.Firefox
-      - Mozilla.Thunderbird
-      - Neovim.Neovim
-      - NexusMods.Vortex
-      - Notepad++.Notepad++
-      - Obsidian.Obsidian
-      - OpenAudible.OpenAudible
-      - PaprikaApp.Paprika.3
-      - PDFgear.PDFgear
-      - PhapDieuDuong.ExifGlass
-      - Qalculate.Qalculate
-      - qBittorrent.qBittorrent
-      - Rainmeter.Rainmeter
-      - RamenSoftware.Windhawk
-      - Readdle.Spark
-      - REALiX.HWiNFO
-      - rmcrackan.Libation
-      - SpikeHD.Dorion
-      - srwi.EverythingToolbar.Launcher
-      - StontyTech.SteamPalforCommandPalette
-      - thomasnordquist.MQTT-Explorer
-      - Ubisoft.Connect
-      - Valve.Steam
-      - VideoLAN.VLC
-      - voidtools.Everything
-      - voidtools.Everything.Cli
-      - Wagnardsoft.DisplayDriverUninstaller
-      - WinsiderSS.SystemInformer
-      - WiresharkFoundation.Wireshark
-      - XnSoft.XnConvert
-      - XnSoft.XnResize
-      - XnSoft.XnViewMP
-      - zadjii.ObsidianNotesExtension
-      - ZedIndustries.Zed
-      - Zen-Team.Zen-Browser
-      # added 2026-10-18 before reinstall (installed but unlisted)
-      - KDE.KDiff3
-      - Meld.Meld
-      - mpv.net
-      - Notion.Notion
-      - qup1010.FilePilot
-      - StablyAI.Orca
-      - StrawberryPerl.StrawberryPerl
-      - Vivaldi.Vivaldi
-      - Wilfred.difftastic
-      - WinMerge.WinMerge
-      # added 2026-12-27 (package ownership spec, section E)
-      - Anomaly.OpenCode.Desktop
-      - Anthropic.Claude
-      - Bitwarden.BWS
-      - CXWorld.CapFrameX
-      - Devolutions.UniGetUI
-      - dorssel.usbipd-win
-      - Google.GeminiDesktop
-      - Intel.PresentMon
-      - Intel.PresentMon.Console
-      - Microsoft.OpenJDK.25
-      - Microsoft.VisualStudio.Community
-      - Microsoft.VisualStudioCode
-      - NirSoft.ShellExView
-      - OlegDanilov.RapidEnvironmentEditor
-      - OpenAI.ChatGPT
-      - PlummersSoftwareLLC.TMOG
-      - T3Tools.T3Code
-      - Tailscale.Tailscale
-      - topgrade-rs.topgrade
-    elevated:
-      - AmN.yasb
-      # machine scope: only a Program Files install gets AutoHotkey64_UIA.exe (process-compose)
-      - AutoHotkey.AutoHotkey
-      - Git.Git
-      # git's gpg.program points at C:/Program Files/GnuPG/bin/gpg.exe
-      - GnuPG.Gpg4win
-      - LGUG2Z.komorebi
-      - LibreHardwareMonitor.LibreHardwareMonitor
-      - namazso.PawnIO
-    # Microsoft Store apps, by Store id
-    msstore:
-      - 9PKTQ5699M62 # iCloud
-  # Apps with their own installer. Nothing here is installed for you: the packages
-  # script names the missing ones and how to get them. check: a command or a path.
-  native:
-    - name: Bun
-      check: "~/.local/share/bun/bin/bun.exe"
-      get: "irm https://bun.sh/install.ps1 | iex"
-    - name: Codex
-      check: "%LOCALAPPDATA%/Programs/OpenAI/Codex/bin/codex.exe"
-      get: "irm https://chatgpt.com/codex/install.ps1 | iex"
-    - name: Herdr CLI
-      check: herdr
-      get: "irm https://herdr.dev/install.ps1 | iex"
-    - name: Herdr Desktop
-      check: "%LOCALAPPDATA%/Programs/herdr-app/herdr-app.exe"
-      get: "irm https://releases.herdr.dev/app/install.ps1 | iex"
-    - name: Jump Desktop
-      check: "%ProgramFiles%/Phase Five Systems/Jump Desktop"
-      get: "https://jumpdesktop.com"
-    - name: Pi
-      check: pi
-      get: "irm https://pi.dev/install.ps1 | iex"
-    - name: Perplexity
-      check: "%LOCALAPPDATA%/Packages/PerplexityAI.PerplexityApp_3jh4kjrg4dzr2"
-      get: "Microsoft Store (winget has no Store id for it)"
-    - name: Perplexity CLI
-      check: pplx
-      get: "irm https://releases.perplexity.ai/install.ps1 | iex"
-  pwsh:
-    - Admin
-    - BurntToast
-    - DynamicParams
-    - Fonts
-    - GoogleFonts
-    - ImportExcel
-    - Microsoft.PowerShell.PlatyPS
-    - Microsoft.PowerShell.SecretManagement
-    - Microsoft.WinGet.Client
-    - Microsoft.WinGet.CommandNotFound
-    - NerdFonts
-    - Pester
-    - powershell-yaml
-    - PSEverything
-    - PSFzf
-    - PSScriptAnalyzer
-    - PSSQLite
-    - PSWindowsUpdate
-    - PwshSpectreConsole
-    - Scoop
 
-  # cargo install (needs rustup, from DotForge). git: installs from a repo.
-  cargo:
-    - crate: choose
-    - crate: ondisk
-    - crate: rustscan
-    - crate: sd
+  # Node versions, through fnm (from DotForge). The first one becomes the default.
+  node:
+    versions:
+      - lts-latest
 
   # rustup components (rustup itself from DotForge).
   rustup:
     components:
       - rust-analyzer
-
-  # Node via fnm (fnm from DotForge); first version becomes the default.
-  node:
-    versions:
-      - lts-latest
-    npm:
-      - "@vtsls/language-server"
-      - gtop
-      - neovim
-      - prettier
-      - tsx
-      - vscode-langservers-extracted
-      - yaml-language-server
-
-  # Global bun packages (Bun itself is under native). trust: run its install scripts.
-  bun:
-    - name: "@mermaid-js/mermaid-cli"
-    - name: "@oh-my-pi/pi-coding-agent"
-    - name: "@opencode/cli"
-      trust: true
-    - name: "@ticktick/ticktick-cli"
-    - name: skills
-
-  # Extra Pythons, installed with uv. The default python.exe is DotForge's (python
-  # record: uv python install --default).
-  python:
-    - "3.14" # Neovim: LLVM's lldb-dap embeds Python 3.14 (linked/nvim/lua/config/tools.lua)
-
-  # uv from Astral's installer (DotForge's uv record).
-  uvtools:
-    - basedpyright
-    - beets
-    - glances
-    - graphifyy
-    - pls
-    - pynvim
-    - pytest
-    - rich-cli
-    - routeros-lsp
-    - ruff
-    - ty
-  # uv tools from a repo, pinned to a commit.
-  uvgit:
-    - name: sara # RouterOS security checks; the sara on PyPI is an unrelated project
-      git: https://github.com/ifritnoises/sara
-      rev: 29bf0da1532bc2d734879c8191c482910c56e4c1
 
   # Not listed on purpose; scripts/Test-Packages.ps1 doesn't report these. Wildcards work.
   ignore:

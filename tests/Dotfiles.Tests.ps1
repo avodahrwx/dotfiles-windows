@@ -314,6 +314,40 @@ Describe 'ConvertFrom-NameVersionList' {
     }
 }
 
+Describe 'ConvertTo-PackageEntry' {
+    It 'uses the id, or the name when there is none' {
+        $r = @(ConvertTo-PackageEntry @{ name = 'Steam'; via = 'winget'; id = 'Valve.Steam'; group = 'games' }, @{ name = 'jq'; via = 'scoop'; group = 'shell' })
+        $r.Id | Should -Be 'Valve.Steam', 'jq'
+        $r.Manager | Should -Be 'winget', 'scoop'
+    }
+    It 'takes the source from a scoop bucket, a repo, or the usual place' {
+        $r = @(ConvertTo-PackageEntry @(
+                @{ name = 'php'; via = 'scoop'; id = 'versions/php85'; group = 'dev' }
+                @{ name = 'sara'; via = 'uv'; git = 'https://github.com/x/sara'; rev = 'abc'; group = 'network' }
+                @{ name = 'ruff'; via = 'uv'; group = 'dev' }
+                @{ name = 'sd'; via = 'cargo'; group = 'shell' }))
+        $r.Id | Should -Be 'php85', 'sara', 'ruff', 'sd'
+        $r.Source | Should -Be 'versions', 'https://github.com/x/sara', 'pypi', 'crates.io'
+    }
+    It 'leaves Python versions out' {
+        ConvertTo-PackageEntry @{ name = 'Python 3.14'; via = 'python'; id = '3.14'; group = 'dev' } | Should -BeNullOrEmpty
+    }
+    It 'stops on <Why>' -ForEach @(
+        @{ Why = 'a misspelled via'; App = @{ name = 'x'; via = 'wignet'; group = 'dev' }; Message = '*unknown via*' }
+        @{ Why = 'a misspelled field'; App = @{ name = 'x'; via = 'bun'; group = 'dev'; turst = $true }; Message = '*unknown field: turst*' }
+        @{ Why = 'an unknown scope'; App = @{ name = 'x'; via = 'winget'; group = 'dev'; scope = 'machin' }; Message = '*unknown scope*' }
+        @{ Why = 'a missing name'; App = @{ via = 'winget'; id = 'A.B'; group = 'dev' }; Message = '*no name*' }
+        @{ Why = 'a missing group'; App = @{ name = 'x'; via = 'winget' }; Message = '*no group*' }
+        @{ Why = 'a native app without check or get'; App = @{ name = 'x'; via = 'native'; group = 'dev' }; Message = '*needs check and get*' }
+    ) {
+        { ConvertTo-PackageEntry $App } | Should -Throw $Message
+    }
+    It 'stops on an app listed twice' {
+        { ConvertTo-PackageEntry @{ name = 'a'; via = 'winget'; id = 'A.B'; group = 'dev' }, @{ name = 'b'; via = 'winget'; id = 'a.b'; group = 'dev' } } |
+            Should -Throw '*listed twice*'
+    }
+}
+
 Describe 'Compare-Package' {
     BeforeAll {
         function New-Entry($Manager, $Id, $Source = '') { [pscustomobject]@{ Manager = $Manager; Id = $Id; Source = $Source } }

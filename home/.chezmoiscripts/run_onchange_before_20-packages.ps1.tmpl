@@ -1,3 +1,17 @@
+{{- /* The apps by installer. winget's machine-wide ones are apart, because they need admin
+       rights. An app without an id goes by its name; an unknown via or scope stops here. */ -}}
+{{- $apps := dict "scoop" list "winget" list "machine" list "msstore" list "npm" list "bun" list "uv" list "cargo" list "psgallery" list "python" list "native" list -}}
+{{- range .packages.apps -}}
+{{-   $via := .via -}}
+{{-   $scope := get . "scope" -}}
+{{-   if or (eq $via "machine") (not (hasKey $apps $via)) }}{{ fail (printf "packages.yaml: %s has an unknown via: %s" .name $via) }}{{ end -}}
+{{-   if $scope -}}
+{{-     if or (ne $via "winget") (ne $scope "machine") }}{{ fail (printf "packages.yaml: %s has an unknown scope: %s" .name $scope) }}{{ end -}}
+{{-     $via = "machine" -}}
+{{-   end -}}
+{{-   $app := merge (dict "id" (get . "id" | default .name)) . -}}
+{{-   $_ := set $apps $via (append (index $apps $via) $app) -}}
+{{- end -}}
 # packages hash: {{ .packages | toJson | sha256sum }}
 # DotForge config hash: {{ include (joinPath .chezmoi.workingTree "linked" "dotforge" "config.psd1") | sha256sum }}
 $ErrorActionPreference = 'Stop'
@@ -9,7 +23,7 @@ $haveBuckets = @(scoop bucket list | % Name)
 {{- range .packages.scoop.buckets }}
 if ('{{ .name }}' -notin $haveBuckets) { scoop bucket add '{{ .name }}' {{ with get . "url" }}'{{ . }}'{{ end }} }
 {{- end }}
-$wantScoop = @({{ range $i, $a := .packages.scoop.apps }}{{ if $i }}, {{ end }}'{{ $a }}'{{ end }})
+$wantScoop = @({{ range $i, $a := index $apps "scoop" }}{{ if $i }}, {{ end }}'{{ $a.id }}'{{ end }})
 $haveScoop = @((scoop export | ConvertFrom-Json).apps | % Name)
 $missing = Get-Missing -Wanted ($wantScoop | % { ($_ -split '/')[-1] }) -Installed $haveScoop
 foreach ($m in $missing) { scoop install ($wantScoop | Where-Object { ($_ -split '/')[-1] -ieq $m } | Select-Object -First 1) }
@@ -36,15 +50,15 @@ if (Get-Command winget -ErrorAction SilentlyContinue) {
     $haveWinget = @(($sources | Where-Object { $_.SourceDetails.Name -eq 'winget' }).Packages.PackageIdentifier)
     $haveStore = @(($sources | Where-Object { $_.SourceDetails.Name -eq 'msstore' }).Packages.PackageIdentifier)
     Remove-Item $exp -ErrorAction SilentlyContinue
-    foreach ($id in (Get-Missing -Wanted @({{ range $i, $a := .packages.winget.user }}{{ if $i }}, {{ end }}'{{ $a }}'{{ end }}) -Installed $haveWinget)) {
+    foreach ($id in (Get-Missing -Wanted @({{ range $i, $a := index $apps "winget" }}{{ if $i }}, {{ end }}'{{ $a.id }}'{{ end }}) -Installed $haveWinget)) {
         winget install --id $id -e --source winget --accept-package-agreements --accept-source-agreements --disable-interactivity
     }
-    $elev = Get-Missing -Wanted @({{ range $i, $a := .packages.winget.elevated }}{{ if $i }}, {{ end }}'{{ $a }}'{{ end }}) -Installed $haveWinget
+    $elev = Get-Missing -Wanted @({{ range $i, $a := index $apps "machine" }}{{ if $i }}, {{ end }}'{{ $a.id }}'{{ end }}) -Installed $haveWinget
     if ($elev) {
         $cmds = ($elev | % { "winget install --id $_ -e --source winget --scope machine --accept-package-agreements --accept-source-agreements --disable-interactivity" }) -join '; '
         gsudo pwsh -NoProfile -Command $cmds
     }
-    foreach ($id in (Get-Missing -Wanted @({{ range $i, $a := .packages.winget.msstore }}{{ if $i }}, {{ end }}'{{ $a }}'{{ end }}) -Installed $haveStore)) {
+    foreach ($id in (Get-Missing -Wanted @({{ range $i, $a := index $apps "msstore" }}{{ if $i }}, {{ end }}'{{ $a.id }}'{{ end }}) -Installed $haveStore)) {
         winget install --id $id -e --source msstore --accept-package-agreements --accept-source-agreements --disable-interactivity
     }
 }
@@ -52,7 +66,7 @@ else { Write-Warning 'winget not found; skipping winget packages (install App In
 
 # --- PowerShell modules
 $haveMods = @(Get-InstalledPSResource -ErrorAction SilentlyContinue | % Name)
-foreach ($m in (Get-Missing -Wanted @({{ range $i, $a := .packages.pwsh }}{{ if $i }}, {{ end }}'{{ $a }}'{{ end }}) -Installed $haveMods)) {
+foreach ($m in (Get-Missing -Wanted @({{ range $i, $a := index $apps "psgallery" }}{{ if $i }}, {{ end }}'{{ $a.id }}'{{ end }}) -Installed $haveMods)) {
     Install-PSResource -Name $m -Scope CurrentUser -TrustRepository -Quiet
 }
 
@@ -124,8 +138,8 @@ if ($cargo) {
         & $rustup component add{{ range .packages.rustup.components }} '{{ . }}'{{ end }}   # no-op when installed
     }
     $haveCrates = @(ConvertFrom-CargoInstallList (& $cargo install --list))
-{{- range .packages.cargo }}
-    if (Get-Missing -Wanted '{{ .crate }}' -Installed $haveCrates) { & $cargo install --locked {{ with get . "git" }}--git '{{ . }}' {{ end }}'{{ .crate }}' }
+{{- range $apps.cargo }}
+    if (Get-Missing -Wanted '{{ .id }}' -Installed $haveCrates) { & $cargo install --locked {{ with get . "git" }}--git '{{ . }}' {{ end }}'{{ .id }}' }
 {{- end }}
 }
 else { Write-Warning 'cargo not found; skipping cargo crates (install rustup, then re-run chezmoi apply)' }
@@ -138,7 +152,7 @@ if (Get-Command fnm -ErrorAction SilentlyContinue) {
     fnm default $nodeVersions[0]
     $npmJson = fnm exec --using=default -- npm.cmd ls -g --depth=0 --json | ConvertFrom-Json
     $haveNpm = @($npmJson.dependencies.PSObject.Properties.Name)
-    foreach ($p in (Get-Missing -Wanted @({{ range $i, $a := .packages.node.npm }}{{ if $i }}, {{ end }}'{{ $a }}'{{ end }}) -Installed $haveNpm)) {
+    foreach ($p in (Get-Missing -Wanted @({{ range $i, $a := index $apps "npm" }}{{ if $i }}, {{ end }}'{{ $a.id }}'{{ end }}) -Installed $haveNpm)) {
         fnm exec --using=default -- npm.cmd install -g $p
     }
 }
@@ -150,8 +164,8 @@ $bun = Join-Path $env:BUN_INSTALL 'bin\bun.exe'
 if (Test-Path $bun) {
     $bunGlobal = Join-Path $env:BUN_INSTALL 'install\global\package.json'
     $haveBun = @(if (Test-Path $bunGlobal) { (Get-Content $bunGlobal -Raw | ConvertFrom-Json -AsHashtable).dependencies.Keys })
-{{- range .packages.bun }}
-    if (Get-Missing -Wanted '{{ .name }}' -Installed $haveBun) { & $bun install -g {{ if get . "trust" }}--trust {{ end }}'{{ .name }}' }
+{{- range $apps.bun }}
+    if (Get-Missing -Wanted '{{ .id }}' -Installed $haveBun) { & $bun install -g {{ if get . "trust" }}--trust {{ end }}'{{ .id }}' }
 {{- end }}
 }
 else { Write-Warning 'bun not found; skipping bun packages (install Bun, then re-run chezmoi apply)' }
@@ -163,8 +177,8 @@ $env:UV_PYTHON_INSTALL_DIR = Join-Path $HOME '.local\share\uv\python'
 
 # --- python (uv; a no-op for a version already installed)
 if (Get-Command uv -ErrorAction SilentlyContinue) {
-{{- range .packages.python }}
-    uv python install {{ . }}
+{{- range $apps.python }}
+    uv python install {{ .id }}
 {{- end }}
 }
 else { Write-Warning 'uv not found; skipping python versions' }
@@ -172,16 +186,15 @@ else { Write-Warning 'uv not found; skipping python versions' }
 # --- uv tools
 if (Get-Command uv -ErrorAction SilentlyContinue) {
     $haveUv = @(ConvertFrom-NameVersionList (uv tool list))
-    foreach ($t in (Get-Missing -Wanted @({{ range $i, $a := .packages.uvtools }}{{ if $i }}, {{ end }}'{{ $a }}'{{ end }}) -Installed $haveUv)) { uv tool install $t }
-{{- range .packages.uvgit }}
-    if (Get-Missing -Wanted '{{ .name }}' -Installed $haveUv) { uv tool install '{{ .name }} @ git+{{ .git }}@{{ .rev }}' }
+{{- range $apps.uv }}
+    if (Get-Missing -Wanted '{{ .id }}' -Installed $haveUv) { uv tool install '{{ .id }}{{ with get . "git" }} @ git+{{ . }}{{ end }}{{ with get . "rev" }}@{{ . }}{{ end }}' }
 {{- end }}
 }
 else { Write-Warning 'uv not found; skipping uv tools' }
 
 # --- native installers: only reported, never run
 $native = @(
-{{- range .packages.native }}
+{{- range $apps.native }}
     @{ Name = '{{ .name }}'; Check = '{{ .check }}'; Get = '{{ .get }}' }
 {{- end }}
 )

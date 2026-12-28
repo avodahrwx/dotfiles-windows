@@ -44,9 +44,9 @@ The source lives at `~/.local/share/chezmoi`. `chezmoi cd` opens a shell there.
 Command-line tools DotForge knows: request them in `linked/dotforge/config.psd1`, and
 `chezmoi apply` installs them through DotForge. For everything else:
 
-Add it to `home/.chezmoidata/packages.yaml` (scoop, winget `user` or
-`elevated`, `msstore`, `cargo`, `node.npm`, `bun`, `python`, `uvtools`, `pwsh`), then
-`chezmoi apply`. Apps under `native` are only reported when missing.
+Add a line to `home/.chezmoidata/packages.yaml` with the app's name, installer (`via`),
+id and group, then `chezmoi apply`. The top of that file explains the fields. Apps with
+`via: native` are only reported when missing.
 `scripts/Test-Packages.ps1` compares the list with this PC: missing, unlisted,
 wrong source, or installed twice. It changes nothing. The installer only installs what's missing and never uninstalls.
 

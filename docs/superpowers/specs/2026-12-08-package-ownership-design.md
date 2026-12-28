@@ -2,7 +2,8 @@
 
 Date: 2026-12-08. Status: sections A to E decided; the
 drift check is built (`scripts/Test-Packages.ps1`, 2026-12-27), and the packages script
-installs DotForge's tools (not yet run on a new PC); the inventory format isn't.
+installs DotForge's tools. The inventory format is in use (2026-12-27). Not yet run on a
+new PC.
 
 ## Problem
 
@@ -39,35 +40,23 @@ uninstalled by hand but still listed comes back.
 
 ```yaml
 packages:
-  scoop:
-    buckets: [ ...unchanged... ]
   apps:
+    # --- games
     - { name: Steam, via: winget, id: Valve.Steam, group: games }
-    - { name: AutoHotkey, via: winget, id: AutoHotkey.AutoHotkey, scope: machine, group: desktop,
-        why: "only a Program Files install gets AutoHotkey64_UIA.exe (process-compose)" }
-    - { name: Claude, via: native, url: "https://claude.ai/download", group: ai }
-    - { name: lldb-dap Python, via: python, id: "3.14", group: dev, why: "LLVM's lldb-dap embeds 3.14" }
-  ignore:   # never listed, never reported: runtimes apps install for themselves
-    - Microsoft.VCRedist.*
-    - Microsoft.DotNet.*
-    - Microsoft.WindowsAppRuntime.*
-    - Microsoft.UI.Xaml.*
-    - Microsoft.VCLibs.*
-    - Microsoft.DirectX
-    - Microsoft.GameInput
+    # --- desktop
+    - { name: AutoHotkey, via: winget, id: AutoHotkey.AutoHotkey, group: desktop, scope: machine, why: ... }
 ```
 
-- `via`: `scoop`, `winget`, `msstore`, `npm`, `uv`, `pipx`, `cargo`,
-  `psgallery`, `python`, `native`. A `native` entry is a record only. chezmoi
-  never runs a vendor script; the packages step prints "not installed: X, get
-  it from <url>" when the app is missing.
-- `id`: the manager's id (scoop `bucket/app` as today). `scope: machine` is the
-  current `elevated` list.
-- `group`: free-form category (shell, dev, desktop, media, games, ai, office,
-  system, hardware) for reading it like a spreadsheet: `yq '.packages.apps[] |
-  select(.group == "games")'`.
-- `why`: only when the choice isn't obvious. It replaces today's comments.
-- One line per app keeps it skimmable and diffable.
+The top of `packages.yaml` explains every field. As built, it differs from the draft here:
+
+- `id` is left out when it's the same as `name`.
+- `via` gained `bun` and lost `pipx`. A `native` entry has `check` (what shows it's
+  installed) and `get` (where to get it) instead of `url`.
+- Extra fields: `trust` (bun), `git` and `rev` (cargo, uv).
+- Scoop's buckets, Node versions, rustup components and `ignore` aren't apps, so they
+  keep their own sections.
+- An unknown `via` or `scope` stops the packages script. The drift check also stops on
+  unknown fields, a missing group and an app listed twice.
 
 ## Script changes
 

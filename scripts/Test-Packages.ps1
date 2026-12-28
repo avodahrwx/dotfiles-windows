@@ -13,7 +13,7 @@ Reports:
 and counts the apps that are both listed and requested in DotForge.
 
 It sees what winget, scoop, uv, bun, npm, cargo and PSResourceGet know about. Apps with their
-own installer are only checked if they're listed under native.
+own installer are only checked if they're listed (via: native).
 
 Exit code: 0 no drift, 1 drift, 2 something couldn't be read.
 
@@ -43,18 +43,7 @@ function New-Entry([string] $Manager, [string] $Id, [string] $Source = '') {
 
 # --- what the list says
 $p = (Get-Content -Raw (Join-Path $repo 'home/.chezmoidata/packages.yaml') | ConvertFrom-Yaml).packages
-$listed = @(
-    foreach ($a in $p.scoop.apps) { $bucket, $name = if ($a -match '/') { $a -split '/', 2 } else { '', $a }; New-Entry scoop $name $bucket }
-    foreach ($a in @($p.winget.user) + @($p.winget.elevated)) { New-Entry winget $a }
-    foreach ($a in $p.winget.msstore) { New-Entry msstore $a }
-    foreach ($a in $p.pwsh) { New-Entry psgallery $a }
-    foreach ($a in $p.cargo) { New-Entry cargo $a.crate ($a.ContainsKey('git') ? $a.git : 'crates.io') }
-    foreach ($a in $p.node.npm) { New-Entry npm $a }
-    foreach ($a in $p.bun) { New-Entry bun $a.name 'npm' }
-    foreach ($a in $p.uvtools) { New-Entry uv $a 'pypi' }
-    foreach ($a in $p.uvgit) { New-Entry uv $a.name $a.git }
-    foreach ($a in $p.native) { New-Entry native $a.name }
-)
+$listed = @(ConvertTo-PackageEntry $p.apps)
 
 # --- what this PC has. Each reader is independent, so they run side by side.
 $readers = [ordered]@{
@@ -121,7 +110,7 @@ $jobs.Values | Remove-Job -Force
 $owned = @($read.dotforge | Where-Object Manager -ne 'dotforge')
 $absentTools = @($read.dotforge | Where-Object Manager -eq 'dotforge')
 $installed = @($readers.Keys | Where-Object { $_ -ne 'dotforge' } | ForEach-Object { $read[$_] }) + @(
-    foreach ($a in $p.native) {
+    foreach ($a in $p.apps | Where-Object { $_.via -eq 'native' }) {
         $check = [Environment]::ExpandEnvironmentVariables($a.check) -replace '^~', $HOME
         $there = if ($check -match '[\\/]') { Test-Path -LiteralPath $check } else { [bool] (Get-Command $check -ErrorAction SilentlyContinue) }
         if ($there) { New-Entry native $a.name }
