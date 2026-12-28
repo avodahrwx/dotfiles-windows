@@ -1,0 +1,3 @@
+# Global Markdown rules: everything on but the line length limit.
+[global]
+disable = ["MD013"]

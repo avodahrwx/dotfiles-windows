@@ -56,8 +56,10 @@ packages:
 
     # --- dev
     - { name: basedpyright,                       via: uv,        group: dev }
+    - { name: Biome,                              via: native,    group: dev, check: "~/AppData/Local/Biome/bin/biome.exe", get: "irm https://biomejs.dev/install.ps1 | iex" }
     - { name: Bun,                                via: native,    group: dev, check: "~/.local/share/bun/bin/bun.exe", get: "irm https://bun.sh/install.ps1 | iex" }
     - { name: cmake,                              via: scoop,     group: dev }
+    - { name: CSharpier,                          via: native,    group: dev, check: "~/.dotnet/tools/csharpier.exe", get: "dotnet tool install -g csharpier" }
     - { name: DBeaver,                            via: winget,    id: DBeaver.DBeaver.Community, group: dev }
     - { name: DevToys,                            via: winget,    id: DevToys-app.DevToys, group: dev }
     - { name: difftastic,                         via: winget,    id: Wilfred.difftastic, group: dev }
@@ -89,9 +91,12 @@ packages:
     - { name: PSScriptAnalyzer,                   via: psgallery, group: dev }
     - { name: PSSQLite,                           via: psgallery, group: dev }
     - { name: pynvim,                             via: uv,        group: dev }
+    - { name: pyside6-essentials,                 via: uv,        group: dev, why: qmllint and qmlformat for the code quality hook }
     - { name: pytest,                             via: uv,        group: dev }
     - { name: Python 3.14,                        via: python,    id: "3.14", group: dev, why: LLVM's lldb-dap embeds it (linked/nvim/lua/config/tools.lua) }
+    - { name: Roslynator rules,                   via: native,    group: dev, check: "~/AppData/Local/code-quality-hook/roslynator/Roslynator.CSharp.Analyzers.dll", get: linked/claude/hooks/code-quality/config/Install-RoslynatorRules.ps1 }
     - { name: ruff,                               via: uv,        group: dev }
+    - { name: rumdl,                              via: winget,    id: rvben.rumdl, group: dev }
     - { name: shellcheck,                         via: scoop,     group: dev }
     - { name: shfmt,                              via: scoop,     group: dev }
     - { name: Strawberry Perl,                    via: winget,    id: StrawberryPerl.StrawberryPerl, group: dev }
@@ -100,6 +105,7 @@ packages:
     - { name: tree-sitter,                        via: scoop,     group: dev }
     - { name: tsx,                                via: npm,       group: dev }
     - { name: ty,                                 via: uv,        group: dev }
+    - { name: typescript,                         via: bun,       group: dev }
     - { name: Visual Studio Code,                 via: winget,    id: Microsoft.VisualStudioCode, group: dev }
     - { name: Visual Studio Community,            via: winget,    id: Microsoft.VisualStudio.Community, group: dev }
     - { name: vscode-langservers-extracted,       via: npm,       group: dev }

@@ -1,0 +1,9 @@
+<Project>
+  <!-- Read after the project file: only for projects that don't set it, on a .NET that supports it. -->
+  <PropertyGroup Condition="'$(Nullable)' == '' and '$(TargetFrameworkIdentifier)' == '.NETCoreApp'">
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(CodeQualityRoslynator)' != ''">
+    <Analyzer Include="$(CodeQualityRoslynator)\*.dll" />
+  </ItemGroup>
+</Project>

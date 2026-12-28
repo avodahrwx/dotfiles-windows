@@ -1,0 +1,20 @@
+# Global Python rules: everything on, minus rules that can't be followed together.
+line-length = 120
+
+[lint]
+select = ["ALL"]
+ignore = [
+  "COM812", # conflicts with the formatter
+  "ISC001", # conflicts with the formatter
+  "CPY001", # wants a copyright notice in every file; projects have a LICENSE file instead
+  "D203",   # conflicts with D211
+  "D213",   # conflicts with D212
+  "INP001", # wants a package around every file, which a single script can't have
+]
+
+[lint.per-file-ignores]
+"**/{test_*,*_test,conftest}.py" = [
+  "S101",    # pytest needs `assert`
+  "PLR2004", # expected values in tests are plain numbers
+  "D103",    # a test's name says what it does
+]

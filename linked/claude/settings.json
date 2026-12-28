@@ -58,6 +58,24 @@
         "hooks": [
           {
             "type": "command",
+            "command": "C:\\Users\\simsrw73\\.local\\bin\\python.exe",
+            "args": [
+              "-I",
+              "-X",
+              "pycache_prefix=C:\\Users\\simsrw73\\AppData\\Local\\code-quality-hook\\pycache",
+              "C:\\Users\\simsrw73\\.config\\claude\\hooks\\code-quality\\hook.py",
+              "edit"
+            ],
+            "timeout": 30,
+            "statusMessage": "Formatting and linting..."
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
             "command": "$j=[Console]::In.ReadToEnd()|ConvertFrom-Json; $f=$j.tool_response.filePath; if(-not $f){$f=$j.tool_input.file_path}; if($f -and $f -match '\\.md$' -and $f -match '([\\\\/](specs|plans)[\\\\/]|-design\\.md$)'){Start-Process \"$env:LOCALAPPDATA\\Programs\\Typora\\Typora.exe\" -ArgumentList $f}",
             "shell": "powershell",
             "statusMessage": "Opening doc in Typora...",
@@ -102,6 +120,23 @@
       }
     ],
     "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\Users\\simsrw73\\.local\\bin\\python.exe",
+            "args": [
+              "-I",
+              "-X",
+              "pycache_prefix=C:\\Users\\simsrw73\\AppData\\Local\\code-quality-hook\\pycache",
+              "C:\\Users\\simsrw73\\.config\\claude\\hooks\\code-quality\\hook.py",
+              "stop"
+            ],
+            "timeout": 130,
+            "statusMessage": "Checking types..."
+          }
+        ]
+      },
       {
         "hooks": [
           {

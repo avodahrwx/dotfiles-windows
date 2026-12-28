@@ -1,0 +1,7 @@
+<Project>
+  <!-- Read before the project file, so the project's own values win. -->
+  <PropertyGroup>
+    <AnalysisLevel>latest-all</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+</Project>

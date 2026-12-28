@@ -82,6 +82,11 @@ Put decisions that need my answer first, and start the section with an index tab
 Don't bury a choice in the design text or invent weak options to fill a table. When a decision changes, update its
 entry and the design text together.
 
+## Code checks: the project has the final say
+
+If a project has its own full lint or format check (a script, pre-commit, or the commands its CI runs), run it once
+before calling code work finished, and fix what your changes caused. The project's rules win over my global ones.
+
 ## Skills: use what fits
 
 These override the Superpowers plugin's own wording:
