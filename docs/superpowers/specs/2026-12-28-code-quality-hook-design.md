@@ -1,6 +1,6 @@
 ---
-status: built
-verified: 2026-12-28T17:20:19Z
+status: implemented
+verified: 2026-12-28T17:26:56Z
 code:
   - linked/claude/hooks/code-quality/
 plans:
@@ -350,10 +350,10 @@ they're missing but doesn't install them.
   configs. Both were fixed, along with the other important findings; the tests are in `test_review_findings.py`.
 
 **Tested:** 115 automated tests, ruff and ty on the hook itself, and live edits, including a generated C# file and a file
-with an old problem. The first version of the end-of-turn check was also tested live.
+with an old problem. The end-of-turn check was tested in a real session on 2026-12-28: it sent Claude back with two type
+errors, then let it finish when only one of them was fixed.
 
-**Not tried yet:** the rewritten end-of-turn check sending Claude back in a real session; clippy and the C# build in the
-finished hook on a full-size project; edits made by subagents.
+**Not tried yet:** clippy and the C# build in the finished hook on a full-size project; edits made by subagents.
 
 **Known gaps:** clippy writes to the project's `target` folder and may create `Cargo.lock`. New files get LF unless
 written with CRLF, even if ruff's config asks for CRLF.

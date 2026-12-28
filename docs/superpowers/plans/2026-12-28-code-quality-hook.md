@@ -1,5 +1,8 @@
 # Format and lint hook implementation plan
 
+> **Status: completed, 2026-12-28.** This is an archival record, not a work order. Don't carry out
+> this plan. For what was built, see the [spec](../specs/2026-12-28-code-quality-hook-design.md).
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or
 > superpowers:executing-plans to implement this plan task by task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
