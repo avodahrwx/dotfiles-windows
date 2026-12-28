@@ -35,6 +35,11 @@ source, `linked/` holds folders that `~/.config/<name>` junctions point to
   the Win+Space launcher; keep them in step when the launcher changes.
 - Don't send keys or open menus on the user's screen without asking.
 
+## Claude Code hooks (`linked/claude`)
+
+Files here are live in every running session once saved. Finish and review a new hook before adding it to
+`settings.json`.
+
 ## Neovim (`linked/nvim`)
 
 mini.nvim on vim.pack (see its README). Test with

@@ -1,7 +1,15 @@
+---
+status: built
+verified: 2026-12-28T17:20:19Z
+code:
+  - linked/claude/hooks/code-quality/
+plans:
+  - ../plans/2026-12-28-code-quality-hook.md
+---
+
 # Format and lint hook for Claude Code: design
 
 **Date:** 2026-12-28
-**Status:** implemented 2026-12-28
 
 ## Intent
 
@@ -42,8 +50,13 @@ ran a program that a cloned repo supplied in place of the real linter.
 | D11 | Tools that run code from the repo        | proposed    | Only under `~/projects`                            |
 | D13 | C, C++ and C# tools                      | selected    | clang-format, clang-tidy, CSharpier, .NET analyzers + Roslynator |
 | D14 | How the C# analyzers run                 | proposed    | One `dotnet build` with both rule sets             |
+| D15 | Python files outside a package           | proposed    | Turn off ruff's `INP001`                           |
+| D16 | Python imports that ty can't find        | proposed    | Hide them and the errors that follow from them     |
+| D17 | When a problem counts as already reported | proposed   | Same file, rule and message                        |
+| D18 | What counts as a formatter config        | proposed    | For ruff and shell, only actual format settings    |
 
-D6 to D11 were approved with the design on 2026-12-28 and stay marked as proposed because Claude chose them.
+D6 to D11 were approved with the design on 2026-12-28 and stay marked as proposed because Claude chose them. D15 to D18 were
+added at close-out.
 
 ### D12: Projects with their own detailed rules
 
@@ -130,7 +143,8 @@ that ty leaves out. The Pyright editor plugin isn't affected.
 | **Details for changed lines, a count for the rest** (*proposed*) | Claude fixes its own work without side trips        | A problem that an edit causes on another line is only counted              |
 | Everything in the file                                  | Nothing is hidden                                   | A small edit to an old file turns into a cleanup                           |
 
-**Why:** the reasoning is mine. It matches D2: small, focused diffs. In new files, every line counts as changed.
+**Why:** the reasoning is mine. It matches D2: small, focused diffs. In new files, every line counts as changed. A syntax error is always
+shown in full, wherever it is.
 
 ### D7: Files that were already clean
 
@@ -150,6 +164,7 @@ that ty leaves out. The Pyright editor plugin isn't affected.
 | Report only                                   | Never delays the end of a turn                    | Easy to ignore                                              |
 
 **Why:** the reasoning is mine. The message tells Claude to fix what it caused and to report the rest to you.
+A problem that was already reported doesn't send Claude back again (D17).
 
 ### D9: Where the global rules live
 
@@ -174,7 +189,9 @@ that ty leaves out. The Pyright editor plugin isn't affected.
 
 Clippy and `dotnet build` run a project's build scripts, and Prettier can load JavaScript configs and plugins from the
 repo. The final review showed that some linter configs run code too: luacheck, PSScriptAnalyzer and rumdl configs, and
-Rust's toolchain file. Outside `~/projects`, the hook ignores those and uses its own rules.
+Rust's toolchain file. Outside `~/projects`, the hook ignores those and uses its own rules. It
+also ignores qmllint's settings file there. YAML isn't formatted outside `~/projects`, and neither are web files in
+projects that use Prettier.
 
 | Option                                    | Pros                                             | Cons                                                              |
 | ----------------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------- |
@@ -198,18 +215,55 @@ Rust's toolchain file. Outside `~/projects`, the hook ignores those and uses its
 
 | Option                                                   | Pros                                                                   | Cons                                                                  |
 | -------------------------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| **One `dotnet build` with both rule sets** (*proposed*)  | One run; build output goes to a temp folder, so the project is untouched | The first build is slow: 14 s for a tiny test project                 |
+| **One `dotnet build` with both rule sets** (*proposed*)  | One run; build output goes to `%LOCALAPPDATA%\code-quality-hook`, so the project is untouched | The first build is slow: 14 s for a tiny test project                 |
 | `dotnet build`, then the `roslynator` command            | Uses Roslynator's own tool                                             | Two runs; the command comes without rules, so they're needed anyway   |
 | Add the Roslynator package to each project               | Also works in Visual Studio and CI                                     | Changes every project file                                            |
 
 **Why:** the reasoning is mine. Tested on 2026-12-28: one build reported compiler, Microsoft and Roslynator warnings.
+
+### D15: Python files outside a package
+
+| Option                                    | Pros                 | Cons                                     |
+| ----------------------------------------- | -------------------- | ---------------------------------------- |
+| **Turn off ruff's `INP001`** (*proposed*) | Single scripts pass  | A forgotten `__init__.py` isn't reported |
+| Keep it on                                | Catches that mistake | Every single script fails                |
+
+**Why:** the reasoning is mine. Single scripts are common here.
+
+### D16: Python imports that ty can't find
+
+| Option                                                            | Pros                                                         | Cons                                       |
+| ----------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------ |
+| **Hide them, and the `Unknown` errors in that file** (*proposed*) | YASB addons, whose PyQt6 is only inside YASB, aren't flooded | Can hide a real error or a mistyped import |
+| Report everything                                                 | Nothing is hidden                                            | False errors on every addon edit           |
+
+**Why:** the reasoning is mine. False errors would teach Claude to ignore the check.
+
+### D17: When a problem counts as already reported
+
+| Option                                       | Pros                               | Cons                                               |
+| -------------------------------------------- | ---------------------------------- | -------------------------------------------------- |
+| **Same file, rule and message** (*proposed*) | Moving code doesn't raise it again | An identical second problem in that file is missed |
+| Include the line number                      | Catches the second one             | Any edit above it sends Claude back again          |
+
+**Why:** the reasoning is mine. It keeps D8's promise not to loop.
+
+### D18: What counts as a formatter config
+
+| Option                                                           | Pros                                | Cons                                                                               |
+| ---------------------------------------------------------------- | ----------------------------------- | ---------------------------------------------------------------------------------- |
+| **For ruff and shell, only actual format settings** (*proposed*) | Lint-only projects keep small diffs | A project that relies on ruff's default format needs an empty `[tool.ruff.format]` |
+| Any config file for the tool                                     | Simpler                             | A lint-only config or an unrelated `.editorconfig` reformats whole files           |
+
+**Why:** the reasoning is mine. It follows D2's goal of small diffs.
 
 ## How it works
 
 ### After each edit (PostToolUse on `Write|Edit`)
 
 1. Skip the file if it's a type we don't handle, a lock file, or in `.git`, `node_modules`, `target`, `.venv`, `dist`,
-   `.superpowers`, the temp folder or Claude's own config folder. The hook's own files are the exception and are checked.
+   `.superpowers`, the temp folder or Claude's own config folder. The hook's own files are the exception and are checked. A C# project's
+   `bin` and `obj` folders are skipped too.
 2. Format it if it's new, the project has a config for that formatter, or it was clean before the edit (D2, D7). Lint
    settings alone don't count as a formatter config. If a formatter returns nothing, the file stays as it is.
 3. Lint it. The hook never applies lint fixes, because they can delete an import before the code that uses it is written.
@@ -222,15 +276,15 @@ Rust's toolchain file. Outside `~/projects`, the hook ignores those and uses its
 
 1. Take the files on the list. Files edited by subagents are on it too. If it's empty, stop here.
 2. Run ty, clippy, `tsc`, clang-tidy and `dotnet build` in parallel, once per project, and keep the problems in listed files.
-3. If there are any, send Claude back with them, once per set (D8): problems
-   it was already sent back with don't count again. Otherwise, clear the list.
+3. If there are any, send Claude back with them, once per set (D8): problems it was already sent back with don't count
+   again. Otherwise, clear the list.
 
 ### Rules for each language
 
 | Files                    | Format                         | Lint per edit                         | At the end of a turn                          |
 | ------------------------ | ------------------------------ | ------------------------------------- | --------------------------------------------- |
 | Python                   | ruff                           | ruff, all rules minus a short list    | ty, all rules as errors                       |
-| PowerShell               | `Invoke-Formatter`             | PSScriptAnalyzer, all default rules   |                                               |
+| PowerShell               | `Invoke-Formatter`             | PSScriptAnalyzer, all default rules but one (BOM) |                                               |
 | Rust                     | rustfmt                        |                                       | clippy, warnings as errors, pedantic          |
 | JS, TS, JSON, CSS        | Biome                          | Biome, recommended rules plus no `any` | `tsc`, where there's a `tsconfig.json` (D1)   |
 | Markdown                 | rumdl                          | rumdl, no line-length rule            |                                               |
@@ -242,12 +296,13 @@ Rust's toolchain file. Outside `~/projects`, the hook ignores those and uses its
 | TOML                     | taplo                          | taplo                                 |                                               |
 | YAML                     | Prettier                       |                                       |                                               |
 
-- **Projects with a Prettier config** use Prettier in place of Biome's formatter.
+- **Projects with a Prettier config** use Prettier in place of Biome's formatter. SCSS is formatted only in those
+  projects.
 - **PowerShell strict mode:** a new `.ps1` or `.psm1` file without `Set-StrictMode -Version Latest` is reported.
 - **C and C++ headers:** clang-tidy uses the project's `compile_commands.json`, which CMake can write. Without one it
-  assumes C17 or C++20, and a header it can't find is a note, not a failure. It took 2 s on a small test file.
-- **Python imports:** ty uses the project's `.venv` if it has one. An import it can't find is a note, not a failure. The
-  YASB addons import PyQt6, which only YASB itself has.
+  assumes C17 or C++20, and a header it can't find is ignored. It took 2 s on a small test file.
+- **Python imports:** ty uses the project's `.venv` if it has one. An import it can't find is hidden (D16). The YASB addons
+  import PyQt6, which only YASB itself has.
 - **ruff's short list** drops only rules that contradict each other or the formatter. Each one gets a comment saying why.
 
 ### When something goes wrong
@@ -255,7 +310,7 @@ Rust's toolchain file. Outside `~/projects`, the hook ignores those and uses its
 - **A tool is missing, crashes or takes too long** (20 s per edit, 120 s at the end): the edit stands, and you get a
   one-line warning naming the tool, once per session. The first clippy run in a project can be slow: 18 s on ondisk,
   then 0.3 s.
-- **Finding the tools:** from PATH, using absolute paths only, and never from inside the repo being checked.
+- **Finding the tools:** from PATH, then from a fixed list of install folders, using absolute paths only, and never from inside the repo being checked.
 
 ## Files
 
@@ -284,3 +339,21 @@ they're missing but doesn't install them.
 - The exact ruff and Biome rule lists, within the table above.
 - The format of the session list, as long as parallel edits can't corrupt it.
 - Whether the edit event includes the file's earlier content, which D6 and D7 need. If it doesn't, use git's copy.
+
+## Outcome
+
+**Built differently from the plan**
+
+- The edit event leaves out the earlier text of larger files. The hook rebuilds it from the patch instead of using git's
+  copy.
+- A review before the commit found that the first version could empty generated C# files and run code from untrusted
+  configs. Both were fixed, along with the other important findings; the tests are in `test_review_findings.py`.
+
+**Tested:** 115 automated tests, ruff and ty on the hook itself, and live edits, including a generated C# file and a file
+with an old problem. The first version of the end-of-turn check was also tested live.
+
+**Not tried yet:** the rewritten end-of-turn check sending Claude back in a real session; clippy and the C# build in the
+finished hook on a full-size project; edits made by subagents.
+
+**Known gaps:** clippy writes to the project's `target` folder and may create `Cargo.lock`. New files get LF unless
+written with CRLF, even if ruff's config asks for CRLF.
