@@ -1,7 +1,7 @@
 # chezmoi migration for dotfiles-windows — design
 
 Date: 2026-09-27
-Repo: `simsrw73/dotfiles-windows` (private). `simsrw73/w11dwm-config` is out of scope.
+Repo: `avodahrwx/dotfiles-windows` (private). `avodahrwx/w11dwm-config` is out of scope.
 
 ## Goal
 
@@ -171,7 +171,7 @@ follow the same `run_once_after_NN-*.ps1` pattern.
 1. Install scoop if missing (to `$env:SCOOP` = `~/.local/share/scoop`).
 2. `scoop install git chezmoi bitwarden-cli gsudo`.
 3. `bw login` if not logged in.
-4. `chezmoi init --apply simsrw73/dotfiles-windows`.
+4. `chezmoi init --apply avodahrwx/dotfiles-windows`.
 
 Private repo access: bootstrap uses `gh auth login` (installed via scoop)
 before `chezmoi init` so the HTTPS clone works.

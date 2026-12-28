@@ -4,7 +4,7 @@
 
 **Goal:** Replace the hand-maintained komorebi `CheatSheet` with Legend: every komorebi, Zen and script hotkey registers through Legend, and Alt+/ shows them with native Zen shortcuts alongside.
 
-**Architecture:** Legend (https://github.com/simsrw73/Legend.ahk) becomes a git submodule at `linked/AutoHotKey/Lib/Legend`, like KeyChord. `autohotkey.ahk` includes it and calls `Legend.Start`; `WindowManager.ahk` and `hotkeys.ahk` register their hotkeys with `Legend.Page(...).Category(...)` tables instead of `::` labels. Host data lives in `legend/pages` and `legend/themes`.
+**Architecture:** Legend (https://github.com/avodahrwx/Legend.ahk) becomes a git submodule at `linked/AutoHotKey/Lib/Legend`, like KeyChord. `autohotkey.ahk` includes it and calls `Legend.Start`; `WindowManager.ahk` and `hotkeys.ahk` register their hotkeys with `Legend.Page(...).Category(...)` tables instead of `::` labels. Host data lives in `legend/pages` and `legend/themes`.
 
 **Tech Stack:** AutoHotkey v2.0, git submodules, PowerShell 7 structure test.
 
@@ -59,7 +59,7 @@ git commit -m "AutoHotKey: chord menu waits for a key; share overlay centering"
 ### Task 2: Add Legend as a submodule and start it
 
 **Files:**
-- Create (submodule): `Lib/Legend` → https://github.com/simsrw73/Legend.ahk.git
+- Create (submodule): `Lib/Legend` → https://github.com/avodahrwx/Legend.ahk.git
 - Modify (repo root): `~/.local/share/chezmoi/.gitmodules`
 - Modify: `autohotkey.ahk`, `tests/Verify-AutoHotkeyStructure.ps1`
 - Create: `legend/themes/mocha-yasb.ini`, `legend/pages/zen.md`
@@ -105,7 +105,7 @@ Expected: throws `Legend submodule missing at Lib/Legend. Run: git submodule upd
 
 From the chezmoi repo root:
 ```bash
-git submodule add https://github.com/simsrw73/Legend.ahk.git linked/AutoHotKey/Lib/Legend
+git submodule add https://github.com/avodahrwx/Legend.ahk.git linked/AutoHotKey/Lib/Legend
 git -C linked/AutoHotKey/Lib/Legend log --oneline -1
 ```
 Expected: the last line shows `de6a0de Fix review findings: key watcher, letter pass-through, host HotIf` (or a later Legend commit).

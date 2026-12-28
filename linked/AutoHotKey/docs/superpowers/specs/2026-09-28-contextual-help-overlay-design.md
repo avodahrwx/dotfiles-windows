@@ -3,7 +3,7 @@
 ## Goal
 
 Replace the hand-maintained komorebi `CheatSheet` with
-[Legend](https://github.com/simsrw73/Legend.ahk), a contextual shortcut
+[Legend](https://github.com/avodahrwx/Legend.ahk), a contextual shortcut
 overlay library built for this. The library's design lives in its own repo:
 `docs/specs/2026-09-28-legend-design.md`. This spec covers only how this
 script adopts it.

@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Turn `simsrw73/dotfiles-windows` into a chezmoi source repo that restores this machine's config, PowerShell profile, home dotfiles, secrets (Bitwarden), apps and links from a fresh Windows install.
+**Goal:** Turn `avodahrwx/dotfiles-windows` into a chezmoi source repo that restores this machine's config, PowerShell profile, home dotfiles, secrets (Bitwarden), apps and links from a fresh Windows install.
 
 **Architecture:** Repo root holds `bootstrap.ps1`, a tested helper module (`lib/Dotfiles.psm1`), and `linked/` (folders `~/.config` symlinks into, edited live). `home/` (via `.chezmoiroot`) is chezmoi source state: copied config, templates for secrets, symlink entries, and `run_` scripts that call the helper module.
 
@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Work only in `simsrw73/dotfiles-windows`, branch `chezmoi`, worktree `C:\Users\simsr\projects\dotfiles-chezmoi`. `simsrw73/w11dwm-config` is out of scope.
+- Work only in `avodahrwx/dotfiles-windows`, branch `chezmoi`, worktree `C:\Users\simsr\projects\dotfiles-chezmoi`. `avodahrwx/w11dwm-config` is out of scope.
 - Final source dir: `C:\Users\simsr\.local\share\chezmoi`. `.chezmoiroot` contains `home`.
 - Commits are GPG-signed with key `8FDC1EB03BECE139`. If pinentry times out, stop and ask the user to unlock (never pass `--no-gpg-sign`). End every commit message with:
   ```
@@ -583,7 +583,7 @@ git commit -m "chezmoi: PowerShell profile in linked/powershell with Documents s
 ```toml
 ["projects/DotForge"]
     type = "git-repo"
-    url = "https://github.com/simsrw73/DotForge.git"
+    url = "https://github.com/avodahrwx/DotForge.git"
     refreshPeriod = "168h"
 ```
 
@@ -1046,7 +1046,7 @@ Expected: gitleaks reports a finding, `exit=1`, no commit created.
 ```powershell
 <#
 Fresh-machine setup. From Windows PowerShell or pwsh:
-    irm https://raw.githubusercontent.com/simsrw73/dotfiles-windows/main/bootstrap.ps1 | iex
+    irm https://raw.githubusercontent.com/avodahrwx/dotfiles-windows/main/bootstrap.ps1 | iex
 (The repo is private: download this file via the GitHub web UI, or run it from a clone.)
 #>
 $ErrorActionPreference = 'Stop'
@@ -1068,7 +1068,7 @@ $status = bw status | ConvertFrom-Json
 if ($status.status -eq 'unauthenticated') { bw login }
 
 $src = Join-Path $HOME '.local\share\chezmoi'
-chezmoi init https://github.com/simsrw73/dotfiles-windows.git --source $src
+chezmoi init https://github.com/avodahrwx/dotfiles-windows.git --source $src
 git -C $src config core.hooksPath .githooks
 pwsh -NoProfile -Command "chezmoi apply -v"
 Write-Host 'Done. Sign out and back in (env vars, wpmd task), then open a new terminal.'
@@ -1137,7 +1137,7 @@ foreach ($p in 'claude', 'komorebi', 'yasb', 'AutoHotkey64', 'Flow.Launcher', 'w
     if (Get-Process -Name $p -ErrorAction SilentlyContinue) { throw "Close $p first." }
 }
 if (-not (Test-Path $src)) {
-    git clone --recurse-submodules -b chezmoi https://github.com/simsrw73/dotfiles-windows.git $src
+    git clone --recurse-submodules -b chezmoi https://github.com/avodahrwx/dotfiles-windows.git $src
 }
 git -C $src config core.hooksPath .githooks
 Import-Module (Join-Path $src 'lib\Dotfiles.psm1') -Force
@@ -1259,8 +1259,8 @@ git push
 
 ### Task 15: Cleanup and records
 
-- [ ] **Step 1: Ask the user, then** archive `simsrw73/powershell-profile`: `gh repo archive simsrw73/powershell-profile --yes`
+- [ ] **Step 1: Ask the user, then** archive `avodahrwx/powershell-profile`: `gh repo archive avodahrwx/powershell-profile --yes`
 - [ ] **Step 2: Ask the user, then** remove the old clone and worktree: `Remove-Item -Recurse -Force ~/projects/dotfiles-windows`. The `~/projects/dotfiles-chezmoi` worktree belonged to the old `~/.config/.git` (now in the backup), so it no longer works as a checkout; everything in it was pushed before cutover. Delete it: `Remove-Item -Recurse -Force ~/projects/dotfiles-chezmoi`.
 - [ ] **Step 3:** delete remote branch: `git -C ~/.local/share/chezmoi push origin --delete chezmoi`
-- [ ] **Step 4:** Update Claude memory `dotfiles-repo-layout.md`: source repo is `~/.local/share/chezmoi` (`simsrw73/dotfiles-windows`), linked folders list, secrets in Bitwarden folder `dotfiles`, `~/.config` is no longer a git repo, w11dwm-config `sync.ps1` still reads `~/.config` (works through the symlinks). Update the `MEMORY.md` hook line.
+- [ ] **Step 4:** Update Claude memory `dotfiles-repo-layout.md`: source repo is `~/.local/share/chezmoi` (`avodahrwx/dotfiles-windows`), linked folders list, secrets in Bitwarden folder `dotfiles`, `~/.config` is no longer a git repo, w11dwm-config `sync.ps1` still reads `~/.config` (works through the symlinks). Update the `MEMORY.md` hook line.
 - [ ] **Step 5:** Remind the user: move `~/dotfiles-backup-2026-09-27` to offline media (it contains private keys), then delete the local copy.
