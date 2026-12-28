@@ -1,8 +1,6 @@
 ---
-status: implemented
+status: superseded
 verified: 2026-12-28T17:26:56Z
-code:
-  - linked/claude/hooks/code-quality/
 plans:
   - ../plans/2026-12-28-code-quality-hook.md
 ---
@@ -10,6 +8,9 @@ plans:
 # Format and lint hook for Claude Code: design
 
 **Date:** 2026-12-28
+
+**Superseded on 2026-12-28:** the hook is now the `code-quality` plugin in
+[avodahrwx/dotfiles-claude](https://github.com/avodahrwx/dotfiles-claude). The paths below are the old ones.
 
 ## Intent
 

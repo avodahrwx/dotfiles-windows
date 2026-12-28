@@ -242,6 +242,95 @@
           "relativeSource": "./"
         }
       }
+    ],
+    "everything@avodahrwx": [
+      {
+        "scope": "user",
+        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\avodahrwx\\everything\\1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-12-28T20:22:38.831Z",
+        "lastUpdated": "2026-12-28T20:22:38.831Z",
+        "gitCommitSha": "768b7008beec011b6f9b9f50f58a76f5970dcc19",
+        "entryDeclarations": {
+          "strict": true,
+          "relativeSource": "./plugins/everything"
+        }
+      }
+    ],
+    "code-quality@avodahrwx": [
+      {
+        "scope": "user",
+        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\avodahrwx\\code-quality\\1.0.1",
+        "version": "1.0.1",
+        "installedAt": "2026-12-28T20:22:38.906Z",
+        "lastUpdated": "2026-12-28T20:22:38.906Z",
+        "gitCommitSha": "768b7008beec011b6f9b9f50f58a76f5970dcc19",
+        "auto": true,
+        "entryDeclarations": {
+          "strict": true,
+          "relativeSource": "./plugins/code-quality"
+        }
+      }
+    ],
+    "command-guard@avodahrwx": [
+      {
+        "scope": "user",
+        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\avodahrwx\\command-guard\\1.0.2",
+        "version": "1.0.2",
+        "installedAt": "2026-12-28T20:22:38.948Z",
+        "lastUpdated": "2026-12-28T20:22:38.948Z",
+        "gitCommitSha": "768b7008beec011b6f9b9f50f58a76f5970dcc19",
+        "auto": true,
+        "entryDeclarations": {
+          "strict": true,
+          "relativeSource": "./plugins/command-guard"
+        }
+      }
+    ],
+    "doc-preview@avodahrwx": [
+      {
+        "scope": "user",
+        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\avodahrwx\\doc-preview\\1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-12-28T20:22:38.979Z",
+        "lastUpdated": "2026-12-28T20:22:38.979Z",
+        "gitCommitSha": "768b7008beec011b6f9b9f50f58a76f5970dcc19",
+        "auto": true,
+        "entryDeclarations": {
+          "strict": true,
+          "relativeSource": "./plugins/doc-preview"
+        }
+      }
+    ],
+    "notify@avodahrwx": [
+      {
+        "scope": "user",
+        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\avodahrwx\\notify\\1.0.0",
+        "version": "1.0.0",
+        "installedAt": "2026-12-28T20:22:39.022Z",
+        "lastUpdated": "2026-12-28T20:22:39.022Z",
+        "gitCommitSha": "768b7008beec011b6f9b9f50f58a76f5970dcc19",
+        "auto": true,
+        "entryDeclarations": {
+          "strict": true,
+          "relativeSource": "./plugins/notify"
+        }
+      }
+    ],
+    "window-guard@avodahrwx": [
+      {
+        "scope": "user",
+        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\avodahrwx\\window-guard\\1.0.1",
+        "version": "1.0.1",
+        "installedAt": "2026-12-28T20:22:39.064Z",
+        "lastUpdated": "2026-12-28T20:22:39.064Z",
+        "gitCommitSha": "768b7008beec011b6f9b9f50f58a76f5970dcc19",
+        "auto": true,
+        "entryDeclarations": {
+          "strict": true,
+          "relativeSource": "./plugins/window-guard"
+        }
+      }
     ]
   }
 }

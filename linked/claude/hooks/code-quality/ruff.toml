@@ -1,2 +1,0 @@
-# The global rules. Being here tells ruff that `cq` is this project.
-extend = "config/ruff.toml"

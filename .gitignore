@@ -11,11 +11,10 @@ linked/yasb/*.log.*
 linked/yasb/yasb_colors.css
 linked/yasb/flavors
 
-# claude: keep config only (settings, hooks, plugin manifests, memory); skills are all third-party
+# claude: keep config only (settings, plugin manifests, memory); skills are all third-party
 linked/claude/*
 !linked/claude/settings.json
 !linked/claude/CLAUDE.md
-!linked/claude/hooks/
 !linked/claude/themes/
 !linked/claude/plugins/
 linked/claude/plugins/*

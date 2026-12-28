@@ -10,24 +10,25 @@
     "defaultMode": "auto",
     "additionalDirectories": [
       "~/projects"
+    ],
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.config/gnupg/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.azure/**)",
+      "Read(~/.kube/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.git-credentials)",
+      "Read(~/.docker/config.json)",
+      "Read(~/.npmrc)",
+      "Read(~/.pypirc)"
     ]
   },
   "model": "opus",
   "autoMemoryDirectory": "~/.config/claude/projects/_shared/memory",
   "hooks": {
     "PreToolUse": [
-      {
-        "matcher": "Bash|PowerShell",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"$HOME\\.config\\claude\\hooks\\confirm-window.ps1\"",
-            "shell": "powershell",
-            "timeout": 3600,
-            "statusMessage": "Waiting for you to OK a window..."
-          }
-        ]
-      },
       {
         "matcher": "*",
         "hooks": [
@@ -54,36 +55,6 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "Write|Edit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "C:\\Users\\simsrw73\\.local\\bin\\python.exe",
-            "args": [
-              "-I",
-              "-X",
-              "pycache_prefix=C:\\Users\\simsrw73\\AppData\\Local\\code-quality-hook\\pycache",
-              "C:\\Users\\simsrw73\\.config\\claude\\hooks\\code-quality\\hook.py",
-              "edit"
-            ],
-            "timeout": 30,
-            "statusMessage": "Formatting and linting..."
-          }
-        ]
-      },
-      {
-        "matcher": "Write|Edit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "$j=[Console]::In.ReadToEnd()|ConvertFrom-Json; $f=$j.tool_response.filePath; if(-not $f){$f=$j.tool_input.file_path}; if($f -and $f -match '\\.md$' -and $f -match '([\\\\/](specs|plans)[\\\\/]|-design\\.md$)'){Start-Process \"$env:LOCALAPPDATA\\Programs\\Typora\\Typora.exe\" -ArgumentList $f}",
-            "shell": "powershell",
-            "statusMessage": "Opening doc in Typora...",
-            "async": true
-          }
-        ]
-      },
-      {
         "matcher": "*",
         "hooks": [
           {
@@ -107,45 +78,7 @@
         ]
       }
     ],
-    "Notification": [
-      {
-        "matcher": "permission_prompt|idle_prompt",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"$HOME\\.config\\claude\\hooks\\claude-notify.ps1\"",
-            "shell": "powershell"
-          }
-        ]
-      }
-    ],
     "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "C:\\Users\\simsrw73\\.local\\bin\\python.exe",
-            "args": [
-              "-I",
-              "-X",
-              "pycache_prefix=C:\\Users\\simsrw73\\AppData\\Local\\code-quality-hook\\pycache",
-              "C:\\Users\\simsrw73\\.config\\claude\\hooks\\code-quality\\hook.py",
-              "stop"
-            ],
-            "timeout": 130,
-            "statusMessage": "Checking types..."
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"$HOME\\.config\\claude\\hooks\\claude-notify.ps1\"",
-            "shell": "powershell"
-          }
-        ]
-      },
       {
         "hooks": [
           {
@@ -517,7 +450,13 @@
     "catppuccin@claude-themes": true,
     "yasb@yasb-skills": true,
     "humanizer@humanizer": true,
-    "closeout@closeout": true
+    "closeout@closeout": true,
+    "everything@avodahrwx": true,
+    "code-quality@avodahrwx": true,
+    "command-guard@avodahrwx": true,
+    "doc-preview@avodahrwx": true,
+    "notify@avodahrwx": true,
+    "window-guard@avodahrwx": true
   },
   "extraKnownMarketplaces": {
     "claude-hud": {
@@ -553,6 +492,13 @@
         "source": "github",
         "repo": "avodahrwx/closeout"
       }
+    },
+    "avodahrwx": {
+      "source": {
+        "source": "github",
+        "repo": "avodahrwx/dotfiles-claude"
+      },
+      "autoUpdate": true
     }
   },
   "modelSettings": {
@@ -605,5 +551,19 @@
       "**Org-specific CLIs**: None configured — project-specific tooling observed: scoop/winget/choco (package managers), PSResourceGet/Publish-PSResource (PowerShell Gallery publishing), gh (GitHub CLI for releases), Pester 6 (test runner), rustup/cargo (toolchain, used outside Claude per shell history)",
       "**routine under avodahrwx/ prefix**: routine build/test/publish-to-local-gallery actions scoped to avodahrwx/DotForge are low-risk; real PSGallery publishes and GitHub releases still require the documented tag-first sequence and explicit confirmation"
     ]
+  },
+  "pluginConfigs": {
+    "code-quality@avodahrwx": {
+      "options": {
+        "trusted_folders": "~/projects",
+        "qml_import_paths": "C:/Program Files/YASB/core/qml;C:/Program Files/YASB/core/qmltypes",
+        "python": "C:\\Users\\simsrw73\\.local\\share\\uv\\python\\cpython-3.15-windows-x86_64-none\\python.exe"
+      }
+    },
+    "window-guard@avodahrwx": {
+      "options": {
+        "skip": "Run-Tests\\.ps1|Verify-AutoHotkeyStructure\\.ps1"
+      }
+    }
   }
 }

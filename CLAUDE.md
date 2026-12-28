@@ -35,10 +35,15 @@ source, `linked/` holds folders that `~/.config/<name>` junctions point to
   the Win+Space launcher; keep them in step when the launcher changes.
 - Don't send keys or open menus on the user's screen without asking.
 
-## Claude Code hooks (`linked/claude`)
+## Claude Code (`linked/claude`)
 
-Files here are live in every running session once saved. Finish and review a new hook before adding it to
-`settings.json`.
+- Files here are live in every running session once saved.
+- Hooks, shared rules and shared settings come from the public repo `~/projects/dotfiles-claude`
+  (avodahrwx/dotfiles-claude). Change them there and push; computers run the released version. Only the Orca hooks are
+  in `settings.json`.
+- What this computer gets is in `home/dot_config/dotfiles-claude/list.toml`. After changing it, run
+  `chezmoi apply`, or `setup-claude.py plan` and `apply` from `~/.local/share/dotfiles-claude`.
+- `linked/claude/rules/` is written by that script and isn't tracked. Personal rules stay in `linked/claude/CLAUDE.md`.
 
 ## Neovim (`linked/nvim`)
 

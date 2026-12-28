@@ -1,3 +1,0 @@
-# Global C and C++ checks. Warnings from the compiler come from -Wall -Wextra.
-Checks: >-
-  -*,clang-diagnostic-*,clang-analyzer-*,bugprone-*,cppcoreguidelines-*,performance-*,modernize-*

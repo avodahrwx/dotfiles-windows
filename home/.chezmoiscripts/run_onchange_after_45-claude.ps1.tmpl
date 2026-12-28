@@ -1,0 +1,11 @@
+# list hash: {{ include "dot_config/dotfiles-claude/list.toml" | sha256sum }}
+# Gives Claude Code the plugins, rules and settings in the list; re-runs when the list changes.
+$ErrorActionPreference = 'Stop'
+$repo = Join-Path $HOME '.local\share\dotfiles-claude'
+$missing = @('claude', 'python' | Where-Object { -not (Get-Command $_ -ErrorAction SilentlyContinue) })
+if ($missing) {
+    # A failure here makes chezmoi run the script again next time.
+    throw "$($missing -join ' and ') not found; open a new terminal and run chezmoi apply again"
+}
+python "$repo\setup-claude.py" apply "$HOME\.config\dotfiles-claude\list.toml" --claude-dir "$HOME\.config\claude"
+if ($LASTEXITCODE) { throw "setup-claude.py failed (exit $LASTEXITCODE)" }

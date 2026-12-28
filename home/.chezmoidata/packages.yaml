@@ -94,7 +94,7 @@ packages:
     - { name: pyside6-essentials,                 via: uv,        group: dev, why: qmllint and qmlformat for the code quality hook }
     - { name: pytest,                             via: uv,        group: dev }
     - { name: Python 3.14,                        via: python,    id: "3.14", group: dev, why: LLVM's lldb-dap embeds it (linked/nvim/lua/config/tools.lua) }
-    - { name: Roslynator rules,                   via: native,    group: dev, check: "~/AppData/Local/code-quality-hook/roslynator/Roslynator.CSharp.Analyzers.dll", get: linked/claude/hooks/code-quality/config/Install-RoslynatorRules.ps1 }
+    - { name: Roslynator rules,                   via: native,    group: dev, check: "~/.config/claude/plugins/data/code-quality-avodahrwx/roslynator/Roslynator.CSharp.Analyzers.dll", get: python ~/.local/share/dotfiles-claude/plugins/code-quality/install_roslynator_rules.py ~/.config/claude/plugins/data/code-quality-avodahrwx/roslynator }
     - { name: ruff,                               via: uv,        group: dev }
     - { name: rumdl,                              via: winget,    id: rvben.rumdl, group: dev }
     - { name: shellcheck,                         via: scoop,     group: dev }

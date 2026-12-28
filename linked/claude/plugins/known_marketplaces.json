@@ -50,5 +50,14 @@
     },
     "installLocation": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\marketplaces\\closeout",
     "lastUpdated": "2026-12-27T19:08:18.253Z"
+  },
+  "avodahrwx": {
+    "source": {
+      "source": "github",
+      "repo": "avodahrwx/dotfiles-claude"
+    },
+    "installLocation": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\marketplaces\\avodahrwx",
+    "lastUpdated": "2026-12-28T20:22:38.159Z",
+    "autoUpdate": true
   }
 }
