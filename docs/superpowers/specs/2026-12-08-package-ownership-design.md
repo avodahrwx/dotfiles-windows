@@ -1,9 +1,35 @@
+---
+status: built
+verified: 2026-12-29T03:03:16Z
+code:
+  - home/.chezmoidata/packages.yaml
+  - home/.chezmoiscripts/run_onchange_before_20-packages.ps1.tmpl
+  - scripts/Test-Packages.ps1
+  - lib/Dotfiles.psm1
+  - bootstrap.ps1
+---
+
 # Package ownership: DotForge for CLI tools, one app inventory for the rest
 
-Date: 2026-12-08. Status: sections A to E decided; the
-drift check is built (`scripts/Test-Packages.ps1`, 2026-12-27), and the packages script
-installs DotForge's tools. The inventory format is in use (2026-12-27). Not yet run on a
-new PC.
+Date: 2026-12-08.
+
+## Outcome
+
+Built as designed, apart from the format differences noted under "Inventory format".
+
+**Tested:** the old and new lists gave the same install script apart from order. Pester passed (65 tests,
+2026-12-28). The drift check on 2026-12-28 found nothing from the wrong source or installed twice, and one app not
+listed yet: Element, installed that day. Three items are missing: choco (DotForge T-96), Pi and Perplexity CLI.
+
+**Not tried:** `bootstrap.ps1` and the packages script on a new PC. Bootstrap's sign-in and install steps were only
+tested with stand-ins.
+
+**Waiting for:** the test VM run (`scripts/new-test-vm.ps1`), after the DotForge changes planned first. The packages
+script installs DotForge from PSGallery, and 0.7.0-preview is too old: it has no `claude-code` record and can't use
+uv's own installer. Publish a release first, or install a local build in the VM.
+
+**Still open:** pinned runtimes (DotForge T-97); a DotForge record for Antigravity CLI (its `TODO-Tools.md`), which
+then replaces the line in `packages.yaml`; the `opencode` and `herdr-app` configs.
 
 ## Problem
 
@@ -35,6 +61,35 @@ uninstalled by hand but still listed comes back.
    `InstallOrder` is now `script, winget, scoop`, and records whose scoop
    package sets such variables say `avoid: scoop` with the reason (bat, fnm,
    uv, alongside tealdeer and tlrc).
+
+Made while building (2026-12-27):
+
+### D6. Apps with their own installer: report them
+
+| Option | Pros | Cons |
+|---|---|---|
+| **Report the missing ones, with the command** (_proposed_) | No downloaded script runs unseen | A few manual steps on a new PC |
+| Run their installers | Nothing to do by hand | Runs scripts that no package manager checks |
+
+Why: Claude's reasoning; these are scripts straight from the web.
+
+### D7. Python apps: uv
+
+| Option | Pros | Cons |
+|---|---|---|
+| **`uv tool`** (_selected_) | One tool owns Python and its apps | `beets`, `glances` and `rich-cli` had to be moved |
+| Keep pipx | Nothing to move | Two managers for the same job, and pipx needs its own Python |
+
+Why: uv already owns Python here.
+
+### D8. Bootstrap's git, gh, bw and pwsh: winget
+
+| Option | Pros | Cons |
+|---|---|---|
+| **winget** (_selected_) | The same copies this setup keeps | Extra UAC prompts; needs winget to work on a new PC |
+| scoop | No admin rights | A new PC starts with second copies |
+
+Why: scoop copies would bring back the duplicates that section C removed.
 
 ## Inventory format
 
@@ -97,7 +152,7 @@ Defaults are my recommendation; strike through or change what you disagree with.
 | fnm | list: winget; DotForge: scoop; only winget installed | winget: scoop's manifest sets FNM_DIR, so DotForge's record now avoids scoop. Nothing to uninstall |
 | PSFzf | psgallery; DotForge would pick scoop | Done: `install.prefer: psgallery` in DotForge's record |
 | choco | requested, not installed, "no package in any source" | Chocolatey's own installer (`https://community.chocolatey.org/install.ps1`). DotForge's script source can't run it yet (needs admin, installs outside home): DotForge T-96 |
-| pip | requested; Python install manager doesn't put pip.exe on PATH | Done: uv owns Python (`uv pip`, `uv tool`), so `ExcludeTools = @('pip')` |
+| pip | requested; Python install manager doesn't put pip.exe on PATH | Done: uv owns Python (`uv pip`, `uv tool`), so `ExcludeTools` has `pip` (and `pipx`, see D7) |
 | python | Python install manager (3.14 for lldb-dap) and uv (default 3.15) | Done: uv only. DotForge's python record prefers uv; the packages script installs `python:` with `uv python install`; Neovim finds uv's 3.14 (`cpython-3.14-windows-x86_64-none`). Install manager and its 3.14 uninstalled; `%LOCALAPPDATA%\Python` downloads deleted 2026-12-27; its `cache` folder (437 MB) is Qt's QML cache, not the install manager's, and stays |
 | Pinned runtimes | DotForge's tools run on the user's default Python and Node | Open: DotForge T-97 (pin them for DotForge's tools, isolated from the user's own versions) |
 | git | scoop | winget `Git.Git`, machine scope. Same system settings as scoop's (autocrlf true, GCM). Done 2026-12-24: installed, `CLAUDE_CODE_GIT_BASH_PATH` and `YAZI_FILE_ONE` repointed (user-env script and Claude settings), scoop `git` uninstalled |
@@ -126,11 +181,11 @@ Tools aren't in `packages.yaml`, which would install them next to Community.
 | sysinternals | winget `Microsoft.Sysinternals.Suite` | scoop (extras); `sysinternals` bucket |
 | ImageGlass | winget `DuongDieuPhap.ImageGlass` | `.MSI` id from the list only: both ids match the one install |
 | ruff | uv tool | scoop `ruff` |
-| gpg | winget `GnuPG.Gpg4win`, machine scope (`C:\Program Files\GnuPG`); git's `gpg.program` points there | scoop `gpg4win`, whose installer had written the HKLM entries winget listed as `GnuPG.Gpg4win` and `GnuPG.GnuPG`. A gnupg DotForge tool is in DotForge's TODO-Tools. Leftover: `scoop\apps\gpg4win\5.1.2\Gpg4win\bin\gpgex.dll`, locked by Explorer until sign-out |
-| opencode | native desktop | scoop `opencode`, `opencode-desktop` (also cleared `OPENCODE_DISABLE_AUTOUPDATE`); `Anomaly.OpenCode.Desktop` from the list only, it matches the native install. No opencode CLI now |
+| gpg | winget `GnuPG.Gpg4win`, machine scope (`C:\Program Files\GnuPG`); git's `gpg.program` points there | scoop `gpg4win`, whose installer had written the HKLM entries winget listed as `GnuPG.Gpg4win` and `GnuPG.GnuPG`. A gnupg DotForge tool is in DotForge's TODO-Tools. |
+| opencode | desktop: winget `Anomaly.OpenCode.Desktop`; CLI: bun `@opencode/cli` (section E) | scoop `opencode`, `opencode-desktop` (also cleared `OPENCODE_DISABLE_AUTOUPDATE`) |
 | agy | native | winget `Google.AntigravityCLI` |
 | codex | native, `irm https://chatgpt.com/codex/install.ps1 \| iex` (0.180.0, `%LOCALAPPDATA%\Programs\OpenAI\Codex\bin`). The installer rewrites the user PATH as a plain string, so the entry was added first as `REG_EXPAND_SZ` | npm `@openai/codex`, winget `OpenAI.Codex` (CLI; the desktop app stays) |
-| gemini | superseded by agy | npm `@google/gemini-cli`, Gemini desktop. `~/.gemini` data left in place |
+| gemini | Gemini desktop, winget `Google.GeminiDesktop` (listed again in section E); agy replaces the CLI | npm `@google/gemini-cli`. `~/.gemini` data left in place |
 | node | fnm v26 | v24 |
 | Oracle JRE 8 | OpenJDK 25 | Java 8 and its updater |
 | PowerShell modules | latest | old `Admin` ×2, `Fonts` ×2 (Pester already single) |
@@ -152,7 +207,7 @@ dropped from the list.
   `fontget`, `php85`, `vivetool`; bun: OpenCode CLI, Oh My Pi,
   `mermaid-cli`, `ticktick-cli`, `skills`; cargo: `ondisk`; modules:
   `Scoop`, `Microsoft.PowerShell.SecretManagement`; uv tools: `graphifyy`, `pytest`, `routeros-lsp`, `sara`, `ty`. `mdcat` stays with DotForge, which requests it.
-- **Listed as `native`** (reported when missing, never run): Bun, Codex, Herdr CLI
+- **Listed as `native`** (reported when missing, never run): Antigravity CLI (added 2026-12-28), Bun, Codex, Herdr CLI
   and Desktop, Jump Desktop, Pi, Perplexity CLI, Perplexity (a Store app winget has no
   Store id for).
 - **Not tracked,** because Windows or another app brings them:

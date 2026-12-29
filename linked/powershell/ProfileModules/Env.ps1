@@ -95,9 +95,6 @@ Add-DFToPath (Join-Path -Path $Env:XDG_DATA_HOME -ChildPath 'pnpm')
 # Python
 $Env:PYTHONUTF8 = 1
 
-# Pipx
-$Env:PIPX_HOME = Join-`Path -Path $Env:XDG_DATA_HOME -ChildPath 'pipx'
-
 # Bun
 $Env:BUN_INSTALL = Join-Path -Path $Env:XDG_DATA_HOME -ChildPath 'bun'
 Add-DFToPath $Env:BUN_INSTALL

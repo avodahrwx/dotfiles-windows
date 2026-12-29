@@ -122,7 +122,7 @@ Everything uses **Catppuccin Mocha** consistently:
 ## Environment Layout (XDG)
 
 ```
-~/.config/     → $Env:XDG_CONFIG_HOME   (bat, ripgrep, glow, wget, curl, nano, chezmoi, gnupg, starship, oh-my-posh, glazewm, komorebi)
+~/.config/     → $Env:XDG_CONFIG_HOME   (bat, ripgrep, glow, wget, curl, nano, chezmoi, gnupg, starship, oh-my-posh, komorebi)
 ~/.local/share → $Env:XDG_DATA_HOME    (rustup, cargo, python, zoxide, nvm, node, uv)
 ~/.local/state → $Env:XDG_STATE_HOME   (ps_history, less history)
 ~/.cache/      → $Env:XDG_CACHE_HOME   (python pycache, uv cache, ps-completions)

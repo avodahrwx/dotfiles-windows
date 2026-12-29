@@ -12,6 +12,9 @@ Set-ProcessMitigation has no name for this setting, so the script changes it in 
 MitigationOptions value and leaves every other mitigation alone. ssh-agent.exe keeps the guard.
 A Windows or OpenSSH update may turn it back on; run the script again then.
 
+With the guard off, a program without admin rights could plant a link that sshd or an admin
+SSH session follows.
+
 Needs admin rights. Open SSH sessions keep the old setting: reconnect to get the new one.
 
 .PARAMETER On

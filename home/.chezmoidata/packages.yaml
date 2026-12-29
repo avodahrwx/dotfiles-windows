@@ -16,6 +16,7 @@
 packages:
   apps:
     # --- ai
+    - { name: Antigravity CLI,                    via: native,    group: ai, check: "%LOCALAPPDATA%/agy/bin/agy.exe", get: "irm https://antigravity.google/cli/install.ps1 | iex", why: until DotForge has a record for it }
     - { name: ChatGPT,                            via: winget,    id: OpenAI.ChatGPT, group: ai }
     - { name: Claude,                             via: winget,    id: Anthropic.Claude, group: ai }
     - { name: Codex,                              via: native,    group: ai, check: "%LOCALAPPDATA%/Programs/OpenAI/Codex/bin/codex.exe", get: "irm https://chatgpt.com/codex/install.ps1 | iex" }

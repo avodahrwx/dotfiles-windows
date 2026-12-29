@@ -463,17 +463,6 @@ if (Test-Path -Path 'C:\Program Files\Notepad++\notepad++.exe' -PathType Leaf) {
 }
 #endregion notepadplusplus
 
-#region glazewm  -  needs Tools/glazewm.json + sidecar (spec §6)
-if (_HasCmd 'glazewm') {
-    function global:Start-GlazeWM {
-        [CmdletBinding()]
-        param([Parameter(ValueFromRemainingArguments)][string[]]$Arguments)
-        glazewm --config (Join-Path $Env:XDG_CONFIG_HOME 'glazewm' 'config.yaml') @Arguments
-    }
-    Set-Alias -Name glazewm -Value Start-GlazeWM -Scope Global
-}
-#endregion glazewm
-
 #region mosquitto  -  needs Tools/mosquitto.json (spec §6). Note: not XDG (~/.mosquitto).
 if (_HasCmd 'mosquitto') {
     function global:Invoke-MQTT {
