@@ -301,6 +301,7 @@ packages:
 
     # --- web
     - { name: Dorion,                             via: winget,    id: SpikeHD.Dorion, group: web }
+    - { name: Element,                            via: winget,    id: Element.Element, group: web }
     - { name: Firefox,                            via: winget,    id: Mozilla.Firefox, group: web }
     - { name: Google app,                         via: winget,    id: Google.GoogleDesktop, group: web }
     - { name: Google Chrome,                      via: winget,    id: Google.Chrome.EXE, group: web }

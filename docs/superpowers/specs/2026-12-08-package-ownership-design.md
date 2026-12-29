@@ -1,6 +1,6 @@
 ---
 status: built
-verified: 2026-12-29T03:03:16Z
+verified: 2026-12-29T03:06:37Z
 code:
   - home/.chezmoidata/packages.yaml
   - home/.chezmoiscripts/run_onchange_before_20-packages.ps1.tmpl
@@ -18,8 +18,8 @@ Date: 2026-12-08.
 Built as designed, apart from the format differences noted under "Inventory format".
 
 **Tested:** the old and new lists gave the same install script apart from order. Pester passed (65 tests,
-2026-12-28). The drift check on 2026-12-28 found nothing from the wrong source or installed twice, and one app not
-listed yet: Element, installed that day. Three items are missing: choco (DotForge T-96), Pi and Perplexity CLI.
+2026-12-28). The drift check on 2026-12-28 found nothing unlisted, from the wrong source or installed twice.
+Three items are missing: choco (DotForge T-96), Pi and Perplexity CLI.
 
 **Not tried:** `bootstrap.ps1` and the packages script on a new PC. Bootstrap's sign-in and install steps were only
 tested with stand-ins.
