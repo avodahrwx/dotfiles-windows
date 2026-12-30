@@ -11,7 +11,7 @@ if (-not $env:BW_SESSION) { throw 'Set $env:BW_SESSION = (bw unlock --raw) first
 $fail = 0
 
 Write-Host '--- secret files: template output vs live file (hash compare)'
-foreach ($t in '.ssh/id_ed25519', '.ssh/id_a24', '.ssh/private_key', '.ssh/routeros_rsa', '.env') {
+foreach ($t in '.ssh/id_ed25519', '.ssh/id_a24', '.ssh/private_key', '.ssh/routeros_rsa') {
     $live = Join-Path $HOME $t
     $tmp = New-TemporaryFile
     try {

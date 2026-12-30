@@ -53,7 +53,7 @@ wrong source, or installed twice. It changes nothing. The installer only install
 ## Add a secret
 
 Add a field or attachment to an item in the Bitwarden `dotfiles` folder
-(`ssh-keys`, `gpg-signing-key`, `env`, `flow-github`), then reference it from a
+(`ssh-keys`, `gpg-signing-key`, `flow-github`), then reference it from a
 template (`bitwardenFields`, `bitwardenAttachment`). Never commit secret values;
 the pre-commit hook runs gitleaks.
 
@@ -66,7 +66,7 @@ work over SSH.
 ## Before wiping this machine
 
 - [ ] `chezmoi status` is empty, and `git status` in the source is clean and pushed
-- [ ] Bitwarden `dotfiles` folder has `ssh-keys`, `gpg-signing-key`, `env`, `flow-github`
+- [ ] Bitwarden `dotfiles` folder has `ssh-keys`, `gpg-signing-key`, `flow-github`
 - [ ] New keys or tokens since the last seed are in Bitwarden (`scripts/seed-bitwarden.ps1` updates attachments)
 - [ ] `~/dotfiles-backup-*` copied to offline media
 - [ ] Anything outside this repo you care about (Documents, Downloads, browser profiles) is backed up

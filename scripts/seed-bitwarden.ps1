@@ -41,6 +41,17 @@ function Set-Attachment($item, [string] $file) {
     Write-Host "  attached $leaf"
 }
 
+function Export-SigningKey([string] $gpgExe, [string] $fingerprint, [string] $file) {
+    # gpg writes the file itself: piping through Set-Content -NoNewline joins the armor lines, and gpg can't read that.
+    & $gpgExe --armor --output $file --export-secret-keys $fingerprint
+    if ($LASTEXITCODE -ne 0 -or -not (Test-Path $file)) { throw 'gpg export failed; check the passphrase prompt.' }
+    $records = @(& $gpgExe --with-colons --show-keys $file)
+    if ($LASTEXITCODE -ne 0) { throw 'gpg cannot read the exported key; nothing was uploaded for it.' }
+    if (-not ($records -match '^sec:') -or -not ($records -match "^fpr:.*:${fingerprint}:")) {
+        throw "The export does not hold the secret key $fingerprint; nothing was uploaded for it."
+    }
+}
+
 $folder = Get-FolderId 'dotfiles'
 
 # ssh-keys
@@ -53,9 +64,8 @@ foreach ($k in 'id_ed25519', 'id_a24', 'private_key', 'routeros_rsa') { Set-Atta
 $gpgExe = git config --get gpg.program; if (-not $gpgExe) { $gpgExe = 'gpg' }
 $tmp = New-Item -ItemType Directory (Join-Path $env:TEMP "bwseed-$(New-Guid)")
 try {
-    & $gpgExe --export-secret-keys --armor 8FDC1EB03BECE139 | Set-Content -NoNewline "$tmp\signing-key.asc"
+    Export-SigningKey $gpgExe '590E436016A49D7D09E561198FDC1EB03BECE139' "$tmp\signing-key.asc"
     & $gpgExe --export-ownertrust | Set-Content "$tmp\ownertrust.txt"
-    if ((Get-Item "$tmp\signing-key.asc").Length -lt 1000) { throw 'gpg export looks empty; check the passphrase prompt.' }
     $gpg = Get-Item-ByName 'gpg-signing-key'
     if (-not $gpg) { $gpg = New-SecureNote 'gpg-signing-key' $folder }
     Write-Host 'gpg-signing-key'
@@ -63,14 +73,6 @@ try {
     Set-Attachment $gpg "$tmp\ownertrust.txt"
 }
 finally { Remove-Item -Recurse -Force $tmp }
-
-# env (hidden fields, one per ~/.env variable)
-$fields = Get-Content (Join-Path $HOME '.env') | Where-Object { $_ -match '^\s*[A-Za-z_][A-Za-z0-9_]*=' } | ForEach-Object {
-    $n, $v = $_ -split '=', 2
-    @{ name = $n.Trim(); value = $v.Trim().Trim('"'); type = 1 }
-}
-if (-not (Get-Item-ByName 'env')) { New-SecureNote 'env' $folder $fields | Out-Null; Write-Host "env ($($fields.Count) fields)" }
-else { Write-Host 'env exists; edit fields in Bitwarden if they changed' }
 
 # flow-github
 $flowFile = Join-Path $HOME '.config\FlowLauncher\Settings\Plugins\Github Quick Launcher\Settings.json'
