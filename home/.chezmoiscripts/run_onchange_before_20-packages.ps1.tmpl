@@ -125,7 +125,7 @@ pwsh -NoProfile -Command {
     $config = Import-PowerShellDataFile -LiteralPath $file
     $config.ShowBanner = $false
     Start-DFSession -Config $config *> $null
-    Install-DFTool -Missing -UseDefaults
+    Sync-DFTool -UseDefaults
 } -args '{{ joinPath .chezmoi.workingTree "linked" "dotforge" "config.psd1" }}'
 if ($LASTEXITCODE) { Write-Warning 'DotForge could not install its tools; run Install-DFTool -Missing in a new terminal' }
 
