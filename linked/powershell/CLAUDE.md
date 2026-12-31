@@ -18,9 +18,9 @@ Documents/PowerShell/
 
 `profile.ps1` has two code paths:
 
-- **VS Code fast-path** (top of file): detected via `$Env:TERM_PROGRAM -eq 'vscode'`. Imports
-  PSReadLine, dot-sources ProfileModules, runs `Register-DFTool -All`, returns early — skips
-  VS Dev Shell, transcript, and weekly module updates.
+- **VS Code fast-path** (top of file): detected via `$Env:TERM_PROGRAM -eq 'vscode'`. Runs
+  `Start-DFSession`, dot-sources ProfileModules, returns early — skips
+  transcript and weekly module updates.
 - **Full init** (remainder of file): standard terminals get the complete startup sequence.
 
 ## DotForge
@@ -135,29 +135,23 @@ that must be available before DotForge loads.
 
 ## Startup Behavior
 
-**VS Code terminal (fast-path):**
+**VS Code terminal (fast path, `$Env:TERM_PROGRAM -eq 'vscode'`):**
 
-1. Detects `$Env:TERM_PROGRAM -eq 'vscode'`
-2. Imports PSReadLine
-3. Dot-sources Env, Aliases, Functions, Completers, PSReadline modules
-4. `Import-Module DotForge; Register-DFTool -All`
-5. Imports DockerCompletion, PowerType (if installed)
-6. Dot-sources Show-HelpColor
-7. Returns — skips everything below
+1. Imports DotForge and runs `Start-DFSession` with `~/.config/dotforge/config.psd1`
+2. Dot-sources Env, Aliases, Functions, Completers
+3. Loads the transient prompt, then returns
 
-**Standard terminal (full init):**
+**Standard terminal:**
 
-1. Imports PSReadLine, powershell-yaml, Microsoft.PowerShell.SecretManagement
-2. SSH agent status check (Debug level)
-3. Dot-sources Env, Aliases, Functions, Completers, PSReadline modules
-4. `Import-Module DotForge; Register-DFTool -All`
-5. Imports DockerCompletion, PowerType (if installed)
-6. Dot-sources Show-HelpColor
-7. Prompt: starship, initialized during step 4 by DotForge's `starship.ps1` companion
-8. On Fridays: runs `Update-AllModules`
-9. Enables PSFeedbackProvider experimental feature if available
-10. Initializes VS Dev Shell via vswhere
-11. Starts transcript (saved to `~/Documents/PowerShell.Transcripts/YYYY-MM-DD/`)
+1. SSH agent status check (Debug level)
+2. Imports DotForge and runs `Start-DFSession`
+3. Dot-sources Env, Aliases, Functions, Completers
+4. Loads the transient and responsive prompts
+5. On Fridays: runs `Update-AllModules`
+6. Starts the transcript (`PowerShell.Transcripts/YYYY-MM-DD/` in Documents)
+
+The console profile then adds Microsoft's coreutils code and the terminal's shell integration.
+Keep the shell integration inside the `Set-StrictMode -Off` block: it fails under strict mode.
 
 ## Admin / Elevation
 

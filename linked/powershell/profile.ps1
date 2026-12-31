@@ -4,15 +4,6 @@ Set-StrictMode -Version 'Latest'
 
 $OutputEncoding = [console]::InputEncoding = [console]::OutputEncoding = New-Object System.Text.UTF8Encoding
 
-# Preferred Setup
-#
-# Modules:
-#
-# Utilities:
-#   Starship, Carapace
-#
-
-
 # Real profile lives in ~/.config/powershell; $PROFILE is only a stub that dot-sources this file.
 $profileRoot = $PSScriptRoot
 $moduleRoot = Join-Path $profileRoot 'ProfileModules'
@@ -95,7 +86,7 @@ $p9catTransient = Join-Path $HOME '.config' 'starship' 'p9cat.transient.ps1'
 $p9catResponsive = Join-Path $HOME '.config' 'starship' 'p9cat.responsive.ps1'
 
 # ── VS Code integrated terminal: fast / lite init ────────────────────────────
-# Skips: VS Dev Shell, transcript, diagnostics, weekly updates.
+# Skips: transcript, diagnostics, weekly updates.
 # Keeps: env vars, all aliases/functions, and tool completers.
 if ($Env:TERM_PROGRAM -eq 'vscode') {
     Import-Module DotForge -ErrorAction SilentlyContinue
@@ -112,24 +103,6 @@ if ($Env:TERM_PROGRAM -eq 'vscode') {
 }
 
 # ── Full init (standard terminals) ───────────────────────────────────────────
-
-$_modsOk = [System.Collections.Generic.List[string]]::new()
-$_modsFail = [System.Collections.Generic.List[string]]::new()
-foreach ($mod in @('powershell-yaml', 'Microsoft.PowerShell.SecretManagement')) {
-    try {
-        Import-Module -Name $mod -ErrorAction Stop
-        $null = $_modsOk.Add($mod)
-    } catch {
-        $null = $_modsFail.Add($mod)
-        Write-Warning "Module '$mod' failed to load: $($_.Exception.Message)"
-    }
-}
-if ($_modsOk.Count -gt 0) {
-    Write-ProfileMsg ('  Modules: ' + (($_modsOk | ForEach-Object { "✓ $_" }) -join '  ')) -Level Debug -Color Green
-}
-if ($_modsFail.Count -gt 0) {
-    Write-ProfileMsg ('  Failed:  ' + (($_modsFail | ForEach-Object { "· $_" }) -join '  ')) -Level Debug -Color DarkYellow
-}
 
 $_sshAgent = Get-Service ssh-agent -ErrorAction Ignore
 if (-not $_sshAgent -or $_sshAgent.Status -ne 'Running') {
@@ -168,16 +141,6 @@ if ((Get-Date).DayOfWeek -eq 'Friday') {
         Set-Content $_sentinel $_today -NoNewline
     }
 }
-
-# # VS Dev Shell
-# $vsWhere = "${Env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
-# if (Test-Path $vsWhere) {
-#     $vsInstallationPath = & $vsWhere -products * -latest -property installationPath
-#     if ($vsInstallationPath) {
-#         & "${vsInstallationPath}\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -SkipAutomaticLocation | Out-Null
-#         Write-ProfileMsg '⚙  VS Dev Shell ready'
-#     }
-# }
 
 # Transcript
 if ($Host.Name -eq 'ConsoleHost') {

@@ -5,19 +5,10 @@ $env:EDITOR = 'zed --wait'
 $env:VISUAL = 'zed --wait'
 $env:GIT_EDITOR = 'micro'
 
-# Make sure to always run gsudo
-#   FIXME: We should juggle the paths ourselves.
-# gsudo config PathPrecedence true
-
 # Themes
 $env:GLAMOUR_STYLE = Join-Path -Path $Env:XDG_CONFIG_HOME 'glamour' 'themes' 'catppuccin-mocha.json'
 
-# if (Get-Command vivid.exe -ErrorAction Ignore) {
-#     $env:LS_COLORS = (vivid generate catppuccin-mocha)
-# }
-
-# Terminal detection — set $isVSCodeTerm; fill TERM_PROGRAM for terminals that don't set it
-$isVSCodeTerm = $Env:TERM_PROGRAM -eq 'vscode'
+# Terminal detection — fill TERM_PROGRAM for terminals that don't set it
 if (-not $Env:TERM_PROGRAM) {
     if ($Env:ALACRITTY_LOG) {
         $Env:TERM_PROGRAM = 'Alacritty'
@@ -27,9 +18,6 @@ if (-not $Env:TERM_PROGRAM) {
         $Env:TERM_PROGRAM = 'wt'
     }
 }
-
-# Personal paths that are not managed by a DotForge tool record.
-Add-DFToPath (Join-Path -Path $home -ChildPath 'scripts')
 
 # GPG
 $env:GNUPGHOME = Join-Path -Path $Env:XDG_CONFIG_HOME -ChildPath 'gnupg'
@@ -78,10 +66,6 @@ if (-not (Get-Command 'file' -ErrorAction Ignore)) {
         } else {
             Write-Warning "file.exe not found in Git usr/bin directory. yazi may not work correctly."
         }
-        # $destFileShim = Join-Path $Env:XDG_BIN_HOME 'file.cmd'
-        # if (-not (Test-Path $destFileShim)) {
-        #     New-DFShim $gitFile
-        # }
     } else {
         Write-Warning "file.exe not found in PATH or in Git usr/bin directory. yazi may not work correctly."
     }
@@ -101,10 +85,6 @@ Add-DFToPath $Env:BUN_INSTALL
 
 # Claude
 $Env:CLAUDE_CODE_USE_POWERSHELL_TOOL = 1
-$Env:CLAUDE_CONFIG_DIR = Join-Path -Path $Env:XDG_CONFIG_HOME -ChildPath 'claude'
-
-# Other tool paths
-Add-DFToPath (Join-Path -Path $env:LOCALAPPDATA -ChildPath 'Programs', 'Pulsar')
 
 # Pager
 if (Get-Command moor.exe -ErrorAction Ignore) {
