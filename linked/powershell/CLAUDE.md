@@ -1,168 +1,43 @@
 # PowerShell Profile
 
-Personal PowerShell 7+ profile for Windows 11. The profile is split across a main entry point and dot-sourced module files. CLI tool configuration is handled by the **DotForge** module (`~/projects/DotForge`).
+Personal PowerShell 7+ profile for Windows 11, in one file. The command line tools are set up by the
+**DotForge** module (`~/projects/DotForge`), so the profile holds only what is personal or not in DotForge yet.
 
-## Structure
+## Files
 
-```
-Documents/PowerShell/
-├── profile.ps1              # Main entry point — sourced by $PROFILE
-└── ProfileModules/
-    ├── Env.ps1              # Profile-wide env vars (XDG dirs, PATH, PAGER, EDITOR)
-    ├── Aliases.ps1          # Non-tool aliases (printenv, touch, ssh-copy-id)
-    ├── Functions.ps1        # Non-tool utilities (Test-AdminRole, Update-AllModules, Show-*, cd...)
-    ├── Completers.ps1       # Microsoft.WinGet.CommandNotFound import (guarded)
-    ├── PSReadline.ps1       # PSReadLine options and key handlers
-    └── Show-HelpColor.ps1   # Show-HelpColor function + shc alias
-```
+| File | What it is |
+| --- | --- |
+| `profile.ps1` | The whole profile. The stubs in `Documents/PowerShell` dot-source it |
+| `Microsoft.PowerShell_profile.ps1` | Microsoft's coreutils code and the terminal's shell integration. Loaded after `profile.ps1`, only by the console |
+| `~/.config/dotforge/config.psd1` | DotForge's settings and tool list (chezmoi links it to `linked/dotforge`) |
+| `install.ps1`, `Setup.Config.Junctions.txt` | Setup of a new PC by hand, from before chezmoi |
 
-`profile.ps1` has two code paths:
-
-- **VS Code fast-path** (top of file): detected via `$Env:TERM_PROGRAM -eq 'vscode'`. Runs
-  `Start-DFSession`, dot-sources ProfileModules, returns early — skips
-  transcript and weekly module updates.
-- **Full init** (remainder of file): standard terminals get the complete startup sequence.
-
-## DotForge
-
-All CLI tool configuration (XDG paths, aliases, completers, fzf pickers) is handled by the
-DotForge module at `~/projects/DotForge`. The profile calls:
-
-```powershell
-Import-Module DotForge
-Start-DFSession -Config $DFConfig   # read from ~/.config/dotforge/config.psd1
-```
-
-The settings live in `~/.config/dotforge/config.psd1` (chezmoi links `~/.config/dotforge` to
-`linked/dotforge`). Edit the tool list there, not in the profile.
-
-DotForge reads `~/projects/DotForge/Tools/*.json` records and processes each installed tool.
-Per-tool companion scripts at `Tools/<name>.ps1` handle complex initialization:
-
-| Companion       | Purpose                                           |
-| --------------- | ------------------------------------------------- |
-| `PSFzf.ps1`     | Import-Module PSFzf + Set-PsFzfOption calls       |
-| `posh-git.ps1`  | Import-Module posh-git + fzf pickers              |
-| `Terminal-Icons.ps1` | Import-Module Terminal-Icons                 |
-| `zoxide.ps1`    | zoxide init invocation + cd alias (AllScope)      |
-| `starship.ps1`  | starship prompt init (cached init script)         |
-| `ripgrep.ps1`   | frg interactive code search                       |
-| `procs.ps1`     | fkill fuzzy process kill                          |
-| `winget.ps1`    | wins/wrm install/uninstall pickers                |
-
-**Dot-source order in profile.ps1:**
-
-```
-Env.ps1 → Aliases.ps1 → Functions.ps1 → Completers.ps1 → PSReadline.ps1
-  → Import-Module DotForge → Register-DFTool -All → Show-HelpColor.ps1
-```
-
-PSReadline.ps1 must precede `Register-DFTool` so PSReadLine removes its default Ctrl+T/R
-bindings before PSFzf's companion reclaims them.
-
-## Key Tools & Modules
-
-| Tool           | Purpose                  | Config location                                                                    |
-| -------------- | ------------------------ | ---------------------------------------------------------------------------------- |
-| starship       | Prompt                   | `~/.config/starship/starship.toml` (p9cat preset, github.com/avodahrwx/starship-p9cat); DotForge `starship.ps1` companion. Transient prompt ("time dir ❯") from `~/.config/starship/p9cat.transient.ps1`, dot-sourced after `Register-DFTool`. oh-my-posh stays installed but is skipped via `SkipTools` |
-| PSReadLine     | Input experience         | `PSReadline.ps1`                                                                   |
-| PSFzf          | Fuzzy finder integration | DotForge `Tools/PSFzf.ps1` companion                                               |
-| eza            | Modern ls replacement    | DotForge `Tools/eza.json`; ls/ll/la/tree aliases                                   |
-| bat            | Modern cat replacement   | DotForge `Tools/bat.json`; cat alias                                               |
-| zoxide         | Smart cd                 | DotForge `Tools/zoxide.json` + `zoxide.ps1` companion; cd alias                   |
-| fzf            | Fuzzy finder             | DotForge `Tools/fzf.json`; Catppuccin Mocha colors                                 |
-| posh-git       | Git prompt info          | DotForge `Tools/posh-git.json` + `posh-git.ps1` companion                         |
-| Terminal-Icons | File icons in terminal   | DotForge `Tools/Terminal-Icons.json` + companion (⚠ pin to v0.9.0 — v0.11.0 bug) |
-| scoop          | Package manager          | DotForge `Tools/scoop.json`; sstat/supd                                            |
-| winget         | Package manager          | DotForge `Tools/winget.json` + `winget.ps1` companion; wstat/wupd                  |
-| gsudo          | Elevation                | DotForge `Tools/gsudo.json`                                                        |
-| chezmoi        | Dotfile manager          | DotForge `Tools/chezmoi.json`; cz alias                                            |
-| moor/bat/less  | Pager                    | `Env.ps1` pager detection; $PAGER set accordingly                                  |
-| DockerCompletion | Docker tab completions | Inline in profile.ps1 (not in DotForge registry)                                  |
-| PowerType      | AI tab completions       | Inline in profile.ps1 (not in DotForge registry)                                  |
-
-## Fzf Picker Functions
-
-Pickers are defined in DotForge companion scripts or declaratively in JSON records.
-Pattern: `Select-Verb-Noun` PowerShell name + short alias.
-
-| Alias    | Function                 | Source                      | Purpose                       |
-| -------- | ------------------------ | --------------------------- | ----------------------------- |
-| `ff`     | `Select-File`            | `eza.json` declarative      | Browse files with bat preview |
-| `fcd`    | `Select-Directory`       | `zoxide.json` declarative   | Fuzzy cd from zoxide history  |
-| `fco`    | `Select-GitBranch`       | `posh-git.ps1`              | Fuzzy branch checkout         |
-| `flog`   | `Select-GitLog`          | `posh-git.ps1`              | Browse commit log with diff   |
-| `fga`    | `Select-GitFile`         | `posh-git.ps1`              | Stage files interactively     |
-| `fstash` | `Select-GitStash`        | `posh-git.ps1`              | Fuzzy stash apply/drop        |
-| `fkill`  | `Select-Process`         | `procs.ps1`                 | Fuzzy kill process            |
-| `sins`   | `Select-ScoopPackage`    | `scoop.json` declarative    | Search + install package      |
-| `srm`    | `Remove-ScoopPackage`    | `scoop.json` declarative    | Pick installed → uninstall    |
-| `wins`   | `Select-WingetPackage`   | `winget.ps1`                | Search + install package      |
-| `wrm`    | `Remove-WingetPackage`   | `winget.ps1`                | Pick installed → uninstall    |
-| `frg`    | `Select-RipgrepResult`   | `ripgrep.ps1`               | Interactive code search       |
-| `ffd`    | `Select-FdResult`        | `fd.json` declarative       | Interactive file find         |
-| `fjq`    | `Select-JsonPath`        | `jq.json` declarative       | Interactive JSON filter       |
-| `fgl`    | `Read-MarkdownFile`      | `glow.json` declarative     | Pick + render markdown        |
-| `fbw`    | `Select-BwItem`          | `bitwarden.json` declarative| Fuzzy vault lookup            |
-| `czf`    | `Edit-DotFile`           | `chezmoi.json` declarative  | Pick managed file to edit     |
-| `fnv`    | `Select-NodeVersion`     | `nvm.json` declarative      | Fuzzy switch Node version     |
-| `fns`    | `Select-NpmScript`       | `npm.json` declarative      | Run npm script from picker    |
-| `frtc`   | `Select-RustupToolchain` | `rustup.json` declarative   | Fuzzy toolchain switch        |
-| `fvenv`  | `Select-UvVenv`          | `uv.json` declarative       | Pick + activate Python venv   |
-
-## Theme
-
-Everything uses **Catppuccin Mocha** consistently:
-
-- PSReadLine syntax colors: set in `PSReadline.ps1`
-- FZF: `$FZF_DEFAULT_OPTS` color string in DotForge `Tools/fzf.json`
-- starship: `~/.config/starship/starship.toml` (p9cat preset, a port of the old oh-my-posh `catpow.omp.yaml`)
-- bat: `~/.config/bat/bat.conf`
-
-## Environment Layout (XDG)
-
-```
-~/.config/     → $Env:XDG_CONFIG_HOME   (bat, ripgrep, glow, wget, curl, nano, chezmoi, gnupg, starship, oh-my-posh, komorebi)
-~/.local/share → $Env:XDG_DATA_HOME    (rustup, cargo, python, zoxide, nvm, node, uv)
-~/.local/state → $Env:XDG_STATE_HOME   (ps_history, less history)
-~/.cache/      → $Env:XDG_CACHE_HOME   (python pycache, uv cache, ps-completions)
-~/scripts/     → added to $PATH
-```
-
-XDG env vars for each tool are set by DotForge's `Register-DFTool` processing the `xdg.vars`
-field in each tool's JSON record. `Env.ps1` only sets the four base XDG dirs and PATH additions
-that must be available before DotForge loads.
-
-## Startup Behavior
-
-**VS Code terminal (fast path, `$Env:TERM_PROGRAM -eq 'vscode'`):**
-
-1. Imports DotForge and runs `Start-DFSession` with `~/.config/dotforge/config.psd1`
-2. Dot-sources Env, Aliases, Functions, Completers
-3. Loads the transient prompt, then returns
-
-**Standard terminal:**
-
-1. SSH agent status check (Debug level)
-2. Imports DotForge and runs `Start-DFSession`
-3. Dot-sources Env, Aliases, Functions, Completers
-4. Loads the transient and responsive prompts
-5. On Fridays: runs `Update-AllModules`
-6. Starts the transcript (`PowerShell.Transcripts/YYYY-MM-DD/` in Documents)
-
-The console profile then adds Microsoft's coreutils code and the terminal's shell integration.
 Keep the shell integration inside the `Set-StrictMode -Off` block: it fails under strict mode.
 
-## Admin / Elevation
+## Where a change goes
 
-`$Global:IsAdmin` is set at startup via `Test-AdminRole` in `Functions.ps1`. `gsudo` (via
-gsudoModule) provides elevation. `ssh-copy-id` alias wraps `Copy-SSHID`.
+- **A tool, alias, picker, completion or theme:** DotForge, not here. Edit the tool list in `config.psd1`.
+- **Something DotForge can't do yet:** `profile.ps1`, under the matching heading, and a line in DotForge's
+  `TODO-Tools.md`, "Still in the user's profile". Remove both when DotForge has it.
+- DotForge's pickers and aliases are listed in its `docs/reference.md`.
 
-## Tools
+## Startup order in `profile.ps1`
+
+1. Output level (`$Global:ProfileLogLevel`) and `Write-ProfileMsg`
+2. `Import-Module DotForge; Start-DFSession`: first, because the rest reads the XDG variables it exports
+3. Environment, yazi, aliases, functions, suggestions for missing commands
+4. Transient prompt: after DotForge, because it needs starship's init and zoxide's prompt wrapper
+5. **VS Code's terminal stops here** (`$Env:TERM_PROGRAM -eq 'vscode'`)
+6. Responsive prompt, administrator and ssh-agent messages
+7. Fridays: `Update-DFModule -All -Prune -UpdateHelp`
+8. Transcript (`PowerShell.Transcripts/YYYY-MM-DD/` in Documents, kept 7 days)
+
+Everything uses **Catppuccin Mocha**. The prompt is starship with the p9cat preset
+(github.com/avodahrwx/starship-p9cat); its two scripts are in `~/.config/starship`.
+
+## Working here
 
 - Always use Context7 MCP for library docs without me asking
 - git add/git commit at logical milestones
-
-## Known TODOs
-
-- Terminal-Icons 0.11.0 generates corrupt CliXml theme files — pin to 0.9.0 as a workaround
+- Test a change by starting new shells, both plain and with `TERM_PROGRAM=vscode`, and compare the aliases, functions and
+  variables with those from before
