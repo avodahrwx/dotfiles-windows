@@ -176,11 +176,11 @@
     "claude-hud@claude-hud": [
       {
         "scope": "user",
-        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\claude-hud\\claude-hud\\0.23.0",
-        "version": "0.23.0",
+        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\claude-hud\\claude-hud\\0.23.1",
+        "version": "0.23.1",
         "installedAt": "2026-06-21T00:06:49.293Z",
-        "lastUpdated": "2026-12-27T18:56:37.458Z",
-        "gitCommitSha": "34bd955b6d42937ab6f34e3bee7c6b3deeade1a7",
+        "lastUpdated": "2026-12-30T20:26:35.244Z",
+        "gitCommitSha": "932c5de9578b182f025b781665eb745c1b4cd6f0",
         "entryDeclarations": {
           "strict": true,
           "relativeSource": "./"
@@ -204,11 +204,11 @@
     "yasb@yasb-skills": [
       {
         "scope": "user",
-        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\yasb-skills\\yasb\\1.6.5",
-        "version": "1.6.5",
+        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\yasb-skills\\yasb\\1.6.6",
+        "version": "1.6.6",
         "installedAt": "2026-12-02T13:28:32.330Z",
-        "lastUpdated": "2026-12-27T18:56:35.952Z",
-        "gitCommitSha": "9b8e49f9d938bf46f2245627d28fd019a474ccaf",
+        "lastUpdated": "2026-12-28T14:34:21.282Z",
+        "gitCommitSha": "c6639d2b75c3f1e81fc17b94103c1d7995c87249",
         "entryDeclarations": {
           "strict": true,
           "relativeSource": "./plugins/yasb"
@@ -305,11 +305,11 @@
     "notify@avodahrwx": [
       {
         "scope": "user",
-        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\avodahrwx\\notify\\1.0.0",
-        "version": "1.0.0",
+        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\avodahrwx\\notify\\1.0.1",
+        "version": "1.0.1",
         "installedAt": "2026-12-28T20:22:39.022Z",
-        "lastUpdated": "2026-12-28T20:22:39.022Z",
-        "gitCommitSha": "768b7008beec011b6f9b9f50f58a76f5970dcc19",
+        "lastUpdated": "2026-12-28T22:39:29.435Z",
+        "gitCommitSha": "b42eec973a8d22e84cb6fb0a32aa7798e8632dce",
         "auto": true,
         "entryDeclarations": {
           "strict": true,
@@ -329,6 +329,48 @@
         "entryDeclarations": {
           "strict": true,
           "relativeSource": "./plugins/window-guard"
+        }
+      }
+    ],
+    "understand-anything@understand-anything": [
+      {
+        "scope": "user",
+        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\understand-anything\\understand-anything\\2.10.8",
+        "version": "2.10.8",
+        "installedAt": "2026-12-28T22:20:41.391Z",
+        "lastUpdated": "2026-12-28T22:20:41.391Z",
+        "gitCommitSha": "c52a8315e7e6df3c56cac6313a3d3dd9cbd7900a",
+        "entryDeclarations": {
+          "strict": true,
+          "relativeSource": "./understand-anything-plugin"
+        }
+      }
+    ],
+    "diagram-design@diagram-design": [
+      {
+        "scope": "user",
+        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\diagram-design\\diagram-design\\2.6.306",
+        "version": "2.6.306",
+        "installedAt": "2026-12-28T22:41:11.279Z",
+        "lastUpdated": "2026-12-30T23:20:33.034Z",
+        "gitCommitSha": "faa9d4fdd6a57736fa5061c33e97e0e6ce86b16f",
+        "entryDeclarations": {
+          "strict": true,
+          "relativeSource": "./"
+        }
+      }
+    ],
+    "archify@archify": [
+      {
+        "scope": "user",
+        "installPath": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\cache\\archify\\archify\\3.5.0",
+        "version": "3.5.0",
+        "installedAt": "2026-12-28T22:50:07.422Z",
+        "lastUpdated": "2026-12-28T22:50:07.422Z",
+        "gitCommitSha": "4bf3d33a43a7f95e8c0af6c6194eafda4fcc8c87",
+        "entryDeclarations": {
+          "strict": true,
+          "relativeSource": "./"
         }
       }
     ]

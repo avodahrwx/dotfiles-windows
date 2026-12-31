@@ -5,7 +5,7 @@
       "repo": "anthropics/claude-plugins-official"
     },
     "installLocation": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\marketplaces\\claude-plugins-official",
-    "lastUpdated": "2026-12-27T21:21:19.268Z"
+    "lastUpdated": "2026-12-31T00:50:18.126Z"
   },
   "claude-hud": {
     "source": {
@@ -13,7 +13,7 @@
       "repo": "jarrodwatts/claude-hud"
     },
     "installLocation": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\marketplaces\\claude-hud",
-    "lastUpdated": "2026-12-27T21:12:36.560Z",
+    "lastUpdated": "2026-12-31T00:50:17.132Z",
     "autoUpdate": true
   },
   "claude-themes": {
@@ -22,7 +22,7 @@
       "repo": "matcra587/claude-themes"
     },
     "installLocation": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\marketplaces\\claude-themes",
-    "lastUpdated": "2026-12-27T21:12:36.520Z",
+    "lastUpdated": "2026-12-31T00:50:17.152Z",
     "autoUpdate": true
   },
   "yasb-skills": {
@@ -31,7 +31,7 @@
       "repo": "amnweb/yasb-skills"
     },
     "installLocation": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\marketplaces\\yasb-skills",
-    "lastUpdated": "2026-12-27T21:12:36.531Z",
+    "lastUpdated": "2026-12-31T00:50:17.355Z",
     "autoUpdate": true
   },
   "humanizer": {
@@ -40,7 +40,7 @@
       "repo": "blader/humanizer"
     },
     "installLocation": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\marketplaces\\humanizer",
-    "lastUpdated": "2026-12-27T21:12:36.549Z",
+    "lastUpdated": "2026-12-31T00:50:17.103Z",
     "autoUpdate": true
   },
   "closeout": {
@@ -57,7 +57,34 @@
       "repo": "avodahrwx/dotfiles-claude"
     },
     "installLocation": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\marketplaces\\avodahrwx",
-    "lastUpdated": "2026-12-28T20:22:38.159Z",
+    "lastUpdated": "2026-12-31T00:50:17.094Z",
+    "autoUpdate": true
+  },
+  "understand-anything": {
+    "source": {
+      "source": "github",
+      "repo": "KnowifyLab/Understand-Anything"
+    },
+    "installLocation": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\marketplaces\\understand-anything",
+    "lastUpdated": "2026-12-31T00:50:17.141Z",
+    "autoUpdate": true
+  },
+  "diagram-design": {
+    "source": {
+      "source": "github",
+      "repo": "cathrynlavery/diagram-design"
+    },
+    "installLocation": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\marketplaces\\diagram-design",
+    "lastUpdated": "2026-12-31T00:50:17.120Z",
+    "autoUpdate": true
+  },
+  "archify": {
+    "source": {
+      "source": "github",
+      "repo": "tt-a1i/archify"
+    },
+    "installLocation": "C:\\Users\\simsrw73\\.config\\claude\\plugins\\marketplaces\\archify",
+    "lastUpdated": "2026-12-31T00:50:17.329Z",
     "autoUpdate": true
   }
 }

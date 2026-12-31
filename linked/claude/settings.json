@@ -7,10 +7,6 @@
   },
   "permissions": {
     "allow": [],
-    "defaultMode": "auto",
-    "additionalDirectories": [
-      "~/projects"
-    ],
     "deny": [
       "Read(~/.ssh/**)",
       "Read(~/.gnupg/**)",
@@ -23,10 +19,13 @@
       "Read(~/.docker/config.json)",
       "Read(~/.npmrc)",
       "Read(~/.pypirc)"
+    ],
+    "defaultMode": "auto",
+    "additionalDirectories": [
+      "~/projects"
     ]
   },
   "model": "opus",
-  "autoMemoryDirectory": "~/.config/claude/projects/_shared/memory",
   "hooks": {
     "PreToolUse": [
       {
@@ -34,19 +33,10 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "command": "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
             "args": [
-              "/d",
-              "/v:off",
-              "/c",
-              "2>nul",
-              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
               "claude",
-              "||",
-              "(echo",
-              "{}&",
-              "exit",
-              "0)"
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\claude-hook.cmd"
             ],
             "timeout": 10
           }
@@ -59,19 +49,10 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "command": "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
             "args": [
-              "/d",
-              "/v:off",
-              "/c",
-              "2>nul",
-              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
               "claude",
-              "||",
-              "(echo",
-              "{}&",
-              "exit",
-              "0)"
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\claude-hook.cmd"
             ],
             "timeout": 10
           }
@@ -83,19 +64,10 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "command": "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
             "args": [
-              "/d",
-              "/v:off",
-              "/c",
-              "2>nul",
-              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
               "claude",
-              "||",
-              "(echo",
-              "{}&",
-              "exit",
-              "0)"
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\claude-hook.cmd"
             ],
             "timeout": 10
           }
@@ -107,19 +79,10 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "command": "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
             "args": [
-              "/d",
-              "/v:off",
-              "/c",
-              "2>nul",
-              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
               "claude",
-              "||",
-              "(echo",
-              "{}&",
-              "exit",
-              "0)"
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\claude-hook.cmd"
             ],
             "timeout": 10
           }
@@ -131,19 +94,10 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "command": "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
             "args": [
-              "/d",
-              "/v:off",
-              "/c",
-              "2>nul",
-              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
               "claude",
-              "||",
-              "(echo",
-              "{}&",
-              "exit",
-              "0)"
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\claude-hook.cmd"
             ],
             "timeout": 10,
             "async": true
@@ -156,19 +110,10 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "command": "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
             "args": [
-              "/d",
-              "/v:off",
-              "/c",
-              "2>nul",
-              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
               "claude",
-              "||",
-              "(echo",
-              "{}&",
-              "exit",
-              "0)"
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\claude-hook.cmd"
             ],
             "timeout": 10
           }
@@ -180,19 +125,10 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "command": "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
             "args": [
-              "/d",
-              "/v:off",
-              "/c",
-              "2>nul",
-              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
               "claude",
-              "||",
-              "(echo",
-              "{}&",
-              "exit",
-              "0)"
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\claude-hook.cmd"
             ],
             "timeout": 10
           }
@@ -204,19 +140,10 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "command": "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
             "args": [
-              "/d",
-              "/v:off",
-              "/c",
-              "2>nul",
-              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
               "claude",
-              "||",
-              "(echo",
-              "{}&",
-              "exit",
-              "0)"
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\claude-hook.cmd"
             ],
             "timeout": 10
           }
@@ -228,19 +155,10 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "command": "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
             "args": [
-              "/d",
-              "/v:off",
-              "/c",
-              "2>nul",
-              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
               "claude",
-              "||",
-              "(echo",
-              "{}&",
-              "exit",
-              "0)"
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\claude-hook.cmd"
             ],
             "timeout": 10
           }
@@ -253,19 +171,10 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "command": "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
             "args": [
-              "/d",
-              "/v:off",
-              "/c",
-              "2>nul",
-              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
               "claude",
-              "||",
-              "(echo",
-              "{}&",
-              "exit",
-              "0)"
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\claude-hook.cmd"
             ],
             "timeout": 10
           }
@@ -278,19 +187,10 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "command": "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
             "args": [
-              "/d",
-              "/v:off",
-              "/c",
-              "2>nul",
-              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
               "claude",
-              "||",
-              "(echo",
-              "{}&",
-              "exit",
-              "0)"
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\claude-hook.cmd"
             ],
             "timeout": 10
           }
@@ -302,19 +202,10 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "command": "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
             "args": [
-              "/d",
-              "/v:off",
-              "/c",
-              "2>nul",
-              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
               "claude",
-              "||",
-              "(echo",
-              "{}&",
-              "exit",
-              "0)"
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\claude-hook.cmd"
             ],
             "timeout": 10
           }
@@ -327,19 +218,10 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "command": "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
             "args": [
-              "/d",
-              "/v:off",
-              "/c",
-              "2>nul",
-              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
               "claude",
-              "||",
-              "(echo",
-              "{}&",
-              "exit",
-              "0)"
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\claude-hook.cmd"
             ],
             "timeout": 10
           }
@@ -352,19 +234,10 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "command": "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
             "args": [
-              "/d",
-              "/v:off",
-              "/c",
-              "2>nul",
-              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
               "claude",
-              "||",
-              "(echo",
-              "{}&",
-              "exit",
-              "0)"
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\claude-hook.cmd"
             ],
             "timeout": 10
           }
@@ -376,19 +249,10 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "command": "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
             "args": [
-              "/d",
-              "/v:off",
-              "/c",
-              "2>nul",
-              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
               "claude",
-              "||",
-              "(echo",
-              "{}&",
-              "exit",
-              "0)"
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\claude-hook.cmd"
             ],
             "timeout": 10
           }
@@ -400,19 +264,10 @@
         "hooks": [
           {
             "type": "command",
-            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "command": "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
             "args": [
-              "/d",
-              "/v:off",
-              "/c",
-              "2>nul",
-              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\orca-agent-hook.exe",
               "claude",
-              "||",
-              "(echo",
-              "{}&",
-              "exit",
-              "0)"
+              "C:\\Users\\simsrw73\\.orca\\agent-hooks\\claude-hook.cmd"
             ],
             "timeout": 10
           }
@@ -456,7 +311,10 @@
     "command-guard@avodahrwx": true,
     "doc-preview@avodahrwx": true,
     "notify@avodahrwx": true,
-    "window-guard@avodahrwx": true
+    "window-guard@avodahrwx": true,
+    "understand-anything@understand-anything": true,
+    "diagram-design@diagram-design": true,
+    "archify@archify": true
   },
   "extraKnownMarketplaces": {
     "claude-hud": {
@@ -499,6 +357,27 @@
         "repo": "avodahrwx/dotfiles-claude"
       },
       "autoUpdate": true
+    },
+    "understand-anything": {
+      "source": {
+        "source": "github",
+        "repo": "KnowifyLab/Understand-Anything"
+      },
+      "autoUpdate": true
+    },
+    "diagram-design": {
+      "source": {
+        "source": "github",
+        "repo": "cathrynlavery/diagram-design"
+      },
+      "autoUpdate": true
+    },
+    "archify": {
+      "source": {
+        "source": "github",
+        "repo": "tt-a1i/archify"
+      },
+      "autoUpdate": true
     }
   },
   "modelSettings": {
@@ -507,14 +386,36 @@
       "autoCompactWindow": 600000
     }
   },
+  "askUserQuestionTimeout": "never",
   "dialogExpiry": "never",
+  "pluginConfigs": {
+    "cc-plugin-agents-md@builtin": {
+      "options": {
+        "instructionFiles": "claude-md-or-agents-md"
+      }
+    },
+    "code-quality@avodahrwx": {
+      "options": {
+        "trusted_folders": "~/projects",
+        "qml_import_paths": "C:/Program Files/YASB/core/qml;C:/Program Files/YASB/core/qmltypes",
+        "python": "C:\\Users\\simsrw73\\.local\\share\\uv\\python\\cpython-3.15-windows-x86_64-none\\python.exe"
+      }
+    },
+    "window-guard@avodahrwx": {
+      "options": {
+        "skip": "Run-Tests\\.ps1|Verify-AutoHotkeyStructure\\.ps1"
+      }
+    }
+  },
   "autoUpdatesChannel": "latest",
   "tui": "fullscreen",
+  "autoMemoryDirectory": "~/.config/claude/projects/_shared/memory",
   "skipDangerousModePermissionPrompt": true,
   "theme": "custom:catppuccin:catppuccin-mocha",
   "editorMode": "normal",
   "verbose": true,
   "preferredNotifChannel": "auto",
+  "switchModelsOnFlag": true,
   "remoteControlAtStartup": true,
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
@@ -551,19 +452,5 @@
       "**Org-specific CLIs**: None configured — project-specific tooling observed: scoop/winget/choco (package managers), PSResourceGet/Publish-PSResource (PowerShell Gallery publishing), gh (GitHub CLI for releases), Pester 6 (test runner), rustup/cargo (toolchain, used outside Claude per shell history)",
       "**routine under avodahrwx/ prefix**: routine build/test/publish-to-local-gallery actions scoped to avodahrwx/DotForge are low-risk; real PSGallery publishes and GitHub releases still require the documented tag-first sequence and explicit confirmation"
     ]
-  },
-  "pluginConfigs": {
-    "code-quality@avodahrwx": {
-      "options": {
-        "trusted_folders": "~/projects",
-        "qml_import_paths": "C:/Program Files/YASB/core/qml;C:/Program Files/YASB/core/qmltypes",
-        "python": "C:\\Users\\simsrw73\\.local\\share\\uv\\python\\cpython-3.15-windows-x86_64-none\\python.exe"
-      }
-    },
-    "window-guard@avodahrwx": {
-      "options": {
-        "skip": "Run-Tests\\.ps1|Verify-AutoHotkeyStructure\\.ps1"
-      }
-    }
   }
 }
