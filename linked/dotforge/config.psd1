@@ -9,14 +9,14 @@
 @{
     Tools = @(
         '+core', '+prompt', '+git', '+dev-tools', '+javascript-dev', '+python-dev', '+rust-dev',
-        '+admin-tools', '+markdown', '+package-managers'
+        '+admin-tools', '+markdown', '+package-managers', '+multiplexers'
         # Not in any group. posh-git and Terminal-Icons were dropped: starship shows git
         # status, carapace completes git, and eza (ls/ll/la/tree) draws its own icons.
         # docker too: Docker Desktop writes ~/.docker whatever DOCKER_CONFIG says.
         # ps-dotenv was dropped: mise (+dev-tools) loads .env files, set up in
         # ~/.config/mise/conf.d/dotenv.toml.
         'bitwarden', 'broot', 'choco', 'direnv', 'inshellisense', 'mdcat', 'mdv',
-        'moor', 'ov', 'vcpkg', 'vivid', 'claude-code'
+        'moor', 'ov', 'vcpkg', 'vivid', 'claude-code', 'gnupg', 'age'
     )
     # pip comes with +python-dev; uv owns Python here (uv pip, uv tool), so no pip on PATH.
     # pipx comes with a group too; its apps moved to uv tool.
